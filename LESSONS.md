@@ -19,3 +19,7 @@
 ### 4. Next.js 16 Cache Components & `new Date()` during Prerender
 - **Context:** `npm run build` failed on `/collections` with `Next.js encountered the unstable value new Date() while prerendering` in `src/components/footer.tsx`.
 - **Lesson:** With Next.js 16 Cache Components enabled, Server Components cannot call `new Date()` during static prerendering. Use a static copyright year or render dynamic dates in a `"use client"` component.
+
+### 5. Vercel MCP OAuth Session Expiration
+- **Context:** `create_git_project` and `get_auth_user` on `vercel-plugin_vercel` returned `Unauthorized` after an earlier session.
+- **Lesson:** If the Vercel MCP OAuth token expires mid-session, install/use `vercel` CLI (`npm i -g vercel`) or prompt the user to reconnect `vercel-plugin_vercel` in the Plugins Manager.

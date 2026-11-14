@@ -15,3 +15,16 @@
 - **PWA Ready:** Include web app manifest, icons, and offline/service-worker support (PWABuilder / Workbox best practices).
 - **Token Efficiency:** Use `rtk-ai/rtk` compression where applicable.
 - **Hosting & VCS:** GitHub (`gh` CLI) + Vercel (`vercel-plugin_vercel` MCP).
+
+## Visual Reference Preference (Updated)
+- **Preferred Reference Site:** `https://www.olta-nachfolge.com/`
+- **Directive:** Adopt the design language, styling, layout cadence, and motion design feel of `olta-nachfolge.com` for EKA Eyewear, and present an `image-generator` visual storyboard before coding the redesign.
+
+## Confirmed Business & Feature Scope
+- **Audience:** Both **B2B wholesale/OEM** (optical chains, distributors, private-label) and **D2C brand showcase**.
+- **Required Features:**
+  1. Interactive Sample Kit & B2B Quote Request (`vaul` drawer)
+  2. Downloadable Digital Lookbook / Spec Sheet (PDF)
+  3. WhatsApp Business Direct Inquiry button
+  4. Multi-currency (`USD` / `EUR` / `GBP` / `INR`) live pricing (`NumberFlow`)
+  5. International certifications (`ISO 9001` / `CE` / `FDA`) & Gujarat factory details

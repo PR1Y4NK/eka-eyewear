@@ -1,0 +1,4 @@
+.references/
+.git/
+node_modules/
+.next/
