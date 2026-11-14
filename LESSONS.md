@@ -1,0 +1,21 @@
+# LESSONS.md — Mistakes & Learnings
+
+> Every mistake, environment quirk, or technical issue encountered during this project is logged here with its root cause and permanent fix so it is never repeated.
+
+## Log
+
+### 1. Check runtime prerequisites before scaffolding
+- **Context:** Attempted to check `node -v` / `npm -v` and found Node.js was not installed on the system.
+- **Lesson:** Always verify `node`, `npm`, `python`, `gh`, and `vercel` availability at project start. Install missing runtimes (`OpenJS.NodeJS.LTS` via `winget`) before scaffolding Next.js/React projects.
+
+### 2. Vercel MCP Team Scope Authorization
+- **Context:** `list_projects` failed with `403 forbidden` on default team `team_kafVuLqNq7CsoAQAjSAl77ni` (`alda12`).
+- **Lesson:** When Vercel MCP returns `403 forbidden` for a team scope, immediately call `authorize_team_access` with that `teamId` and present the single-use consent URL to the user.
+
+### 3. Windows PowerShell PATH refresh after `winget install`
+- **Context:** Newly installed CLI tools (`gh`, `node`) are not in the current shell's `$env:Path` until refreshed from Machine/User registry variables.
+- **Lesson:** Prepend `$env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User")` in commands right after `winget` installations.
+
+### 4. Next.js 16 Cache Components & `new Date()` during Prerender
+- **Context:** `npm run build` failed on `/collections` with `Next.js encountered the unstable value new Date() while prerendering` in `src/components/footer.tsx`.
+- **Lesson:** With Next.js 16 Cache Components enabled, Server Components cannot call `new Date()` during static prerendering. Use a static copyright year or render dynamic dates in a `"use client"` component.
