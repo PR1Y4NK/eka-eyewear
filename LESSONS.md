@@ -23,3 +23,7 @@
 ### 5. Vercel MCP OAuth Session Expiration
 - **Context:** `create_git_project` and `get_auth_user` on `vercel-plugin_vercel` returned `Unauthorized` after an earlier session.
 - **Lesson:** If the Vercel MCP OAuth token expires mid-session, install/use `vercel` CLI (`npm i -g vercel`) or prompt the user to reconnect `vercel-plugin_vercel` in the Plugins Manager.
+
+### 6. PWA Service Worker Serving Unstyled HTML on Localhost / Across Builds
+- **Context:** Opening `http://localhost:3000` after a server restart/rebuild rendered unstyled HTML because `public/sw.js` had cached `/` HTML referencing old `/_next/static/css/*.css` hashes (or served cached HTML while the local server was down).
+- **Lesson:** Never register a caching Service Worker on `localhost` / `127.0.0.1` (unregister existing SWs and clear caches on localhost in `PwaRegister`), and never cache Next.js HTML or `/_next/` hashed chunks in `sw.js`.

@@ -1,10 +1,5 @@
-const CACHE_NAME = "eka-eyewear-v1";
-const PRECACHE_URLS = [
-  "/",
-  "/collections",
-  "/manufacturing",
-  "/our-story",
-  "/contact",
+const CACHE_NAME = "eka-eyewear-v2";
+const STATIC_ASSETS = [
   "/images/hero-acetate.jpg",
   "/images/collection-fusion.jpg",
   "/images/collection-matt.jpg",
@@ -14,7 +9,7 @@ const PRECACHE_URLS = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS).catch(() => {}))
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS).catch(() => {}))
   );
   self.skipWaiting();
 });
@@ -33,10 +28,13 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
+  // Never intercept Next.js internal build/HMR assets
+  if (url.pathname.startsWith("/_next/")) return;
+
   event.respondWith(
     fetch(event.request)
       .then((response) => {
-        if (response && response.status === 200) {
+        if (response && response.status === 200 && STATIC_ASSETS.includes(url.pathname)) {
           const clone = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
         }
