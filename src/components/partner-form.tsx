@@ -2,8 +2,9 @@
 
 import React, { useState } from "react";
 import { toast } from "sonner";
-import { Mail, MapPin, Clock, Send } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Clock, Lock, Mail, MapPin, MessageCircle, Send } from "lucide-react";
+import { useEka } from "@/components/eka-provider";
+import { WHATSAPP_BASE_URL } from "@/data/eka-data";
 import { cn } from "@/lib/utils";
 
 const PARTNER_TYPES = [
@@ -14,11 +15,11 @@ const PARTNER_TYPES = [
 ] as const;
 
 export function PartnerForm() {
+  const { setIsCatalogRequestOpen } = useEka();
   const [partnerType, setPartnerType] = useState<string>(PARTNER_TYPES[0]);
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
   const [email, setEmail] = useState("");
-  const [volume, setVolume] = useState("100 – 500 frames / order");
   const [notes, setNotes] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -32,143 +33,153 @@ export function PartnerForm() {
     setNotes("");
   };
 
-  return (
-    <section className="border-t border-white/[0.08] bg-[#0B0B0E]">
-      <div className="mx-auto grid max-w-7xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:px-8">
-        <div className="lg:col-span-5">
-          <span className="font-mono text-xs tracking-[0.2em] text-[#C8A26A]">
-            04 · GLOBAL B2B &amp; OEM DESK
-          </span>
-          <h2 className="mt-2 text-3xl font-semibold tracking-[-0.03em] text-[#F7F5F0] sm:text-4xl">
-            Partner With EKA Eyewear
-          </h2>
-          <p className="mt-4 text-sm leading-relaxed text-[#A1A1AA]">
-            Whether you are scaling a private-label optical brand or curating
-            high-margin cellulose acetate collections for international retail,
-            our team delivers prototypes and production in 15 days.
-          </p>
+  const whatsappUrl = `${WHATSAPP_BASE_URL}?text=${encodeURIComponent(
+    `Hello EKA Eyewear Trade Desk — I am reaching out regarding ${partnerType} opportunities.`
+  )}`;
 
-          <div className="mt-8 space-y-4 text-sm text-[#D4D4D8]">
-            <div className="flex items-center gap-3">
-              <Mail className="h-4 w-4 text-[#C8A26A]" />
-              <a href="mailto:info@ekaeyewear.com" className="hover:text-[#C8A26A]">
-                info@ekaeyewear.com
-              </a>
-            </div>
-            <div className="flex items-center gap-3">
-              <MapPin className="h-4 w-4 text-[#C8A26A]" />
-              <span>Manufacturing Atelier · Gujarat, India</span>
-            </div>
-            <div className="flex items-center gap-3">
-              <Clock className="h-4 w-4 text-[#C8A26A]" />
-              <span>Mon–Fri · 9:00 AM – 6:00 PM IST (1–2 day response)</span>
-            </div>
+  return (
+    <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-12">
+      <div className="lg:col-span-5">
+        <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#B85D3B]">
+          / GLOBAL B2B &amp; OEM DESK
+        </span>
+        <h2 className="mt-2 text-3xl font-semibold tracking-[-0.03em] text-[#14100E] sm:text-4xl">
+          Direct Trade &amp; Private-Label Inquiries
+        </h2>
+        <p className="mt-4 text-sm leading-relaxed text-[#5C524B]">
+          Connect with our Gujarat atelier for wholesale cellulose acetate
+          collections, custom OEM programs, or physical sample kits dispatched
+          worldwide.
+        </p>
+
+        <div className="mt-8 space-y-4 text-sm text-[#14100E]">
+          <div className="flex items-center gap-3">
+            <Mail className="h-4 w-4 text-[#B85D3B]" />
+            <a href="mailto:info@ekaeyewear.com" className="hover:text-[#B85D3B]">
+              info@ekaeyewear.com
+            </a>
+          </div>
+          <div className="flex items-center gap-3">
+            <MapPin className="h-4 w-4 text-[#B85D3B]" />
+            <span>Manufacturing Atelier · Gujarat, India</span>
+          </div>
+          <div className="flex items-center gap-3">
+            <Clock className="h-4 w-4 text-[#B85D3B]" />
+            <span>Mon–Fri · 9:00 AM – 6:00 PM IST</span>
           </div>
         </div>
 
-        <form
-          onSubmit={handleSubmit}
-          className="rounded-3xl border border-white/10 bg-[#101014] p-6 sm:p-8 lg:col-span-7"
-        >
-          <div className="mb-5">
-            <label className="font-mono text-[11px] uppercase tracking-widest text-[#A1A1AA]">
-              Business Segment
-            </label>
-            <div className="mt-2.5 flex flex-wrap gap-2">
-              {PARTNER_TYPES.map((type) => (
-                <button
-                  key={type}
-                  type="button"
-                  onClick={() => setPartnerType(type)}
-                  className={cn(
-                    "rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer",
-                    partnerType === type
-                      ? "border-[#C8A26A] bg-[#C8A26A]/15 text-[#F7F5F0]"
-                      : "border-white/10 bg-white/[0.02] text-[#A1A1AA] hover:border-white/25"
-                  )}
-                >
-                  {type}
-                </button>
-              ))}
-            </div>
-          </div>
+        <div className="mt-8 flex flex-col gap-3">
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#14100E] px-6 py-3 text-xs font-medium uppercase tracking-[0.14em] text-[#F7F3EC] transition-transform hover:bg-[#241D1A] active:scale-[0.98]"
+          >
+            <MessageCircle className="h-4 w-4 text-[#C59B5F]" />
+            <span>Message WhatsApp Trade Desk</span>
+          </a>
+          <button
+            type="button"
+            onClick={() => setIsCatalogRequestOpen(true)}
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-[#14100E]/20 bg-white px-6 py-3 text-xs font-medium uppercase tracking-[0.14em] text-[#14100E] transition-colors hover:border-[#B85D3B] hover:text-[#B85D3B] cursor-pointer"
+          >
+            <Lock className="h-3.5 w-3.5" />
+            <span>Request Private Catalog</span>
+          </button>
+        </div>
+      </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div>
-              <label className="font-mono text-[11px] text-[#A1A1AA]">
-                FULL NAME *
-              </label>
-              <input
-                required
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Priyank Patel"
-                className="mt-1.5 w-full rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-sm text-[#F7F5F0] placeholder:text-[#52525B] focus:border-[#C8A26A] focus:outline-none"
-              />
-            </div>
-            <div>
-              <label className="font-mono text-[11px] text-[#A1A1AA]">
-                COMPANY / OPTICAL BRAND *
-              </label>
-              <input
-                required
-                value={company}
-                onChange={(e) => setCompany(e.target.value)}
-                placeholder="Atelier Optics GmbH"
-                className="mt-1.5 w-full rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-sm text-[#F7F5F0] placeholder:text-[#52525B] focus:border-[#C8A26A] focus:outline-none"
-              />
-            </div>
-            <div>
-              <label className="font-mono text-[11px] text-[#A1A1AA]">
-                WORK EMAIL *
-              </label>
-              <input
-                required
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="buyer@opticalgroup.com"
-                className="mt-1.5 w-full rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-sm text-[#F7F5F0] placeholder:text-[#52525B] focus:border-[#C8A26A] focus:outline-none"
-              />
-            </div>
-            <div>
-              <label className="font-mono text-[11px] text-[#A1A1AA]">
-                ESTIMATED VOLUME
-              </label>
-              <select
-                value={volume}
-                onChange={(e) => setVolume(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#141418] px-3.5 py-2.5 text-sm text-[#F7F5F0] focus:border-[#C8A26A] focus:outline-none"
+      <form
+        onSubmit={handleSubmit}
+        className="rounded-3xl border border-[#14100E]/12 bg-white p-6 shadow-[0_12px_40px_rgba(20,16,14,0.05)] sm:p-8 lg:col-span-7"
+      >
+        <div className="mb-6">
+          <label className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#5C524B]">
+            Business Segment
+          </label>
+          <div className="mt-2.5 flex flex-wrap gap-2">
+            {PARTNER_TYPES.map((type) => (
+              <button
+                key={type}
+                type="button"
+                onClick={() => setPartnerType(type)}
+                className={cn(
+                  "rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer",
+                  partnerType === type
+                    ? "border-[#14100E] bg-[#14100E] text-[#F7F3EC]"
+                    : "border-[#14100E]/15 bg-[#F7F3EC]/60 text-[#5C524B] hover:border-[#14100E]/40"
+                )}
               >
-                <option>50 – 100 frames (Sample / Boutique)</option>
-                <option>100 – 500 frames / order</option>
-                <option>500 – 2,500 frames / order</option>
-                <option>2,500+ frames (OEM Program)</option>
-              </select>
-            </div>
+                {type}
+              </button>
+            ))}
           </div>
+        </div>
 
-          <div className="mt-4">
-            <label className="font-mono text-[11px] text-[#A1A1AA]">
-              COLLECTION / CUSTOMIZATION BRIEF
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label className="font-mono text-[10px] uppercase tracking-widest text-[#5C524B]">
+              Full Name *
             </label>
-            <textarea
-              rows={3}
-              value={notes}
-              onChange={(e) => setNotes(e.target.value)}
-              placeholder="Share target SKUs (e.g. FC001, MF003), private-label laser engraving, or custom acetate colorway requirements..."
-              className="mt-1.5 w-full rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-sm text-[#F7F5F0] placeholder:text-[#52525B] focus:border-[#C8A26A] focus:outline-none"
+            <input
+              required
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Elena Rossi"
+              className="mt-1.5 w-full rounded-xl border border-[#14100E]/15 bg-[#F7F3EC]/45 px-3.5 py-2.5 text-sm text-[#14100E] placeholder:text-[#5C524B]/50 focus:border-[#B85D3B] focus:outline-none"
             />
           </div>
-
-          <div className="mt-6 flex items-center justify-end">
-            <Button type="submit" variant="gold" size="lg">
-              <Send className="h-4 w-4" />
-              <span>Send B2B Inquiry</span>
-            </Button>
+          <div>
+            <label className="font-mono text-[10px] uppercase tracking-widest text-[#5C524B]">
+              Company / Optical House *
+            </label>
+            <input
+              required
+              value={company}
+              onChange={(e) => setCompany(e.target.value)}
+              placeholder="Atelier Optics Europe"
+              className="mt-1.5 w-full rounded-xl border border-[#14100E]/15 bg-[#F7F3EC]/45 px-3.5 py-2.5 text-sm text-[#14100E] placeholder:text-[#5C524B]/50 focus:border-[#B85D3B] focus:outline-none"
+            />
           </div>
-        </form>
-      </div>
-    </section>
+          <div className="sm:col-span-2">
+            <label className="font-mono text-[10px] uppercase tracking-widest text-[#5C524B]">
+              Business Email *
+            </label>
+            <input
+              required
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="buyer@opticalhouse.com"
+              className="mt-1.5 w-full rounded-xl border border-[#14100E]/15 bg-[#F7F3EC]/45 px-3.5 py-2.5 text-sm text-[#14100E] placeholder:text-[#5C524B]/50 focus:border-[#B85D3B] focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div className="mt-4">
+          <label className="font-mono text-[10px] uppercase tracking-widest text-[#5C524B]">
+            Collection / OEM Brief
+          </label>
+          <textarea
+            rows={4}
+            value={notes}
+            onChange={(e) => setNotes(e.target.value)}
+            placeholder="Share target SKUs (e.g. FC001, MF003), custom acetate finishes, or sample kit delivery region..."
+            className="mt-1.5 w-full rounded-xl border border-[#14100E]/15 bg-[#F7F3EC]/45 px-3.5 py-2.5 text-sm text-[#14100E] placeholder:text-[#5C524B]/50 focus:border-[#B85D3B] focus:outline-none"
+          />
+        </div>
+
+        <div className="mt-6 flex justify-end">
+          <button
+            type="submit"
+            className="inline-flex items-center gap-2 rounded-full bg-[#B85D3B] px-7 py-3 text-xs font-medium uppercase tracking-[0.15em] text-[#F7F3EC] transition-transform hover:bg-[#9E4E30] active:scale-[0.98] cursor-pointer"
+          >
+            <Send className="h-3.5 w-3.5" />
+            <span>Send B2B Inquiry</span>
+          </button>
+        </div>
+      </form>
+    </div>
   );
 }

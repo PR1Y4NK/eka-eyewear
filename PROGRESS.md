@@ -1,36 +1,36 @@
 # PROGRESS.md — EKA Eyewear Carry-Forward State
 
-> **Last Updated:** 2026-11-14
-> **Current Phase:** Phase 5 — Visual Redesign Alignment (`olta-nachfolge.com` style + custom color palette selection)
+> **Last Updated:** 2026-12-07
+> **Current Phase:** Phase 5 COMPLETE — Indo-Italian Atelier Redesign (Palette A+C Fusion × `olta-nachfolge.com` Motion) built, verified, and shipped.
 
 ---
 
 ## Live Environment & Links
 - **GitHub Repository:** `https://github.com/PR1Y4NK/eka-eyewear` (branch: `master`, `gh` CLI authenticated as `PR1Y4NK`)
-- **Vercel Production URL:** `https://eka-eyewear.vercel.app` (team: `alda12`, `vercel` CLI v65.16.0 authenticated as `piyupatel2002-5728`, auto-deploys linked to GitHub)
+- **Vercel Production URL:** `https://eka-eyewear.vercel.app` (team: `alda12`, auto-deploys linked to GitHub)
 - **Local Production Server:** `npm run start -- -p 3000` (`http://localhost:3000`)
 
 ---
 
-## Next Immediate Action (For Next Session)
-1. **Await user's palette choice** from the 3 generated storyboard concepts in `storyboard.md`:
-   - **Palette A:** Warm Alabaster & Espresso Tortoise (`#14100E` / `#F6F2EB` / `#B87333`)
-   - **Palette B:** Clinical Titanium & Mineral Sage (`#0D1112` / `#F8F9F8` / `#5B7065` / `#8E999B`)
-   - **Palette C:** Midnight Indigo & Sunlit Terracotta (`#0B101E` / `#FAF7F2` / `#C2593F` / `#C59B5F`)
-2. Once chosen, **refactor the Next.js 16 app** to match `olta-nachfolge.com`'s 5-act high-contrast editorial layout, `Albert Sans` + `Fragment Mono` typography, **Lenis** smooth scroll, **adaptive navbar color inversion**, **split-character hover**, and all 5 confirmed business features (`vaul` Sample Kit/Quick-View, downloadable PDF Lookbook/Spec Sheet, WhatsApp Business Direct Inquiry, multi-currency `NumberFlow`, ISO/CE/FDA certifications + Gujarat factory details).
-3. Run `npm run build`, verify in browser, push to GitHub, and verify live Vercel deploy.
+## Architecture & Completed Pages
+- **`/` (Clean 5-Act Editorial Homepage):**
+  - Act 1 (100vh Deep Espresso `#14100E`): *"Made in India. Styled in Italy."* + subtle acetate photography + `SCROLL` cue
+  - Act 2 (Warm Alabaster `#F7F3EC`): Editorial manifesto + organic wave divider + `SplitLink` → `/our-story`
+  - Act 3 (Warm Alabaster `#F7F3EC`): Curated 3-collection preview + links to `/collections` & `/oem-studio`
+  - Act 4 (Warm Alabaster Soft `#EFE9DE`): Interactive **Tactile Acetate & Finish Explorer** + link to `/atelier`
+  - Act 5 (Deep Espresso `#14100E` Footer): Partner CTA, **Request Private Catalog**, **WhatsApp Business Trade Desk**, 2-column `Fragment Mono` directory
+- **`/collections`:** Filterable 9-SKU catalog (`vaul` Quick-View, `NumberFlow` live `USD/EUR/GBP/INR` pricing, Sample Kit) + **Request Private Catalog** gated verification banner (no public PDF)
+- **`/oem-studio`:** Interactive **OEM / Private-Label Studio** (custom temple laser engraving preview, acetate colorway, finish, packaging, add to Sample Kit or WhatsApp OEM Desk)
+- **`/atelier` (and `/manufacturing` alias):** **Optometrist-Led Clinical Fit & Ergonomics Guide**, interactive **10-Step CNC Workflow**, **Export Readiness**, and Material Roadmap
+- **`/our-story`:** Dedicated **4-Member Board of Directors** (*Jignesh Ajmera*, *Paras Shah*, *Chirag Gajjar*, *Alpesh Patel*) & **Year-by-Year Factory History** (`2021` → `2025`)
+- **`/contact`:** B2B Partner Form + **WhatsApp Business Trade Desk** + **Request Private Catalog**
+
+## Motion & Design System
+- **Palette A + C Fusion:** Deep Espresso `#14100E`, Warm Alabaster `#F7F3EC`, Gujarat Terracotta `#B85D3B`, Raw Amber `#C87D32`, Antique Brass `#C59B5F`
+- **Olta Nachfolge Motion:** `Albert Sans` + `Fragment Mono` + `Instrument Serif`, **Lenis** inertial smooth scroll, **adaptive sticky navbar color inversion**, **mechanical split-character hover**, full-height slide-over `MENU` drawer
+- **Strict NDA & IP Compliance:** Zero MIDO 2028 mentions, zero private capacity numbers (`20k`/`30k`/`60k`), zero public PDF downloads, zero confidential client collaborations.
 
 ---
 
-## Completed Milestones
-- [x] **CLI & MCP Setup:** `gh` v2.104.0 (`PR1Y4NK`), Node.js `v26.13.1`, `npm` `11.20.0`, `vercel` CLI v65.16.0 (`alda12`)
-- [x] **Reference Repos Cloned (`.references/`):** `rtk-ai/rtk` and `emilkowalski/skills` (excluded from Git via `.gitignore` and `.vercelignore`)
-- [x] **Site & Reference Research:**
-  - Inspected `https://ekaeyewear.com/` (brand story, 4 founders, 3 collections / 9 SKUs, 10-step CNC workflow, 30,000+ frames/mo, 15-day lead time, 99.8% QC)
-  - Inspected `https://www.olta-nachfolge.com/` (dark/light dichotomy, `Albert Sans` + `Fragment Mono`, Lenis smooth scroll, adaptive navbar inversion, split-character hover, slide-over drawer)
-- [x] **Bespoke Assets Generated (`public/images/`):** `hero-acetate.jpg`, `collection-fusion.jpg`, `collection-matt.jpg`, `collection-basics.jpg`, `atelier-craft.jpg`
-- [x] **v1 Next.js 16 + PWA Build & Ship:**
-  - Built `/`, `/collections`, `/manufacturing`, `/our-story`, `/contact`, `/manifest.webmanifest`, `public/sw.js`
-  - Passed `npm run build` (9/9 static routes) and browser QA on `http://localhost:3000` (0 console/network errors)
-  - Pushed to GitHub & deployed to `https://eka-eyewear.vercel.app`
-- [x] **Storyboard & Palette Exploration:** Generated 4-act `olta-nachfolge.com` monochrome storyboard + 3 custom color-palette storyboards (Palettes A, B, C) in conversation artifact `storyboard.md`
+## Next Immediate Action
+- Ready for future enhancements (e.g., dedicated Achievements page when NDA/public milestones are ready, real factory/founder photography, or custom domain connection `ekaeyewear.com`).

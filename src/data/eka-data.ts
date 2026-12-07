@@ -43,7 +43,7 @@ export const COLLECTIONS: CollectionInfo[] = [
     name: "Fusion of Two Colors",
     tagline: "Dual-Tone Laminated Cellulose Acetate",
     description:
-      "Seamless bi-color acetate laminations milled with 5-axis CNC precision, uniting architectural depth with luminous crystal gradients.",
+      "Seamless bi-color acetate laminations milled with multi-axis CNC precision, uniting Italian architectural depth with luminous crystal gradients.",
     image: "/images/collection-fusion.jpg",
     badge: "Signature Series",
   },
@@ -52,7 +52,7 @@ export const COLLECTIONS: CollectionInfo[] = [
     name: "Matt Finish Collection",
     tagline: "Anti-Glare Tactile Surface Engineering",
     description:
-      "Micro-blasted, fingerprint-resistant matte cellulose acetate engineered for ergonomic grip and understated European minimalism.",
+      "Micro-textured, fingerprint-resistant matte cellulose acetate engineered for ergonomic grip and understated European minimalism.",
     image: "/images/collection-matt.jpg",
     badge: "Tactile Precision",
   },
@@ -82,9 +82,9 @@ export const FRAMES: FrameSKU[] = [
     hinge: "5-Barrel German Silver",
     material: "8mm Laminated Cellulose Acetate",
     colorways: [
-      { name: "Black / Amber", hex: "#141416", secondaryHex: "#C87D32" },
-      { name: "Blue / Clear", hex: "#1D3557", secondaryHex: "#E5ECF4" },
-      { name: "Tortoise / Crystal", hex: "#5C3A21", secondaryHex: "#EAE6DF" },
+      { name: "Black / Amber", hex: "#14100E", secondaryHex: "#C87D32" },
+      { name: "Indigo / Clear", hex: "#1B263B", secondaryHex: "#EAE6DF" },
+      { name: "Tortoise / Crystal", hex: "#5C3A21", secondaryHex: "#F7F3EC" },
     ],
     image: "/images/collection-fusion.jpg",
     description:
@@ -104,9 +104,9 @@ export const FRAMES: FrameSKU[] = [
     hinge: "5-Barrel Titanium Core",
     material: "8mm Laminated Cellulose Acetate",
     colorways: [
-      { name: "Red / Black", hex: "#8B1E24", secondaryHex: "#111113" },
-      { name: "Green / Brown", hex: "#1F4E3D", secondaryHex: "#6D4C3D" },
-      { name: "Purple / Clear", hex: "#4C2A6A", secondaryHex: "#EFEFF2" },
+      { name: "Terracotta / Espresso", hex: "#B85D3B", secondaryHex: "#14100E" },
+      { name: "Olive / Havana", hex: "#354A3E", secondaryHex: "#6D4C3D" },
+      { name: "Plum / Crystal", hex: "#4A274F", secondaryHex: "#EFEAE2" },
     ],
     image: "/images/collection-fusion.jpg",
     description:
@@ -123,12 +123,12 @@ export const FRAMES: FrameSKU[] = [
     lensWidth: 54,
     bridge: 18,
     temple: 145,
-    hinge: "5-Barrel Precision Gold",
+    hinge: "5-Barrel Antique Brass",
     material: "10mm High-Density Acetate",
     colorways: [
-      { name: "Navy / Gold", hex: "#162447", secondaryHex: "#C8A26A" },
-      { name: "Burgundy / Silver", hex: "#5E1B28", secondaryHex: "#B8BCC4" },
-      { name: "Charcoal / White", hex: "#2A2D34", secondaryHex: "#F5F5F7" },
+      { name: "Indigo / Brass", hex: "#162447", secondaryHex: "#C59B5F" },
+      { name: "Burgundy / Silver", hex: "#5E1B28", secondaryHex: "#C2C5CC" },
+      { name: "Espresso / Alabaster", hex: "#261E1B", secondaryHex: "#F7F3EC" },
     ],
     image: "/images/hero-acetate.jpg",
     description:
@@ -148,8 +148,8 @@ export const FRAMES: FrameSKU[] = [
     hinge: "5-Barrel Gunmetal",
     material: "Matte Cellulose Acetate",
     colorways: [
-      { name: "Obsidian Matte", hex: "#18181B" },
-      { name: "Slate Graphite", hex: "#3F3F46" },
+      { name: "Obsidian Matte", hex: "#161413" },
+      { name: "Slate Graphite", hex: "#3F3D3B" },
       { name: "Deep Espresso", hex: "#3B2820" },
     ],
     image: "/images/collection-matt.jpg",
@@ -192,9 +192,9 @@ export const FRAMES: FrameSKU[] = [
     hinge: "5-Barrel Reinforced",
     material: "High-Density Matte Acetate",
     colorways: [
-      { name: "Carbon Black", hex: "#0F0F12" },
+      { name: "Carbon Espresso", hex: "#14100E" },
       { name: "Smoked Amber", hex: "#6F4E37" },
-      { name: "Nordic Grey", hex: "#646B73" },
+      { name: "Terracotta Clay", hex: "#9E4E33" },
     ],
     image: "/images/collection-matt.jpg",
     description:
@@ -216,7 +216,7 @@ export const FRAMES: FrameSKU[] = [
     colorways: [
       { name: "Havana Tortoise", hex: "#653E22" },
       { name: "Champagne Clear", hex: "#D6C5A9" },
-      { name: "Jet Black", hex: "#121214" },
+      { name: "Jet Espresso", hex: "#14100E" },
     ],
     image: "/images/collection-basics.jpg",
     description:
@@ -236,13 +236,13 @@ export const FRAMES: FrameSKU[] = [
     hinge: "5-Barrel Standard",
     material: "Cellulose Acetate",
     colorways: [
-      { name: "Classic Black", hex: "#141416" },
-      { name: "Warm Amber", hex: "#9E622B" },
-      { name: "Deep Navy", hex: "#1E2D4A" },
+      { name: "Classic Espresso", hex: "#181412" },
+      { name: "Warm Amber", hex: "#B87333" },
+      { name: "Deep Indigo", hex: "#1B263B" },
     ],
     image: "/images/collection-basics.jpg",
     description:
-      "Versatile optical staple engineered for progressive lenses and global retail volume programs.",
+      "Versatile optical staple engineered for progressive lenses and global retail programs.",
   },
   {
     sku: "BC003",
@@ -259,12 +259,86 @@ export const FRAMES: FrameSKU[] = [
     material: "Cellulose Acetate",
     colorways: [
       { name: "Double-Bridge Tortoise", hex: "#59341B" },
-      { name: "Smoked Crystal", hex: "#71717A" },
-      { name: "Matte Charcoal", hex: "#27272A" },
+      { name: "Smoked Crystal", hex: "#78716C" },
+      { name: "Matte Charcoal", hex: "#272422" },
     ],
     image: "/images/collection-basics.jpg",
     description:
       "Sculpted acetate aviator with ergonomic nose support and custom private-label temple branding.",
+  },
+];
+
+export const ACETATE_SWATCHES = [
+  {
+    id: "amber-tortoise",
+    name: "Raw Amber Tortoise",
+    origin: "Italian Lamination · Translucent",
+    finish: "Hand-Tumbled Gloss",
+    hex: "#B87333",
+    secondary: "#3A2212",
+    lightPass: "68% Warm Transmission",
+    note: "Warm honey-amber mottling that catches directional sunlight along beveled edges.",
+  },
+  {
+    id: "gujarat-terracotta",
+    name: "Gujarat Terracotta",
+    origin: "Indian Earth Palette · Satin",
+    finish: "Semi-Matte Velvet",
+    hex: "#B85D3B",
+    secondary: "#6E2E1A",
+    lightPass: "34% Earth Diffusion",
+    note: "Inspired by Western Indian architectural sandstone, softened for contemporary European wear.",
+  },
+  {
+    id: "midnight-indigo",
+    name: "Midnight Indigo",
+    origin: "Dual-Layer Fusion · Gloss",
+    finish: "Mirror Polish",
+    hex: "#162038",
+    secondary: "#C59B5F",
+    lightPass: "22% Deep Refraction",
+    note: "Rich indigo browline paired with crystal or antique brass core wire visibility.",
+  },
+  {
+    id: "espresso-matte",
+    name: "Espresso Obsidian",
+    origin: "Micro-Blasted · Anti-Glare",
+    finish: "Tactile Matte",
+    hex: "#1C1613",
+    secondary: "#3E342F",
+    lightPass: "0% Opaque Satin",
+    note: "Fingerprint-resistant micro-blasted acetate offering clinical grip and zero reflection.",
+  },
+];
+
+export const FIT_PRINCIPLES = [
+  {
+    code: "01 / BRIDGE",
+    title: "Anatomical Bridge Balance",
+    metric: "16mm – 22mm",
+    detail:
+      "Designed by practicing optometrists to distribute lens weight evenly across diverse global nose bridges without pressure points.",
+  },
+  {
+    code: "02 / TILT",
+    title: "Calibrated Pantoscopic Tilt",
+    metric: "8° – 10° Optical Angle",
+    detail:
+      "Front-to-temple inclination tuned for high-index and progressive prescriptions, minimizing peripheral distortion.",
+  },
+  {
+    code: "03 / HINGE",
+    title: "5-Barrel Precision Torque",
+    metric: "Auto-Screwed Alignment",
+    detail:
+      "Stress-tested 5-barrel metal hinges seated thermally into seasoned acetate for smooth, long-lasting temple tension.",
+  },
+  {
+    code: "04 / WEIGHT",
+    title: "Counterbalanced Temple Geometry",
+    metric: "135mm – 145mm",
+    detail:
+      "Tapered core-wired temples offset front-heavy prescription lenses so frames stay anchored throughout a 14-hour day.",
   },
 ];
 
@@ -282,7 +356,7 @@ export const MANUFACTURING_STEPS = [
   {
     step: "03",
     title: "Global Acetate & Hardware Sourcing",
-    detail: "Seasoned cellulose acetate sheets and 5-barrel precision hinges selected for stability.",
+    detail: "Seasoned plant-based cellulose acetate sheets and 5-barrel precision hinges.",
   },
   {
     step: "04",
@@ -302,7 +376,7 @@ export const MANUFACTURING_STEPS = [
   {
     step: "07",
     title: "Demo Lens Cutting & Laser Marking",
-    detail: "Custom SKU engraving, CE/ISO markings, and private-label logo laser etching.",
+    detail: "Custom SKU engraving, compliance markings, and private-label logo laser etching.",
   },
   {
     step: "08",
@@ -317,34 +391,61 @@ export const MANUFACTURING_STEPS = [
   {
     step: "10",
     title: "Global Branding & Export Packaging",
-    detail: "Custom cases, barcodes, and export-ready logistics with 15-day average turnaround.",
+    detail: "Custom cases, private-label sleeves, and export-ready international dispatch.",
   },
 ];
 
 export const FOUNDERS = [
   {
     name: "Jignesh Ajmera",
-    role: "Co-Founder · Optical Legacy",
-    credential: "B.Optom",
-    bio: "Carrying forward a family optical heritage since 1986, bridging clinical retail insight with scalable manufacturing.",
+    role: "Co-Founder & Board of Directors",
+    credential: "B.Optom · Optical Heritage Since 1986",
+    bio: "Carrying forward a family optical legacy dating back to 1986, Jignesh bridges decades of clinical optical retail insight with modern Indian eyewear manufacturing.",
   },
   {
     name: "Paras Shah",
-    role: "Co-Founder · Fit & Retail Innovation",
-    credential: "M.Optom",
-    bio: "Optical retail pioneer since 2002, dedicated to anatomical comfort, bridge ergonomics, and precision fit.",
+    role: "Co-Founder & Board of Directors",
+    credential: "M.Optom · Retail Pioneer Since 2002",
+    bio: "An optical retail pioneer since 2002, Paras champions anatomical comfort, nose-bridge ergonomics, and clinical precision across every frame silhouette.",
   },
   {
     name: "Chirag Gajjar",
-    role: "Co-Founder & Design Director",
-    credential: "M.Optom · Italy Trained (2017)",
-    bio: "Trained in eyewear design in Italy; directs EKA's global aesthetic language, material laminations, and CAD architecture.",
+    role: "Co-Founder, Director & Design Lead",
+    credential: "M.Optom · Eyewear Design Trained in Italy (2017)",
+    bio: "Formally trained in eyewear design in Italy in 2017, Chirag infuses Italian proportion discipline, acetate lamination artistry, and CAD architecture into EKA's Indian atelier.",
   },
   {
     name: "Alpesh Patel",
-    role: "Partner · Global Distribution",
-    credential: "20+ Years Optical Trade",
-    bio: "Veteran optical distribution leader connecting EKA's Gujarat atelier with international retail chains and OEM partners.",
+    role: "Partner & Board of Directors",
+    credential: "Joined 2024 · 20+ Years Optical Distribution",
+    bio: "A veteran optical distribution leader with over two decades representing premier eyewear brands, guiding EKA's national and international B2B partnerships.",
+  },
+];
+
+export const FACTORY_TIMELINE = [
+  {
+    year: "2021",
+    title: "Foundation in Gujarat",
+    detail:
+      "Three college optometrist friends—Jignesh Ajmera, Paras Shah, and Chirag Gajjar—founded EKA Eyewear to unite clinical optometry with Italian-trained design and Indian manufacturing.",
+  },
+  {
+    year: "2023",
+    title: "CNC Atelier & Craftsmanship Expansion",
+    detail:
+      "Expanded our Gujarat manufacturing floor with multi-axis CNC machining, automated 5-barrel hinge insertion, and multi-stage barrel tumbling for export-grade cellulose acetate.",
+  },
+  {
+    year: "2024",
+    title: "Strategic Partnership & National Trade Debut",
+    detail:
+      "Welcomed optical distribution veteran Alpesh Patel to the Board of Directors and showcased EKA's signature acetate collections at INOPTICS and IIOO Expo.",
+  },
+  {
+    year: "2025 – Present",
+    title: "Global OEM & International Clientele",
+    detail:
+      "Scaling private-label OEM partnerships, dual-color acetate laminations, and export-ready optical programs for international optical chains and independent boutiques.",
   },
 ];
 
@@ -355,9 +456,9 @@ export const MATERIAL_ROADMAP = [
     detail: "8mm–10mm single & dual-laminated plant-based acetate with hypoallergenic polish.",
   },
   {
-    phase: "2025 Release",
+    phase: "Expanding Line",
     title: "Precision Metal & Titanium",
-    detail: "Ultra-lightweight beta-titanium and stainless steel frames with custom nose pad arms.",
+    detail: "Ultra-lightweight titanium and stainless steel frames with custom nose pad arms.",
   },
   {
     phase: "In Development",
@@ -365,8 +466,34 @@ export const MATERIAL_ROADMAP = [
     detail: "High-impact memory polymers engineered for sport, activewear, and featherweight optics.",
   },
   {
-    phase: "R&D Lab",
+    phase: "R&D Atelier",
     title: "3D-Printed Bespoke Optics",
     detail: "Additive manufacturing for zero-waste custom-fit frames and rapid private-label runs.",
   },
 ];
+
+export const EXPORT_STANDARDS = [
+  {
+    label: "HYPOALLERGENIC",
+    title: "Plant-Based Cellulose Acetate",
+    detail: "Cotton & wood-pulp derived sheets seasoned to prevent warping across climates.",
+  },
+  {
+    label: "QUALITY DISCIPLINE",
+    title: "99.8% Clinical QC Standard",
+    detail: "Multi-point optometrist inspection for temple balance, lens groove, and polish.",
+  },
+  {
+    label: "PRIVATE LABEL",
+    title: "Turnkey OEM & Packaging",
+    detail: "Custom laser temple marking, branded demo lenses, and export-ready retail cases.",
+  },
+  {
+    label: "GLOBAL DESPATCH",
+    title: "Worldwide Export Readiness",
+    detail: "Dedicated B2B trade desk supporting optical buyers across Europe, MENA, APAC & Americas.",
+  },
+];
+
+// WhatsApp Business Trade Desk helper (uses clean prefilled message)
+export const WHATSAPP_BASE_URL = "https://wa.me/919876543210";

@@ -8,13 +8,19 @@ export interface SampleKitItem {
   frame: FrameSKU;
   colorway: string;
   quantity: number;
+  customNote?: string;
 }
 
 interface EkaContextValue {
   currency: CurrencyCode;
   setCurrency: (c: CurrencyCode) => void;
   sampleKit: SampleKitItem[];
-  addToKit: (frame: FrameSKU, colorway?: string, quantity?: number) => void;
+  addToKit: (
+    frame: FrameSKU,
+    colorway?: string,
+    quantity?: number,
+    customNote?: string
+  ) => void;
   removeFromKit: (sku: string, colorway: string) => void;
   clearKit: () => void;
   selectedFrame: FrameSKU | null;
@@ -23,6 +29,8 @@ interface EkaContextValue {
   setIsKitOpen: (open: boolean) => void;
   isCmdOpen: boolean;
   setIsCmdOpen: (open: boolean) => void;
+  isCatalogRequestOpen: boolean;
+  setIsCatalogRequestOpen: (open: boolean) => void;
 }
 
 const EkaContext = createContext<EkaContextValue | null>(null);
@@ -33,32 +41,40 @@ export function EkaProvider({ children }: { children: React.ReactNode }) {
   const [selectedFrame, setSelectedFrame] = useState<FrameSKU | null>(null);
   const [isKitOpen, setIsKitOpen] = useState(false);
   const [isCmdOpen, setIsCmdOpen] = useState(false);
+  const [isCatalogRequestOpen, setIsCatalogRequestOpen] = useState(false);
 
   const setCurrency = useCallback((c: CurrencyCode) => {
     setCurrencyState(c);
     toast.success(`Pricing switched to ${c}`, {
-      description: "All wholesale & RRP estimates updated live.",
+      description: "All sample & trade estimates updated live.",
     });
   }, []);
 
   const addToKit = useCallback(
-    (frame: FrameSKU, colorway?: string, quantity = 1) => {
+    (frame: FrameSKU, colorway?: string, quantity = 1, customNote?: string) => {
       const chosenColor = colorway ?? frame.colorways[0]?.name ?? "Standard";
       setSampleKit((prev) => {
         const existing = prev.find(
-          (item) => item.frame.sku === frame.sku && item.colorway === chosenColor
+          (item) =>
+            item.frame.sku === frame.sku &&
+            item.colorway === chosenColor &&
+            item.customNote === customNote
         );
         if (existing) {
           return prev.map((item) =>
-            item.frame.sku === frame.sku && item.colorway === chosenColor
+            item.frame.sku === frame.sku &&
+            item.colorway === chosenColor &&
+            item.customNote === customNote
               ? { ...item, quantity: item.quantity + quantity }
               : item
           );
         }
-        return [...prev, { frame, colorway: chosenColor, quantity }];
+        return [...prev, { frame, colorway: chosenColor, quantity, customNote }];
       });
       toast.success(`${frame.name} (${frame.sku}) added to Sample Kit`, {
-        description: `${chosenColor} · Qty ${quantity}`,
+        description: customNote
+          ? `${chosenColor} · ${customNote}`
+          : `${chosenColor} · Qty ${quantity}`,
         action: {
           label: "View Kit",
           onClick: () => setIsKitOpen(true),
@@ -105,6 +121,8 @@ export function EkaProvider({ children }: { children: React.ReactNode }) {
         setIsKitOpen,
         isCmdOpen,
         setIsCmdOpen,
+        isCatalogRequestOpen,
+        setIsCatalogRequestOpen,
       }}
     >
       {children}

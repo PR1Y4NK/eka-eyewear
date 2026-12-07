@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import {
+  Albert_Sans,
+  Fragment_Mono,
   Instrument_Serif,
-  JetBrains_Mono,
-  Plus_Jakarta_Sans,
 } from "next/font/google";
 import { Toaster } from "sonner";
 import "./globals.css";
@@ -12,10 +12,19 @@ import { Footer } from "@/components/footer";
 import { CommandPalette } from "@/components/command-palette";
 import { FrameDrawer } from "@/components/frame-drawer";
 import { SampleKitDrawer } from "@/components/sample-kit-drawer";
+import { PrivateCatalogDrawer } from "@/components/private-catalog-drawer";
 import { PwaRegister } from "@/components/pwa-register";
+import { SmoothScroll } from "@/components/smooth-scroll";
 
-const plusJakarta = Plus_Jakarta_Sans({
-  variable: "--font-plus-jakarta",
+const albertSans = Albert_Sans({
+  variable: "--font-albert-sans",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
+const fragmentMono = Fragment_Mono({
+  variable: "--font-fragment-mono",
+  weight: "400",
   subsets: ["latin"],
 });
 
@@ -26,18 +35,13 @@ const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
   title: {
-    default: "EKA Eyewear — Make in India. Made for the World.",
+    default: "EKA Eyewear — Made in India. Styled in Italy.",
     template: "%s · EKA Eyewear",
   },
   description:
-    "India's optometrist-founded luxury eyewear design & 5-axis CNC cellulose acetate manufacturing atelier. 30,000+ frames/month with 15-day turnaround.",
+    "India's optometrist-founded luxury eyewear atelier combining Italian eyewear design discipline with precision cellulose acetate craftsmanship in Gujarat.",
   applicationName: "EKA Eyewear",
   appleWebApp: {
     capable: true,
@@ -47,7 +51,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#09090B",
+  themeColor: "#14100E",
 };
 
 export default function RootLayout({
@@ -58,10 +62,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakarta.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} dark h-full antialiased`}
+      className={`${albertSans.variable} ${fragmentMono.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-[#09090B] text-[#F7F5F0]">
+      <body className="flex min-h-full flex-col bg-[#14100E] text-[#F7F3EC]">
         <EkaProvider>
+          <SmoothScroll />
           <PwaRegister />
           <Navbar />
           <main className="flex-1">{children}</main>
@@ -69,14 +74,15 @@ export default function RootLayout({
           <CommandPalette />
           <FrameDrawer />
           <SampleKitDrawer />
+          <PrivateCatalogDrawer />
           <Toaster
             theme="dark"
             position="bottom-right"
             toastOptions={{
               style: {
-                background: "#121216",
-                border: "1px solid rgba(255,255,255,0.12)",
-                color: "#F7F5F0",
+                background: "#14100E",
+                border: "1px solid rgba(247,243,236,0.16)",
+                color: "#F7F3EC",
               },
             }}
           />

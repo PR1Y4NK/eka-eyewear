@@ -28,3 +28,32 @@
   3. WhatsApp Business Direct Inquiry button
   4. Multi-currency (`USD` / `EUR` / `GBP` / `INR`) live pricing (`NumberFlow`)
   5. International certifications (`ISO 9001` / `CE` / `FDA`) & Gujarat factory details
+
+## Indo-Italian Atelier Direction (Confirmed Context)
+- **Color Palette Fusion (Palette A + Palette C):**
+  - Dark Acts (Hero & Footer): Deep Espresso (`#14100E`) / Midnight Ink (`#0D0C10`)
+  - Light Acts (Manifesto, Collections, Atelier, Founders): Warm Alabaster (`#F7F3EC`)
+  - Primary Accents: Gujarat Terracotta (`#B85D3B`) + Raw Amber Acetate (`#C87D32`) + Antique Brass (`#C59B5F`)
+- **Manufacturing & Expansion Facts:**
+  - Current Capacity: **20,000+ frames / month** (Gujarat, India)
+  - Expansion Target (next 6 months): **50,000 – 60,000 frames / month**
+  - International Milestone: **MIDO Eyewear Show, Milan — February 2028**
+- **Brand Essence:** Made in India (cultural craft, manufacturing scale) + Styled in Italy (Italy-trained Design Director, European optical proportions) — built for global B2B clientele & orders.
+
+## Confidentiality & IP Guardrails (Confirmed)
+- **DO NOT display publicly:** MIDO Milan 2028 (unconfirmed), 20,000 → 60,000 frames/month capacity numbers (private), or public downloadable PDF lookbooks/technical spec sheets (design copyright protection).
+- **DO include:**
+  - Interactive **OEM / Private-Label Customizer** (safe visual preview of buyer's brand/temple engraving & finish without exposing CAD/IP)
+  - **Direct Order & Sample Kit Drawer (`vaul`)** + **WhatsApp Business Trade Desk**
+  - **Indo-Italian Provenance** (Palette A + C fusion + `olta-nachfolge.com` motion & layout)
+
+## Final Confirmed Architecture & Page Split
+- **Features Approved:** All 6 IP-safe features (OEM Private-Label Studio, Sample Kit + WhatsApp Trade Desk, Request-Only Private Catalog, Optometrist Fit & Ergonomics Guide, Tactile Acetate & Finish Explorer, Indo-Italian Provenance & Export Readiness).
+- **Multi-Page Structure:** Keep pages cleanly separated (do NOT cram everything on `/`):
+  - `/` — Clean 5-act `olta-nachfolge.com` editorial homepage (Hero, Manifesto, Curated Collections preview, Tactile Acetate Explorer, Dark Partner CTA/Footer)
+  - `/collections` — Full 9-SKU catalog + `vaul` Quick-View + Request Private Catalog
+  - `/oem-studio` — Interactive OEM / Private-Label Customizer (live temple laser-engraving preview)
+  - `/atelier` — Optometrist Fit & Ergonomics Guide + 10-Step CNC Workflow + Export Readiness
+  - `/our-story` — Dedicated Board of Directors (4 founders/partners) & Year-by-Year Factory History (2021 → 2025)
+  - `/contact` — B2B Partner Inquiry + WhatsApp Business Trade Desk + Private Catalog Request
+- **Strict NDA Rule:** Never mention any confidential Indian brand collaborations, NDA accounts, unconfirmed MIDO 2028 dates, or private 20k–60k production numbers.

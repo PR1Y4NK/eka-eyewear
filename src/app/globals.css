@@ -1,32 +1,46 @@
 @import "tailwindcss";
 
 :root {
-  --background: #09090B;
-  --foreground: #F7F5F0;
+  --espresso: #14100e;
+  --espresso-soft: #1d1714;
+  --alabaster: #f7f3ec;
+  --alabaster-soft: #efe9de;
+  --terracotta: #b85d3b;
+  --amber: #c87d32;
+  --brass: #c59b5f;
+  --ink-muted: #5c524b;
+  --light-muted: #a89f96;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-plus-jakarta), system-ui, sans-serif;
+  --color-background: var(--espresso);
+  --color-foreground: var(--alabaster);
+  --font-sans: var(--font-albert-sans), system-ui, -apple-system, sans-serif;
   --font-serif: var(--font-instrument-serif), Georgia, serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-mono: var(--font-fragment-mono), ui-monospace, monospace;
 }
 
 html {
-  background: #09090B;
-  color: #F7F5F0;
-  scroll-behavior: smooth;
+  background: var(--espresso);
+  color: var(--alabaster);
 }
 
 body {
-  background: #09090B;
-  color: #F7F5F0;
-  font-family: var(--font-plus-jakarta), system-ui, sans-serif;
+  background: var(--espresso);
+  color: var(--alabaster);
+  font-family: var(--font-albert-sans), system-ui, sans-serif;
   overflow-x: hidden;
 }
 
 ::selection {
-  background: rgba(200, 162, 106, 0.35);
-  color: #F7F5F0;
+  background: rgba(184, 93, 59, 0.28);
+  color: inherit;
+}
+
+/* Subtle organic wave divider (olta-nachfolge inspired) */
+.wave-divider {
+  width: 100%;
+  max-width: 180px;
+  height: 16px;
+  opacity: 0.45;
 }
