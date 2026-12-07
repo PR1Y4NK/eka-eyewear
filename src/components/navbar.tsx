@@ -95,11 +95,11 @@ export function Navbar() {
               </span>
               <span
                 className={cn(
-                  "mt-1 font-mono text-[9px] tracking-[0.16em] transition-colors duration-300",
+                  "mt-1 font-mono text-[9px] tracking-[0.14em] transition-colors duration-300",
                   isLightSurface ? "text-[#5A504B]" : "text-[#B2A99F]"
                 )}
               >
-                INDIA · ITALY
+                GUJARAT, INDIA · EST. 2021
               </span>
             </div>
           </Link>

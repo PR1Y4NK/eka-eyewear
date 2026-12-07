@@ -65,3 +65,4 @@
   - Light Editorial Acts: Warm Jaipur Sandstone Ivory (`#FBF6EE`) with subtle tile texture
   - Vibrant Accents: Saffron Marigold (`#E09132`), Sindoor Terracotta Crimson (`#B83B2E`), Peacock Emerald (`#136F63`), Royal Gold (`#D4A24C`)
 - **Italian Essence:** Clean, finished modern product presentation, refined typography (`Albert Sans` + `Instrument Serif` + `Fragment Mono`), and `olta-nachfolge.com` motion discipline.
+- **Logo Sub-line:** `GUJARAT, INDIA · EST. 2021` (authentic Indian origin; keep Italian design influence in editorial story copy, not as a co-origin in the logo).
