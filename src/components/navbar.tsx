@@ -64,11 +64,11 @@ export function Navbar() {
       <header
         className={cn(
           "fixed inset-x-0 top-0 z-40 transition-all duration-300",
-          isLightSurface ? "text-[#14100E]" : "text-[#F7F3EC]",
+          isLightSurface ? "text-[#161214]" : "text-[#FBF6EE]",
           isScrolled &&
             (isLightSurface
-              ? "bg-[#F7F3EC]/85 backdrop-blur-md border-b border-[#14100E]/8"
-              : "bg-[#14100E]/75 backdrop-blur-md border-b border-[#F7F3EC]/10")
+              ? "bg-[#FBF6EE]/88 backdrop-blur-md border-b border-[#D4A24C]/25"
+              : "bg-[#0E111B]/82 backdrop-blur-md border-b border-[#D4A24C]/20")
         )}
       >
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8">

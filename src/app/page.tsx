@@ -3,73 +3,71 @@ import Link from "next/link";
 import { HeroSection } from "@/components/hero-section";
 import { AcetateExplorer } from "@/components/acetate-explorer";
 import { SplitLink } from "@/components/split-link";
+import { HeritageTileBorder, LotusDivider } from "@/components/indian-motifs";
 import { COLLECTIONS } from "@/data/eka-data";
+
+const JEWEL_ACCENTS = [
+  "bg-[#E09132]/15 text-[#9A5B0B] border-[#E09132]/40",
+  "bg-[#B83B2E]/12 text-[#B83B2E] border-[#B83B2E]/35",
+  "bg-[#136F63]/12 text-[#136F63] border-[#136F63]/35",
+];
 
 export default function HomePage() {
   return (
     <>
-      {/* Act 1: 100vh Deep Espresso Hero */}
+      {/* Act 1: 100vh Royal Peacock-Obsidian Hero with Jaali Heritage Filigree */}
       <HeroSection />
 
-      {/* Act 2: Warm Alabaster Editorial Manifesto (Olta Nachfolge cadence) */}
+      {/* Jewel-Toned Indian Palace Tile Inlay Transition */}
+      <HeritageTileBorder />
+
+      {/* Act 2: Warm Jaipur Sandstone Editorial Manifesto */}
       <section
         id="manifesto"
         data-surface="light"
-        className="bg-[#F7F3EC] px-5 py-28 text-[#14100E] sm:px-8 sm:py-36"
+        className="bg-jaali-light bg-[#FBF6EE] px-5 py-28 text-[#161214] sm:px-8 sm:py-36"
       >
-        <div className="mx-auto max-w-[720px] text-center">
-          <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#B85D3B]">
-            / THE ESSENCE
+        <div className="mx-auto max-w-[740px] text-center">
+          <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#B83B2E]">
+            / THE ESSENCE OF EKA
           </span>
           <h2 className="mt-5 text-3xl font-semibold tracking-[-0.03em] sm:text-5xl sm:leading-[1.12]">
-            Indian Craftsmanship.{" "}
-            <span className="font-serif font-normal italic text-[#B85D3B]">
-              Italian Discipline.
+            Soul of India.{" "}
+            <span className="font-serif font-normal italic text-[#136F63]">
+              Finish of Italy.
             </span>
           </h2>
-          <p className="mt-7 text-base leading-[1.75] text-[#5C524B] sm:text-lg">
-            EKA Eyewear was founded in Gujarat by clinical optometrists with
-            formal eyewear design training in Italy. Every frame balances
-            anatomical fit science with European proportion—crafted from
-            seasoned plant-based cellulose acetate and 5-barrel precision hinges
-            for optical houses worldwide.
+          <p className="mt-7 text-base leading-[1.78] text-[#5A504B] sm:text-lg">
+            Like India&apos;s timeless architecture and rich artistic traditions,
+            every EKA frame carries unmistakable character—shaped by clinical
+            optometrists in Gujarat and refined through Italian eyewear design
+            training. Vibrant in heritage, disciplined in proportion, and built
+            to travel the world.
           </p>
 
           <div className="mt-10 flex justify-center">
             <SplitLink
               href="/our-story"
-              className="text-lg font-medium text-[#14100E] decoration-[#B85D3B] hover:text-[#B85D3B]"
+              className="text-lg font-medium text-[#161214] decoration-[#B83B2E] hover:text-[#B83B2E]"
             >
               Our Story &amp; Board →
             </SplitLink>
           </div>
 
-          {/* Minimal organic wave divider */}
-          <div className="mt-20 flex justify-center" aria-hidden="true">
-            <svg
-              viewBox="0 0 180 16"
-              fill="none"
-              className="wave-divider text-[#14100E]"
-            >
-              <path
-                d="M2 8C22 2 42 14 62 8C82 2 102 14 122 8C142 2 162 14 178 8"
-                stroke="currentColor"
-                strokeWidth="1.2"
-                strokeLinecap="round"
-              />
-            </svg>
+          <div className="mt-20">
+            <LotusDivider />
           </div>
         </div>
       </section>
 
-      {/* Act 3: Curated Collections Preview (Cleanly links to /collections & /oem-studio) */}
+      {/* Act 3: Curated Collections Preview */}
       <section
         data-surface="light"
-        className="bg-[#F7F3EC] px-5 pb-28 text-[#14100E] sm:px-8 sm:pb-36"
+        className="bg-[#FBF6EE] px-5 pb-28 text-[#161214] sm:px-8 sm:pb-36"
       >
         <div className="mx-auto max-w-6xl">
           <div className="mx-auto max-w-[700px] text-center">
-            <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#B85D3B]">
+            <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#136F63]">
               / SIGNATURE SERIES
             </span>
             <h2 className="mt-4 text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
@@ -82,9 +80,9 @@ export default function HomePage() {
               <Link
                 key={col.id}
                 href="/collections"
-                className="group flex flex-col"
+                className="group flex flex-col rounded-3xl border border-[#161214]/10 bg-white p-4 shadow-[0_10px_32px_rgba(22,18,20,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D4A24C]"
               >
-                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#14100E]/12 bg-[#EFE9DE]">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#F3EADC]">
                   <Image
                     src={col.image}
                     alt={col.name}
@@ -93,15 +91,19 @@ export default function HomePage() {
                     sizes="(max-width: 768px) 100vw, 33vw"
                   />
                 </div>
-                <span className="mt-4 font-mono text-[10px] uppercase tracking-[0.2em] text-[#B85D3B]">
-                  0{idx + 1} · {col.badge}
-                </span>
-                <h3 className="mt-1 text-xl font-semibold tracking-tight text-[#14100E] group-hover:text-[#B85D3B] transition-colors">
-                  {col.name}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#5C524B]">
-                  {col.tagline}
-                </p>
+                <div className="px-1 pt-4">
+                  <span
+                    className={`inline-block rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.16em] ${JEWEL_ACCENTS[idx % JEWEL_ACCENTS.length]}`}
+                  >
+                    0{idx + 1} · {col.badge}
+                  </span>
+                  <h3 className="mt-2.5 text-xl font-semibold tracking-tight text-[#161214] transition-colors group-hover:text-[#B83B2E]">
+                    {col.name}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#5A504B]">
+                    {col.tagline}
+                  </p>
+                </div>
               </Link>
             ))}
           </div>
@@ -109,13 +111,13 @@ export default function HomePage() {
           <div className="mt-14 flex flex-wrap items-center justify-center gap-8">
             <SplitLink
               href="/collections"
-              className="text-lg font-medium text-[#14100E] decoration-[#B85D3B] hover:text-[#B85D3B]"
+              className="text-lg font-medium text-[#161214] decoration-[#B83B2E] hover:text-[#B83B2E]"
             >
               Explore All Collections →
             </SplitLink>
             <SplitLink
               href="/oem-studio"
-              className="text-lg font-medium text-[#14100E] decoration-[#14100E]/40 hover:text-[#B85D3B]"
+              className="text-lg font-medium text-[#161214] decoration-[#136F63] hover:text-[#136F63]"
             >
               Launch OEM Studio →
             </SplitLink>
@@ -126,16 +128,16 @@ export default function HomePage() {
       {/* Act 4: Tactile Acetate & Finish Explorer */}
       <section
         data-surface="light"
-        className="border-t border-[#14100E]/10 bg-[#EFE9DE] px-5 py-24 text-[#14100E] sm:px-8 sm:py-32"
+        className="bg-jaali-light border-t border-[#D4A24C]/25 bg-[#F3EADC] px-5 py-24 text-[#161214] sm:px-8 sm:py-32"
       >
         <AcetateExplorer />
 
         <div className="mt-16 text-center">
           <SplitLink
             href="/atelier"
-            className="text-lg font-medium text-[#14100E] decoration-[#B85D3B] hover:text-[#B85D3B]"
+            className="text-lg font-medium text-[#161214] decoration-[#B83B2E] hover:text-[#B83B2E]"
           >
-            Explore Craft &amp; Clinical Fit →
+            Explore Craft, Factory &amp; Fit →
           </SplitLink>
         </div>
       </section>

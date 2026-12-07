@@ -26,7 +26,8 @@
 - **`/contact`:** B2B Partner Form + **WhatsApp Business Trade Desk** + **Request Private Catalog**
 
 ## Motion & Design System
-- **Palette A + C Fusion:** Deep Espresso `#14100E`, Warm Alabaster `#F7F3EC`, Gujarat Terracotta `#B85D3B`, Raw Amber `#C87D32`, Antique Brass `#C59B5F`
+- **Vibrant Indian Heritage × Italian Design Palette:** Royal Peacock-Obsidian (`#0E111B`), Warm Jaipur Sandstone Ivory (`#FBF6EE`), Saffron Marigold (`#E09132`), Sindoor Terracotta Crimson (`#B83B2E`), Peacock Emerald (`#136F63`), Royal Gold (`#D4A24C`)
+- **Indian Architectural Motifs (`src/components/indian-motifs.tsx`):** Palace *jaali* / heritage floor-tile latticework backgrounds (`.bg-jaali-dark`, `.bg-jaali-light`), jewel-toned `HeritageTileBorder` inlays between acts, and `LotusDivider` filigree ornaments
 - **Olta Nachfolge Motion:** `Albert Sans` + `Fragment Mono` + `Instrument Serif`, **Lenis** inertial smooth scroll, **adaptive sticky navbar color inversion**, **mechanical split-character hover**, full-height slide-over `MENU` drawer
 - **Strict NDA & IP Compliance:** Zero MIDO 2028 mentions, zero private capacity numbers (`20k`/`30k`/`60k`), zero public PDF downloads, zero confidential client collaborations.
 

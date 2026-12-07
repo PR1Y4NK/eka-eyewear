@@ -57,3 +57,11 @@
   - `/our-story` — Dedicated Board of Directors (4 founders/partners) & Year-by-Year Factory History (2021 → 2025)
   - `/contact` — B2B Partner Inquiry + WhatsApp Business Trade Desk + Private Catalog Request
 - **Strict NDA Rule:** Never mention any confidential Indian brand collaborations, NDA accounts, unconfirmed MIDO 2028 dates, or private 20k–60k production numbers.
+
+## Vibrant Indian Heritage × Italian Design Direction (Confirmed)
+- **Cultural Identity:** Unmistakably **Indian** — vibrant royal Indian colors and heritage architectural motifs (palace *jaali* latticework, heritage hotel floor-tile geometry, lotus filigree) woven subtly into dark and sandstone backgrounds so international visitors immediately feel Indian culture and hospitality.
+- **Vibrant Indian Luxury Palette:**
+  - Dark Luxury Acts: Royal Peacock-Obsidian (`#0E111B`) with subtle gold/saffron *jaali* tile filigree in the background
+  - Light Editorial Acts: Warm Jaipur Sandstone Ivory (`#FBF6EE`) with subtle tile texture
+  - Vibrant Accents: Saffron Marigold (`#E09132`), Sindoor Terracotta Crimson (`#B83B2E`), Peacock Emerald (`#136F63`), Royal Gold (`#D4A24C`)
+- **Italian Essence:** Clean, finished modern product presentation, refined typography (`Albert Sans` + `Instrument Serif` + `Fragment Mono`), and `olta-nachfolge.com` motion discipline.
