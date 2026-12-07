@@ -20,8 +20,8 @@
   - Act 4 (Warm Alabaster Soft `#EFE9DE`): Interactive **Tactile Acetate & Finish Explorer** + link to `/atelier`
   - Act 5 (Deep Espresso `#14100E` Footer): Partner CTA, **Request Private Catalog**, **WhatsApp Business Trade Desk**, 2-column `Fragment Mono` directory
 - **`/collections`:** Filterable 9-SKU catalog (`vaul` Quick-View, `NumberFlow` live `USD/EUR/GBP/INR` pricing, Sample Kit) + **Request Private Catalog** gated verification banner (no public PDF)
-- **`/oem-studio`:** Interactive **OEM / Private-Label Studio** (custom temple laser engraving preview, acetate colorway, finish, packaging, add to Sample Kit or WhatsApp OEM Desk)
-- **`/atelier` (and `/manufacturing` alias):** **Optometrist-Led Clinical Fit & Ergonomics Guide**, interactive **10-Step CNC Workflow**, **Export Readiness**, and Material Roadmap
+- **`/oem-studio`:** Live interactive SVG **OEM / Private-Label Studio** (real-time full-acetate silhouette switching, instant colorway & dual-lamination/matte/gloss finish updates, 5-barrel hinge metal & lens tint selector, Front/Temple laser-engraving toggle, Sample Kit & WhatsApp OEM Desk)
+- **`/atelier` (and `/manufacturing` alias):** **Optometrist-Led Clinical Fit & Ergonomics Guide**, interactive **10-Step CNC Workflow**, **Inside the Gujarat Atelier Factory Gallery** (`factory-cnc.jpg`, `factory-polishing.jpg`, `factory-qc.jpg` — ready for real factory photo drop-in), **Export Readiness**, and Material Roadmap
 - **`/our-story`:** Dedicated **4-Member Board of Directors** (*Jignesh Ajmera*, *Paras Shah*, *Chirag Gajjar*, *Alpesh Patel*) & **Year-by-Year Factory History** (`2021` → `2025`)
 - **`/contact`:** B2B Partner Form + **WhatsApp Business Trade Desk** + **Request Private Catalog**
 

@@ -171,10 +171,80 @@ export function ManufacturingSection() {
         </div>
       </div>
 
-      {/* 3. Export Readiness & Material Roadmap */}
+      {/* 3. Inside Our Gujarat Atelier — Factory Gallery */}
+      <div className="border-t border-[#14100E]/12 pt-20">
+        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#B85D3B]">
+              03 · INSIDE THE GUJARAT ATELIER
+            </span>
+            <h2 className="mt-2 text-3xl font-semibold tracking-[-0.03em] text-[#14100E] sm:text-4xl">
+              Precision Floor &amp; Finishing Stations
+            </h2>
+          </div>
+          <p className="max-w-[46ch] text-sm leading-relaxed text-[#5C524B]">
+            A look across our multi-axis CNC machining bays, wood-chip barrel
+            tumbling drums, and optometrist-led inspection benches.
+          </p>
+        </div>
+
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+          {[
+            {
+              src: "/images/factory-cnc.jpg",
+              tag: "BAY 01 · CNC MILLING",
+              title: "5-Axis Acetate Machining",
+              caption:
+                "Seasoned cellulose acetate fronts milled to micron-level bridge and bevel geometry.",
+            },
+            {
+              src: "/images/factory-polishing.jpg",
+              tag: "BAY 02 · FINISHING",
+              title: "Barrel Tumbling & Hand Buffing",
+              caption:
+                "Multi-stage beechwood drumming followed by artisanal cotton-wheel polishing.",
+            },
+            {
+              src: "/images/factory-qc.jpg",
+              tag: "BAY 03 · CLINICAL QC",
+              title: "Optometrist Inspection Bench",
+              caption:
+                "Caliper alignment, 5-barrel hinge torque checks, and optical finish verification.",
+            },
+          ].map((photo) => (
+            <figure
+              key={photo.tag}
+              className="group overflow-hidden rounded-3xl border border-[#14100E]/12 bg-white"
+            >
+              <div className="relative aspect-[4/3] overflow-hidden bg-[#14100E]">
+                <Image
+                  src={photo.src}
+                  alt={photo.title}
+                  fill
+                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                />
+              </div>
+              <figcaption className="p-5">
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#B85D3B]">
+                  {photo.tag}
+                </span>
+                <h3 className="mt-1 text-lg font-semibold text-[#14100E]">
+                  {photo.title}
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#5C524B]">
+                  {photo.caption}
+                </p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+
+      {/* 4. Export Readiness & Material Roadmap */}
       <div className="border-t border-[#14100E]/12 pt-20">
         <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#B85D3B]">
-          03 · EXPORT READINESS &amp; MATERIAL ROADMAP
+          04 · EXPORT READINESS &amp; MATERIAL ROADMAP
         </span>
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {EXPORT_STANDARDS.map((std) => (
