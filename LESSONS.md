@@ -27,3 +27,7 @@
 ### 6. PWA Service Worker Serving Unstyled HTML on Localhost / Across Builds
 - **Context:** Opening `http://localhost:3000` after a server restart/rebuild rendered unstyled HTML because `public/sw.js` had cached `/` HTML referencing old `/_next/static/css/*.css` hashes (or served cached HTML while the local server was down).
 - **Lesson:** Never register a caching Service Worker on `localhost` / `127.0.0.1` (unregister existing SWs and clear caches on localhost in `PwaRegister`), and never cache Next.js HTML or `/_next/` hashed chunks in `sw.js`.
+
+### 7. Windows `git push` Hanging in Background Tasks
+- **Context:** Earlier `git push` commands hung indefinitely in the background waiting for Git Credential Manager.
+- **Lesson:** Run `gh auth setup-git` once so Git uses the authenticated `gh` CLI keyring token directly—after that, `git push` completes cleanly in seconds without hanging.

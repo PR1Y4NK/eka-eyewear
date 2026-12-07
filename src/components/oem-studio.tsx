@@ -102,7 +102,7 @@ export function OemStudio() {
 
         {/* Subtle Architectural Caliper Guide Lines */}
         <line x1="60" y1="242" x2="580" y2="242" stroke="#F7F3EC" strokeOpacity="0.12" strokeDasharray="4 4" />
-        <text x="320" y="262" textAnchor="middle" fill="#A89F96" fontSize="11" fontFamily="monospace" letterSpacing="2">
+        <text x="320" y="264" textAnchor="middle" fill="#D4A24C" fontSize="14" fontFamily="monospace" letterSpacing="2">
           {`${selectedFrame.lensWidth}mm LENS  ·  ${selectedFrame.bridge}mm BRIDGE  ·  ${selectedFrame.temple}mm TEMPLE`}
         </text>
 
@@ -274,10 +274,10 @@ export function OemStudio() {
 
       <text
         x="320"
-        y="246"
+        y="248"
         textAnchor="middle"
-        fill="#A89F96"
-        fontSize="11"
+        fill="#D4A24C"
+        fontSize="14"
         fontFamily="monospace"
         letterSpacing="2"
       >
@@ -296,12 +296,12 @@ export function OemStudio() {
               <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#C59B5F]">
                 INTERACTIVE ACETATE STUDIO · {selectedFrame.sku}
               </span>
-              <div className="flex rounded-full border border-[#F7F3EC]/15 bg-[#F7F3EC]/[0.05] p-0.5">
+              <div className="flex rounded-full border border-[#F7F3EC]/15 bg-[#F7F3EC]/[0.05] p-1">
                 <button
                   type="button"
                   onClick={() => setViewMode("front")}
                   className={cn(
-                    "rounded-full px-3 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors cursor-pointer",
+                    "min-h-[36px] rounded-full px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer",
                     viewMode === "front"
                       ? "bg-[#F7F3EC] text-[#14100E]"
                       : "text-[#A89F96] hover:text-[#F7F3EC]"
@@ -313,7 +313,7 @@ export function OemStudio() {
                   type="button"
                   onClick={() => setViewMode("temple")}
                   className={cn(
-                    "rounded-full px-3 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors cursor-pointer",
+                    "min-h-[36px] rounded-full px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer",
                     viewMode === "temple"
                       ? "bg-[#F7F3EC] text-[#14100E]"
                       : "text-[#A89F96] hover:text-[#F7F3EC]"

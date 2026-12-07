@@ -40,7 +40,7 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: EXPO }}
-          className="inline-flex items-center gap-2.5 rounded-full border border-[#D4A24C]/35 bg-[#0E111B]/70 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.22em] text-[#E09132] backdrop-blur-md"
+          className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-[#D4A24C]/35 bg-[#0E111B]/70 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#E09132] backdrop-blur-md sm:gap-2.5 sm:px-4 sm:text-[11px] sm:tracking-[0.22em]"
         >
           <span className="h-1.5 w-1.5 rounded-full bg-[#E09132]" />
           <span>HERITAGE OF INDIA · DESIGN OF ITALY</span>

@@ -33,9 +33,9 @@ export function Navbar() {
   // Adaptive color inversion based on underlying [data-surface="light"|"dark"]
   useEffect(() => {
     const detectSurface = () => {
-      setIsScrolled(window.scrollY > 24);
+      setIsScrolled(window.scrollY > 16);
       const sections = document.querySelectorAll<HTMLElement>("[data-surface]");
-      const probeY = 36;
+      const probeY = 44;
       for (const el of sections) {
         const rect = el.getBoundingClientRect();
         if (rect.top <= probeY && rect.bottom >= probeY) {
@@ -48,9 +48,11 @@ export function Navbar() {
 
     detectSurface();
     window.addEventListener("scroll", detectSurface, { passive: true });
+    window.addEventListener("touchmove", detectSurface, { passive: true });
     window.addEventListener("resize", detectSurface);
     return () => {
       window.removeEventListener("scroll", detectSurface);
+      window.removeEventListener("touchmove", detectSurface);
       window.removeEventListener("resize", detectSurface);
     };
   }, [pathname]);
@@ -64,37 +66,37 @@ export function Navbar() {
       <header
         className={cn(
           "fixed inset-x-0 top-0 z-40 transition-all duration-300",
-          isLightSurface ? "text-[#161214]" : "text-[#FBF6EE]",
-          isScrolled &&
-            (isLightSurface
-              ? "bg-[#FBF6EE]/88 backdrop-blur-md border-b border-[#D4A24C]/25"
-              : "bg-[#0E111B]/82 backdrop-blur-md border-b border-[#D4A24C]/20")
+          isLightSurface
+            ? "bg-[#FBF6EE]/92 text-[#161214] backdrop-blur-md border-b border-[#D4A24C]/25"
+            : isScrolled
+              ? "bg-[#0E111B]/90 text-[#FBF6EE] backdrop-blur-md border-b border-[#D4A24C]/20"
+              : "bg-transparent text-[#FBF6EE]"
         )}
       >
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:h-20 sm:px-8">
           {/* Wordmark */}
           <Link
             href="/"
-            className="group flex items-center gap-3 focus-visible:outline-none"
+            className="group flex min-h-[44px] items-center gap-2.5 focus-visible:outline-none sm:gap-3"
           >
             <span
               className={cn(
-                "flex h-8 w-8 items-center justify-center rounded-full border font-mono text-[10px] tracking-widest transition-colors duration-300",
+                "flex h-8 w-8 shrink-0 items-center justify-center rounded-full border font-mono text-[10px] tracking-widest transition-colors duration-300",
                 isLightSurface
-                  ? "border-[#14100E]/30 text-[#14100E]"
-                  : "border-[#C59B5F]/50 text-[#C59B5F]"
+                  ? "border-[#161214]/30 text-[#161214]"
+                  : "border-[#E09132]/55 text-[#E09132]"
               )}
             >
               EKA
             </span>
             <div className="flex flex-col leading-none">
-              <span className="text-sm font-semibold tracking-[0.2em]">
+              <span className="text-xs font-semibold tracking-[0.18em] sm:text-sm sm:tracking-[0.2em]">
                 EKA EYEWEAR
               </span>
               <span
                 className={cn(
-                  "mt-1 font-mono text-[9px] tracking-[0.18em] transition-colors duration-300",
-                  isLightSurface ? "text-[#5C524B]" : "text-[#A89F96]"
+                  "mt-1 font-mono text-[9px] tracking-[0.16em] transition-colors duration-300",
+                  isLightSurface ? "text-[#5A504B]" : "text-[#B2A99F]"
                 )}
               >
                 INDIA · ITALY
@@ -103,13 +105,11 @@ export function Navbar() {
           </Link>
 
           {/* Right Action Cluster */}
-          <div className="flex items-center gap-3 sm:gap-5">
+          <div className="flex items-center gap-2 sm:gap-5">
             <button
               type="button"
               onClick={() => setIsCmdOpen(true)}
-              className={cn(
-                "hidden items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] transition-opacity hover:opacity-70 md:inline-flex cursor-pointer"
-              )}
+              className="hidden min-h-[44px] items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] transition-opacity hover:opacity-70 md:inline-flex cursor-pointer"
               aria-label="Open command palette"
             >
               <Search className="h-3.5 w-3.5" />
@@ -120,16 +120,13 @@ export function Navbar() {
               aria-label="Select currency"
               value={currency}
               onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
-              className={cn(
-                "bg-transparent font-mono text-[11px] uppercase tracking-[0.12em] outline-none cursor-pointer",
-                isLightSurface ? "text-[#14100E]" : "text-[#F7F3EC]"
-              )}
+              className="min-h-[44px] bg-transparent px-1 font-mono text-[11px] uppercase tracking-[0.1em] text-current outline-none cursor-pointer"
             >
               {(Object.keys(CURRENCIES) as CurrencyCode[]).map((code) => (
                 <option
                   key={code}
                   value={code}
-                  className="bg-[#14100E] text-[#F7F3EC]"
+                  className="bg-[#0E111B] text-[#FBF6EE]"
                 >
                   {code}
                 </option>
@@ -139,10 +136,10 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setIsKitOpen(true)}
-              className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] transition-opacity hover:opacity-70 cursor-pointer"
+              className="inline-flex min-h-[44px] min-w-[40px] items-center justify-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-current transition-opacity hover:opacity-70 cursor-pointer"
               aria-label="Open Sample Kit"
             >
-              <ShoppingBag className="h-3.5 w-3.5" />
+              <ShoppingBag className="h-4 w-4" />
               <span className="tabular-nums">
                 <NumberFlow value={kitCount} />
               </span>
@@ -152,7 +149,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
-              className="group font-mono text-xs uppercase tracking-[0.2em] cursor-pointer"
+              className="group inline-flex min-h-[44px] items-center pl-1 font-mono text-xs uppercase tracking-[0.18em] text-current cursor-pointer"
               aria-label="Open navigation menu"
             >
               <SplitText text="MENU" />
@@ -161,25 +158,25 @@ export function Navbar() {
         </div>
       </header>
 
-      {/* Full-Height Slide-Over Navigation Drawer (Olta Nachfolge style) */}
+      {/* Full-Height Slide-Over Navigation Drawer (Mobile-Safe 100vw) */}
       <AnimatePresence>
         {menuOpen && (
-          <div className="fixed inset-0 z-50 flex justify-end">
+          <div className="fixed inset-0 z-50 flex justify-end overflow-hidden">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.3 }}
               onClick={() => setMenuOpen(false)}
-              className="fixed inset-0 bg-[#14100E]/65 backdrop-blur-md"
+              className="fixed inset-0 bg-[#0E111B]/70 backdrop-blur-md"
             />
 
             <motion.aside
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
-              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              className="relative z-10 flex h-full w-full max-w-md flex-col justify-between border-l border-[#F7F3EC]/10 bg-[#14100E] p-8 text-[#F7F3EC] sm:p-10"
+              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              className="relative z-10 flex h-full w-full max-w-[100vw] flex-col justify-between overflow-y-auto border-l border-[#D4A24C]/20 bg-[#0E111B] p-6 text-[#FBF6EE] sm:max-w-md sm:p-10"
             >
               <div className="flex items-center justify-between">
                 <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C59B5F]">
