@@ -29,13 +29,15 @@ export function Navbar() {
     setIsCatalogRequestOpen,
   } = useEka();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [currencyOpen, setCurrencyOpen] = useState(false);
   const [isLightSurface, setIsLightSurface] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const rafRef = useRef<number | null>(null);
+  const currencyMenuRef = useRef<HTMLDivElement | null>(null);
 
   const kitCount = sampleKit.reduce((sum, item) => sum + item.quantity, 0);
 
-  // Zero-jank rAF-throttled surface detection (no per-pixel layout thrashing)
+  // Zero-jank rAF-throttled surface detection
   useEffect(() => {
     const detectSurface = () => {
       rafRef.current = null;
@@ -67,8 +69,24 @@ export function Navbar() {
     };
   }, [pathname]);
 
+  // Close currency popover on outside click
+  useEffect(() => {
+    if (!currencyOpen) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (
+        currencyMenuRef.current &&
+        !currencyMenuRef.current.contains(e.target as Node)
+      ) {
+        setCurrencyOpen(false);
+      }
+    };
+    window.addEventListener("mousedown", onPointerDown);
+    return () => window.removeEventListener("mousedown", onPointerDown);
+  }, [currencyOpen]);
+
   useEffect(() => {
     setMenuOpen(false);
+    setCurrencyOpen(false);
   }, [pathname]);
 
   return (
@@ -87,14 +105,14 @@ export function Navbar() {
           {/* Wordmark */}
           <Link
             href="/"
-            className="group flex min-h-[44px] items-center gap-2.5 focus-visible:outline-none sm:gap-3"
+            className="group flex h-11 items-center gap-2.5 focus-visible:outline-none sm:gap-3"
           >
             <span
               className={cn(
                 "flex h-8 w-8 shrink-0 items-center justify-center rounded-full border font-mono text-[10px] tracking-widest transition-colors duration-200",
                 isLightSurface
                   ? "border-[#161214]/30 text-[#161214]"
-                  : "border-[#E09132]/55 text-[#E09132]"
+                  : "border-[#F2992E]/60 text-[#F2992E]"
               )}
             >
               EKA
@@ -114,55 +132,81 @@ export function Navbar() {
             </div>
           </Link>
 
-          {/* Right Action Cluster */}
-          <div className="flex items-center gap-2 sm:gap-5">
+          {/* Right Action Cluster — Every control shares exact h-11 flex items-center baseline */}
+          <div className="flex items-center gap-3 sm:gap-5">
             <button
               type="button"
               onClick={() => setIsCmdOpen(true)}
-              className="hidden min-h-[44px] items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] transition-opacity hover:opacity-70 md:inline-flex cursor-pointer"
+              className="hidden h-11 items-center gap-1.5 font-mono text-[11px] leading-none uppercase tracking-[0.14em] transition-opacity hover:opacity-70 md:inline-flex cursor-pointer"
               aria-label="Open command palette"
             >
               <Search className="h-3.5 w-3.5" />
               <span>⌘K</span>
             </button>
 
-            <div className="relative inline-flex h-11 items-center">
-              <select
+            {/* Custom Currency Button + Popover (Zero native <select> misalignment) */}
+            <div ref={currencyMenuRef} className="relative">
+              <button
+                type="button"
+                onClick={() => setCurrencyOpen((o) => !o)}
+                aria-haspopup="listbox"
+                aria-expanded={currencyOpen}
                 aria-label="Select currency"
-                value={currency}
-                onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
-                className="h-full appearance-none bg-transparent pl-1 pr-4 font-mono text-[11px] leading-none uppercase tracking-[0.1em] text-current outline-none cursor-pointer"
+                className="inline-flex h-11 items-center gap-1 font-mono text-[11px] leading-none uppercase tracking-[0.12em] text-current transition-opacity hover:opacity-75 cursor-pointer"
               >
-                {(Object.keys(CURRENCIES) as CurrencyCode[]).map((code) => (
-                  <option
-                    key={code}
-                    value={code}
-                    className="bg-[#0E111B] text-[#FBF6EE]"
-                  >
-                    {code}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown
-                aria-hidden="true"
-                className="pointer-events-none absolute right-0 h-3 w-3 opacity-75"
-              />
+                <span>{currency}</span>
+                <ChevronDown
+                  className={cn(
+                    "h-3 w-3 transition-transform duration-150",
+                    currencyOpen && "rotate-180"
+                  )}
+                />
+              </button>
+
+              {currencyOpen && (
+                <div
+                  role="listbox"
+                  className="absolute right-0 top-11 z-50 w-28 overflow-hidden rounded-xl border border-[#D4A24C]/30 bg-[#0E111B] p-1 text-[#FBF6EE] shadow-xl"
+                >
+                  {(Object.keys(CURRENCIES) as CurrencyCode[]).map((code) => (
+                    <button
+                      key={code}
+                      type="button"
+                      role="option"
+                      aria-selected={currency === code}
+                      onClick={() => {
+                        setCurrency(code);
+                        setCurrencyOpen(false);
+                      }}
+                      className={cn(
+                        "flex w-full items-center justify-between rounded-lg px-2.5 py-2 font-mono text-[11px] transition-colors cursor-pointer",
+                        currency === code
+                          ? "bg-[#F2992E] text-[#0E111B] font-semibold"
+                          : "text-[#FBF6EE] hover:bg-[#FBF6EE]/10"
+                      )}
+                    >
+                      <span>{code}</span>
+                      <span>{CURRENCIES[code].symbol}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
 
             <button
               type="button"
               onClick={() => setIsKitOpen(true)}
-              className="inline-flex min-h-[44px] min-w-[40px] items-center justify-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-current transition-opacity hover:opacity-70 cursor-pointer"
+              className="inline-flex h-11 items-center gap-1.5 font-mono text-[11px] leading-none uppercase tracking-[0.12em] text-current transition-opacity hover:opacity-75 cursor-pointer"
               aria-label="Open Sample Kit"
             >
-              <ShoppingBag className="h-4 w-4" />
+              <ShoppingBag className="h-3.5 w-3.5" />
               <span className="tabular-nums">{kitCount}</span>
             </button>
 
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
-              className="group inline-flex min-h-[44px] items-center pl-1 font-mono text-xs uppercase tracking-[0.18em] text-current cursor-pointer"
+              className="group inline-flex h-11 items-center font-mono text-[11px] leading-none uppercase tracking-[0.18em] text-current cursor-pointer"
               aria-label="Open navigation menu"
             >
               <SplitText text="MENU" />
@@ -171,7 +215,7 @@ export function Navbar() {
         </div>
       </header>
 
-      {/* Pure CSS GPU-Composited Slide-Over Navigation Drawer (Zero Framer Motion bundle cost on initial load) */}
+      {/* Pure CSS GPU-Composited Slide-Over Navigation Drawer */}
       <div
         aria-hidden={!menuOpen}
         className={cn(
@@ -193,13 +237,13 @@ export function Navbar() {
           )}
         >
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#E09132]">
+            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#F2992E]">
               / NAVIGATION
             </span>
             <button
               type="button"
               onClick={() => setMenuOpen(false)}
-              className="group inline-flex min-h-[44px] items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-[#FBF6EE] cursor-pointer"
+              className="group inline-flex h-11 items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-[#FBF6EE] cursor-pointer"
             >
               <SplitText text="CLOSE" />
               <X className="h-4 w-4" />
@@ -217,8 +261,8 @@ export function Navbar() {
                   className={cn(
                     "group flex items-baseline gap-4 text-3xl font-medium tracking-tight transition-colors sm:text-4xl",
                     active
-                      ? "text-[#E09132]"
-                      : "text-[#FBF6EE] hover:text-[#E09132]"
+                      ? "text-[#F2992E]"
+                      : "text-[#FBF6EE] hover:text-[#F2992E]"
                   )}
                 >
                   <span className="font-mono text-xs text-[#B2A99F]">

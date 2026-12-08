@@ -14,10 +14,8 @@ export function AcetateExplorer() {
         {/* Interactive Light-Transmission Swatch Preview (Pure CSS, Zero Motion JS) */}
         <div className="md:col-span-5">
           <div
-            className="relative aspect-square overflow-hidden rounded-3xl border border-[#14100E]/15 p-6 transition-all duration-300"
-            style={{
-              background: `linear-gradient(145deg, ${current.hex} 0%, ${current.secondary} 100%)`,
-            }}
+            className="relative aspect-square overflow-hidden rounded-3xl border border-[#14100E]/15 p-6 transition-colors duration-300"
+            style={{ backgroundColor: current.hex }}
           >
             <div className="relative z-10 flex h-full flex-col justify-between text-[#FBF6EE]">
               <span className="font-mono text-[10px] uppercase tracking-[0.2em] opacity-85">

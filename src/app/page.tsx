@@ -6,10 +6,10 @@ import { SplitLink } from "@/components/split-link";
 import { HeritageTileBorder, LotusDivider } from "@/components/indian-motifs";
 import { COLLECTIONS } from "@/data/eka-data";
 
-const JEWEL_ACCENTS = [
-  "bg-[#E09132]/15 text-[#9A5B0B] border-[#E09132]/40",
-  "bg-[#B83B2E]/12 text-[#B83B2E] border-[#B83B2E]/35",
-  "bg-[#136F63]/12 text-[#136F63] border-[#136F63]/35",
+const JEWEL_TEXT = [
+  "text-[#C26A0A]",
+  "text-[#C83E2B]",
+  "text-[#0F7B6C]",
 ];
 
 export default function HomePage() {
@@ -93,11 +93,11 @@ export default function HomePage() {
                 </div>
                 <div className="px-1 pt-4">
                   <span
-                    className={`inline-block rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.16em] ${JEWEL_ACCENTS[idx % JEWEL_ACCENTS.length]}`}
+                    className={`block font-mono text-[10px] uppercase tracking-[0.2em] ${JEWEL_TEXT[idx % JEWEL_TEXT.length]}`}
                   >
                     0{idx + 1} · {col.badge}
                   </span>
-                  <h3 className="mt-2.5 text-xl font-semibold tracking-tight text-[#161214] transition-colors group-hover:text-[#B83B2E]">
+                  <h3 className="mt-2 text-xl font-semibold tracking-tight text-[#161214] transition-colors group-hover:text-[#C83E2B]">
                     {col.name}
                   </h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-[#5A504B]">

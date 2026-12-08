@@ -108,8 +108,7 @@ export function ManufacturingSection() {
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 40vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#14100E]/90 via-[#14100E]/20 to-transparent" />
-              <div className="absolute inset-x-5 bottom-5 text-[#F7F3EC]">
+              <div className="absolute inset-x-0 bottom-0 bg-[#0E111B]/90 p-5 text-[#FBF6EE]">
                 <span className="font-mono text-xs text-[#C59B5F]">
                   STAGE {MANUFACTURING_STEPS[activeStep].step} / 10
                 </span>
@@ -271,8 +270,8 @@ export function ManufacturingSection() {
               key={road.title}
               className="rounded-2xl border border-[#14100E]/10 bg-[#EFE9DE] p-5"
             >
-              <span className="inline-block rounded-full border border-[#B85D3B]/35 bg-[#B85D3B]/10 px-2.5 py-0.5 font-mono text-[10px] text-[#B85D3B]">
-                {road.phase}
+              <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#C83E2B]">
+                / {road.phase}
               </span>
               <h3 className="mt-3 text-base font-semibold text-[#14100E]">
                 {road.title}
