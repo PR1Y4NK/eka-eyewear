@@ -20,7 +20,7 @@ const FINISHES = [
 ] as const;
 
 const HINGES = [
-  { id: "brass", label: "Antique Brass", hex: "#C59B5F" },
+  { id: "brass", label: "Antique Brass", hex: "#F2992E" },
   { id: "silver", label: "German Silver", hex: "#D4D4D8" },
   { id: "gunmetal", label: "Gunmetal", hex: "#52525B" },
 ] as const;
@@ -76,7 +76,7 @@ export function OemStudio() {
             {isLaminated ? (
               <>
                 <stop offset="48%" stopColor={selectedSwatch.hex} />
-                <stop offset="56%" stopColor="#F7F3EC" stopOpacity="0.88" />
+                <stop offset="56%" stopColor="#FBF6EE" stopOpacity="0.88" />
                 <stop offset="100%" stopColor={selectedSwatch.secondary} />
               </>
             ) : (
@@ -101,7 +101,7 @@ export function OemStudio() {
         </defs>
 
         {/* Subtle Architectural Caliper Guide Lines */}
-        <line x1="60" y1="242" x2="580" y2="242" stroke="#F7F3EC" strokeOpacity="0.12" strokeDasharray="4 4" />
+        <line x1="60" y1="242" x2="580" y2="242" stroke="#FBF6EE" strokeOpacity="0.12" strokeDasharray="4 4" />
         <text x="320" y="264" textAnchor="middle" fill="#D4A24C" fontSize="14" fontFamily="monospace" letterSpacing="2">
           {`${selectedFrame.lensWidth}mm LENS  ·  ${selectedFrame.bridge}mm BRIDGE  ·  ${selectedFrame.temple}mm TEMPLE`}
         </text>
@@ -257,14 +257,14 @@ export function OemStudio() {
 
       {/* 5-Barrel Hinge Block */}
       <rect x="44" y="114" width="24" height="34" rx="4" fill={hinge.hex} />
-      <line x1="56" y1="114" x2="56" y2="148" stroke="#14100E" strokeWidth="1.5" />
+      <line x1="56" y1="114" x2="56" y2="148" stroke="#0E111B" strokeWidth="1.5" />
 
       {/* Live Laser-Engraved Brand Mark */}
       <text
         x="245"
         y="135"
         textAnchor="middle"
-        fill="#F7F3EC"
+        fill="#FBF6EE"
         fontSize="20"
         fontFamily="Georgia, serif"
         letterSpacing="5"
@@ -291,20 +291,20 @@ export function OemStudio() {
       <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
         {/* Left: Live Interactive Acetate Canvas */}
         <div className="lg:sticky lg:top-28 lg:col-span-6">
-          <div className="overflow-hidden rounded-3xl border border-[#14100E]/15 bg-[#14100E] p-6 text-[#F7F3EC] shadow-xl sm:p-8">
+          <div className="overflow-hidden rounded-3xl border border-[#0E111B]/15 bg-[#0E111B] p-6 text-[#FBF6EE] shadow-xl sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#C59B5F]">
+              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#F2992E]">
                 INTERACTIVE ACETATE STUDIO · {selectedFrame.sku}
               </span>
-              <div className="flex rounded-full border border-[#F7F3EC]/15 bg-[#F7F3EC]/[0.05] p-1">
+              <div className="flex rounded-full border border-[#FBF6EE]/15 bg-[#FBF6EE]/[0.05] p-1">
                 <button
                   type="button"
                   onClick={() => setViewMode("front")}
                   className={cn(
                     "min-h-[36px] rounded-full px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer",
                     viewMode === "front"
-                      ? "bg-[#F7F3EC] text-[#14100E]"
-                      : "text-[#A89F96] hover:text-[#F7F3EC]"
+                      ? "bg-[#FBF6EE] text-[#0E111B]"
+                      : "text-[#B2A99F] hover:text-[#FBF6EE]"
                   )}
                 >
                   Front View
@@ -315,8 +315,8 @@ export function OemStudio() {
                   className={cn(
                     "min-h-[36px] rounded-full px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer",
                     viewMode === "temple"
-                      ? "bg-[#F7F3EC] text-[#14100E]"
-                      : "text-[#A89F96] hover:text-[#F7F3EC]"
+                      ? "bg-[#FBF6EE] text-[#0E111B]"
+                      : "text-[#B2A99F] hover:text-[#FBF6EE]"
                   )}
                 >
                   Temple Engraving
@@ -330,28 +330,28 @@ export function OemStudio() {
               initial={{ opacity: 0.75, scale: 0.985 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="relative mt-5 flex aspect-[16/10] items-center justify-center rounded-2xl border border-[#F7F3EC]/10 bg-[radial-gradient(ellipse_at_center,#231C18_0%,#14100E_78%)] p-4"
+              className="relative mt-5 flex aspect-[16/10] items-center justify-center rounded-2xl border border-[#FBF6EE]/10 bg-[#151B2E] p-4"
             >
               {viewMode === "front" ? renderFrontFrameSvg() : renderTempleSvg()}
             </motion.div>
 
             {/* Live Spec Summary Bar */}
-            <div className="mt-5 grid grid-cols-2 gap-3 rounded-2xl border border-[#F7F3EC]/12 bg-[#1D1714] p-4 font-mono text-[11px] sm:grid-cols-4">
+            <div className="mt-5 grid grid-cols-2 gap-3 rounded-2xl border border-[#FBF6EE]/12 bg-[#151B2E] p-4 font-mono text-[11px] sm:grid-cols-4">
               <div>
-                <div className="text-[9px] text-[#A89F96]">COLORWAY</div>
-                <div className="mt-0.5 text-[#F7F3EC]">{selectedSwatch.name}</div>
+                <div className="text-[9px] text-[#B2A99F]">COLORWAY</div>
+                <div className="mt-0.5 text-[#FBF6EE]">{selectedSwatch.name}</div>
               </div>
               <div>
-                <div className="text-[9px] text-[#A89F96]">FINISH</div>
-                <div className="mt-0.5 text-[#F7F3EC]">{finish.label}</div>
+                <div className="text-[9px] text-[#B2A99F]">FINISH</div>
+                <div className="mt-0.5 text-[#FBF6EE]">{finish.label}</div>
               </div>
               <div>
-                <div className="text-[9px] text-[#A89F96]">5-BARREL HINGE</div>
-                <div className="mt-0.5 text-[#F7F3EC]">{hinge.label}</div>
+                <div className="text-[9px] text-[#B2A99F]">5-BARREL HINGE</div>
+                <div className="mt-0.5 text-[#FBF6EE]">{hinge.label}</div>
               </div>
               <div>
-                <div className="text-[9px] text-[#A89F96]">ENGRAVING</div>
-                <div className="mt-0.5 truncate text-[#C59B5F]">
+                <div className="text-[9px] text-[#B2A99F]">ENGRAVING</div>
+                <div className="mt-0.5 truncate text-[#F2992E]">
                   {cleanBrand.toUpperCase()}
                 </div>
               </div>
@@ -362,7 +362,7 @@ export function OemStudio() {
               onClick={() =>
                 setViewMode((v) => (v === "front" ? "temple" : "front"))
               }
-              className="mt-4 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#C59B5F] hover:text-[#F7F3EC] cursor-pointer"
+              className="mt-4 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#F2992E] hover:text-[#FBF6EE] cursor-pointer"
             >
               <RotateCw className="h-3.5 w-3.5" />
               <span>
@@ -373,12 +373,12 @@ export function OemStudio() {
         </div>
 
         {/* Right: Interactive Controls */}
-        <div className="space-y-7 rounded-3xl border border-[#14100E]/12 bg-white p-6 text-[#14100E] sm:p-8 lg:col-span-6">
+        <div className="space-y-7 rounded-3xl border border-[#0E111B]/12 bg-white p-6 text-[#0E111B] sm:p-8 lg:col-span-6">
           {/* 1. Brand Engraving */}
           <div>
             <label
               htmlFor="oem-brand-input"
-              className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#B85D3B]"
+              className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#C83E2B]"
             >
               01 · Your Brand / Optical House Name
             </label>
@@ -391,13 +391,13 @@ export function OemStudio() {
               }}
               maxLength={22}
               placeholder="Enter brand name for temple laser engraving"
-              className="mt-2.5 w-full rounded-xl border border-[#14100E]/20 bg-[#F7F3EC]/60 px-4 py-3 text-base font-medium text-[#14100E] focus:border-[#B85D3B] focus:outline-none"
+              className="mt-2.5 w-full rounded-xl border border-[#0E111B]/20 bg-[#FBF6EE]/60 px-4 py-3 text-base font-medium text-[#0E111B] focus:border-[#C83E2B] focus:outline-none"
             />
           </div>
 
           {/* 2. Base Acetate Silhouette */}
           <div>
-            <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#B85D3B]">
+            <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#C83E2B]">
               02 · Full Cellulose Acetate Silhouette
             </div>
             <div className="mt-3 grid gap-2.5 sm:grid-cols-3">
@@ -414,8 +414,8 @@ export function OemStudio() {
                     className={cn(
                       "rounded-2xl border p-3.5 text-left transition-all cursor-pointer",
                       active
-                        ? "border-[#14100E] bg-[#14100E] text-[#F7F3EC]"
-                        : "border-[#14100E]/15 bg-[#F7F3EC]/50 text-[#14100E] hover:border-[#14100E]/40"
+                        ? "border-[#0E111B] bg-[#0E111B] text-[#FBF6EE]"
+                        : "border-[#0E111B]/15 bg-[#FBF6EE]/50 text-[#0E111B] hover:border-[#0E111B]/40"
                     )}
                   >
                     <div className="font-mono text-[10px] opacity-75">
@@ -433,7 +433,7 @@ export function OemStudio() {
 
           {/* 3. Cellulose Acetate Palette */}
           <div>
-            <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#B85D3B]">
+            <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#C83E2B]">
               03 · Cellulose Acetate Colorway (Live Update)
             </div>
             <div className="mt-3 grid grid-cols-2 gap-2.5">
@@ -447,17 +447,17 @@ export function OemStudio() {
                     className={cn(
                       "flex items-center gap-3 rounded-2xl border p-3 text-left transition-all cursor-pointer",
                       active
-                        ? "border-[#14100E] bg-[#F7F3EC] ring-1 ring-[#14100E]"
-                        : "border-[#14100E]/12 hover:border-[#14100E]/35"
+                        ? "border-[#0E111B] bg-[#FBF6EE] ring-1 ring-[#0E111B]"
+                        : "border-[#0E111B]/12 hover:border-[#0E111B]/35"
                     )}
                   >
                     <span
-                      className="h-6 w-6 shrink-0 rounded-full border border-[#14100E]/20"
+                      className="h-6 w-6 shrink-0 rounded-full border border-[#0E111B]/20"
                       style={{
                         background: `linear-gradient(135deg, ${swatch.hex} 50%, ${swatch.secondary} 50%)`,
                       }}
                     />
-                    <span className="text-xs font-semibold text-[#14100E]">
+                    <span className="text-xs font-semibold text-[#0E111B]">
                       {swatch.name}
                     </span>
                   </button>
@@ -469,7 +469,7 @@ export function OemStudio() {
           {/* 4. Surface Finish & Hinge Hardware */}
           <div className="grid gap-6 sm:grid-cols-2">
             <div>
-              <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#B85D3B]">
+              <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#C83E2B]">
                 04 · Surface Finish
               </div>
               <div className="mt-2.5 flex flex-col gap-2">
@@ -481,8 +481,8 @@ export function OemStudio() {
                     className={cn(
                       "rounded-xl border px-3.5 py-2 text-left text-xs font-medium transition-colors cursor-pointer",
                       finish.id === f.id
-                        ? "border-[#14100E] bg-[#14100E] text-[#F7F3EC]"
-                        : "border-[#14100E]/15 text-[#5C524B] hover:border-[#14100E]/40"
+                        ? "border-[#0E111B] bg-[#0E111B] text-[#FBF6EE]"
+                        : "border-[#0E111B]/15 text-[#5A504B] hover:border-[#0E111B]/40"
                     )}
                   >
                     {f.label}
@@ -492,7 +492,7 @@ export function OemStudio() {
             </div>
 
             <div>
-              <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#B85D3B]">
+              <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#C83E2B]">
                 05 · 5-Barrel Hinge &amp; Lens
               </div>
               <div className="mt-2.5 flex flex-wrap gap-1.5">
@@ -504,8 +504,8 @@ export function OemStudio() {
                     className={cn(
                       "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-medium transition-colors cursor-pointer",
                       hinge.id === h.id
-                        ? "border-[#14100E] bg-[#14100E] text-[#F7F3EC]"
-                        : "border-[#14100E]/15 text-[#5C524B]"
+                        ? "border-[#0E111B] bg-[#0E111B] text-[#FBF6EE]"
+                        : "border-[#0E111B]/15 text-[#5A504B]"
                     )}
                   >
                     <span
@@ -528,8 +528,8 @@ export function OemStudio() {
                     className={cn(
                       "rounded-full border px-3 py-1.5 text-[11px] font-medium transition-colors cursor-pointer",
                       lensTint.id === t.id
-                        ? "border-[#B85D3B] bg-[#B85D3B]/15 text-[#14100E]"
-                        : "border-[#14100E]/15 text-[#5C524B]"
+                        ? "border-[#C83E2B] bg-[#C83E2B]/15 text-[#0E111B]"
+                        : "border-[#0E111B]/15 text-[#5A504B]"
                     )}
                   >
                     {t.label}
@@ -541,7 +541,7 @@ export function OemStudio() {
 
           {/* 5. Packaging */}
           <div>
-            <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#B85D3B]">
+            <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#C83E2B]">
               06 · Custom Packaging
             </div>
             <div className="mt-2.5 flex flex-wrap gap-2">
@@ -553,8 +553,8 @@ export function OemStudio() {
                   className={cn(
                     "rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer",
                     packaging === p
-                      ? "border-[#14100E] bg-[#14100E] text-[#F7F3EC]"
-                      : "border-[#14100E]/15 text-[#5C524B] hover:border-[#14100E]/40"
+                      ? "border-[#0E111B] bg-[#0E111B] text-[#FBF6EE]"
+                      : "border-[#0E111B]/15 text-[#5A504B] hover:border-[#0E111B]/40"
                   )}
                 >
                   {p}
@@ -564,29 +564,29 @@ export function OemStudio() {
           </div>
 
           {/* Actions */}
-          <div className="flex flex-wrap gap-3 border-t border-[#14100E]/10 pt-6">
+          <div className="flex flex-wrap gap-3 border-t border-[#0E111B]/10 pt-6">
             <button
               type="button"
               onClick={() =>
                 addToKit(selectedFrame, selectedSwatch.name, 1, customBrief)
               }
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#14100E] px-6 py-3.5 text-xs font-medium uppercase tracking-[0.14em] text-[#F7F3EC] transition-transform hover:bg-[#241D1A] active:scale-[0.98] cursor-pointer"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#0E111B] px-6 py-3.5 text-xs font-medium uppercase tracking-[0.14em] text-[#FBF6EE] transition-transform hover:bg-[#192033] active:scale-[0.98] cursor-pointer"
             >
-              <Plus className="h-4 w-4 text-[#C59B5F]" />
+              <Plus className="h-4 w-4 text-[#F2992E]" />
               <span>Add Custom Brief to Kit</span>
             </button>
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-[#B85D3B] bg-[#B85D3B]/10 px-5 py-3.5 text-xs font-medium uppercase tracking-[0.14em] text-[#B85D3B] transition-colors hover:bg-[#B85D3B] hover:text-[#F7F3EC]"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-[#C83E2B] bg-[#C83E2B] px-5 py-3.5 text-xs font-medium uppercase tracking-[0.14em] text-[#FBF6EE] transition-colors hover:bg-[#A93221]"
             >
               <MessageCircle className="h-4 w-4" />
               <span>WhatsApp OEM Desk</span>
             </a>
           </div>
-          <p className="flex items-center gap-2 text-xs text-[#5C524B]">
-            <Sparkles className="h-3.5 w-3.5 text-[#B85D3B]" />
+          <p className="flex items-center gap-2 text-xs text-[#5A504B]">
+            <Sparkles className="h-3.5 w-3.5 text-[#C83E2B]" />
             All private-label CAD specifications are developed confidentially under NDA.
           </p>
         </div>

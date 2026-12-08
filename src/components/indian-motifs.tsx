@@ -26,16 +26,14 @@ export function HeritageTileBorder() {
  * Indian Lotus & Architectural Arch Filigree Divider
  */
 export function LotusDivider({ dark = false }: { dark?: boolean }) {
-  const stroke = dark ? "#D4A24C" : "#B83B2E";
-  const accent = dark ? "#E09132" : "#136F63";
+  const stroke = dark ? "#D4A24C" : "#C83E2B";
+  const accent = dark ? "#F2992E" : "#0F7B6C";
 
   return (
     <div className="flex items-center justify-center gap-4" aria-hidden="true">
       <span
-        className="h-px w-16 sm:w-24"
-        style={{
-          background: `linear-gradient(90deg, transparent, ${stroke})`,
-        }}
+        className="h-px w-16 opacity-50 sm:w-24"
+        style={{ backgroundColor: stroke }}
       />
       <svg
         width="56"
@@ -50,7 +48,7 @@ export function LotusDivider({ dark = false }: { dark?: boolean }) {
           stroke={stroke}
           strokeWidth="1.2"
           fill={accent}
-          fillOpacity="0.18"
+          fillOpacity="0.22"
         />
         {/* Left & Right Petals */}
         <path
@@ -64,14 +62,12 @@ export function LotusDivider({ dark = false }: { dark?: boolean }) {
           strokeWidth="1.1"
         />
         {/* Outer Diamond Flourishes */}
-        <path d="M5 14 L9 11 L13 14 L9 17 Z" fill={stroke} fillOpacity="0.65" />
-        <path d="M43 14 L47 11 L51 14 L47 17 Z" fill={stroke} fillOpacity="0.65" />
+        <path d="M5 14 L9 11 L13 14 L9 17 Z" fill={stroke} fillOpacity="0.7" />
+        <path d="M43 14 L47 11 L51 14 L47 17 Z" fill={stroke} fillOpacity="0.7" />
       </svg>
       <span
-        className="h-px w-16 sm:w-24"
-        style={{
-          background: `linear-gradient(270deg, transparent, ${stroke})`,
-        }}
+        className="h-px w-16 opacity-50 sm:w-24"
+        style={{ backgroundColor: stroke }}
       />
     </div>
   );

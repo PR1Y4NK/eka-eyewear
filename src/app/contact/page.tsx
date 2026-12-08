@@ -16,12 +16,12 @@ export default function ContactPage() {
         className="bg-jaali-dark bg-[#0E111B] px-5 pb-20 pt-36 text-center text-[#FBF6EE] sm:px-8"
       >
         <div className="mx-auto max-w-3xl">
-          <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#E09132]">
+          <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#F2992E]">
             / PARTNER WITH US
           </span>
           <h1 className="mt-4 text-4xl font-semibold tracking-[-0.03em] sm:text-6xl">
             Let&apos;s Craft{" "}
-            <span className="font-serif font-normal italic text-[#E09132]">
+            <span className="font-serif font-normal italic text-[#F2992E]">
               Together.
             </span>
           </h1>

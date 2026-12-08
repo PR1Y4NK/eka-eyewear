@@ -26,12 +26,12 @@ export function Footer() {
       <div className="bg-jaali-dark relative">
         {/* Act 5: Closing Editorial CTA */}
         <div className="mx-auto max-w-4xl px-5 py-24 text-center sm:px-8 sm:py-32">
-          <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#E09132]">
+          <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#F2992E]">
             / GLOBAL B2B &amp; PRIVATE LABEL
           </span>
           <h2 className="mt-5 text-4xl font-semibold tracking-[-0.03em] sm:text-5xl lg:text-6xl">
             Begin a conversation with{" "}
-            <span className="font-serif font-normal italic text-[#E09132]">
+            <span className="font-serif font-normal italic text-[#F2992E]">
               our atelier.
             </span>
           </h2>
@@ -45,14 +45,14 @@ export function Footer() {
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/contact"
-              className="group inline-flex items-center justify-center rounded-full bg-[#E09132] px-8 py-3.5 text-sm font-semibold text-[#0E111B] transition-transform duration-200 hover:bg-[#EEA345] active:scale-[0.97]"
+              className="group inline-flex items-center justify-center rounded-full bg-[#F2992E] px-8 py-3.5 text-sm font-semibold text-[#0E111B] transition-transform duration-200 hover:bg-[#EEA345] active:scale-[0.97]"
             >
               <SplitText text="Partner With Us" />
             </Link>
             <button
               type="button"
               onClick={() => setIsCatalogRequestOpen(true)}
-              className="inline-flex items-center justify-center rounded-full border border-[#FBF6EE]/25 bg-[#0E111B]/70 px-7 py-3.5 text-sm font-medium text-[#FBF6EE] transition-colors hover:border-[#E09132] hover:text-[#E09132] active:scale-[0.97] cursor-pointer"
+              className="inline-flex items-center justify-center rounded-full border border-[#FBF6EE]/25 bg-[#0E111B]/70 px-7 py-3.5 text-sm font-medium text-[#FBF6EE] transition-colors hover:border-[#F2992E] hover:text-[#F2992E] active:scale-[0.97] cursor-pointer"
             >
               Request Private Catalog
             </button>
@@ -60,9 +60,9 @@ export function Footer() {
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-[#136F63] bg-[#136F63]/25 px-6 py-3.5 text-sm font-medium text-[#FBF6EE] transition-colors hover:bg-[#136F63]/45 active:scale-[0.97]"
+              className="inline-flex items-center gap-2 rounded-full border border-[#0F7B6C] bg-[#0F7B6C] px-6 py-3.5 text-sm font-medium text-[#FBF6EE] transition-colors hover:bg-[#139180] active:scale-[0.97]"
             >
-              <MessageCircle className="h-4 w-4 text-[#E09132]" />
+              <MessageCircle className="h-4 w-4 text-[#F2992E]" />
               <span>WhatsApp Trade Desk</span>
             </a>
           </div>
@@ -72,37 +72,37 @@ export function Footer() {
         <div className="border-t border-[#D4A24C]/20 bg-[#0E111B]/90">
           <div className="mx-auto grid max-w-6xl gap-12 px-5 py-14 sm:grid-cols-2 sm:px-8">
             <div>
-              <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#E09132]">
+              <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#F2992E]">
                 / WEBSITE LINKS
               </div>
               <ul className="mt-5 grid grid-cols-2 gap-y-3 text-sm text-[#FBF6EE]">
                 <li>
-                  <Link href="/" className="hover:text-[#E09132]">
+                  <Link href="/" className="hover:text-[#F2992E]">
                     Home
                   </Link>
                 </li>
                 <li>
-                  <Link href="/collections" className="hover:text-[#E09132]">
+                  <Link href="/collections" className="hover:text-[#F2992E]">
                     Collections
                   </Link>
                 </li>
                 <li>
-                  <Link href="/oem-studio" className="hover:text-[#E09132]">
+                  <Link href="/oem-studio" className="hover:text-[#F2992E]">
                     OEM Studio
                   </Link>
                 </li>
                 <li>
-                  <Link href="/atelier" className="hover:text-[#E09132]">
+                  <Link href="/atelier" className="hover:text-[#F2992E]">
                     Atelier &amp; Fit
                   </Link>
                 </li>
                 <li>
-                  <Link href="/our-story" className="hover:text-[#E09132]">
+                  <Link href="/our-story" className="hover:text-[#F2992E]">
                     Our Story &amp; Board
                   </Link>
                 </li>
                 <li>
-                  <Link href="/contact" className="hover:text-[#E09132]">
+                  <Link href="/contact" className="hover:text-[#F2992E]">
                     Partner With Us
                   </Link>
                 </li>
@@ -110,14 +110,14 @@ export function Footer() {
             </div>
 
             <div>
-              <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#E09132]">
+              <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#F2992E]">
                 / CONTACT &amp; ATELIER
               </div>
               <ul className="mt-5 space-y-2.5 text-sm text-[#FBF6EE]">
                 <li>
                   <a
                     href="mailto:info@ekaeyewear.com"
-                    className="underline underline-offset-4 decoration-[#E09132]/60 hover:text-[#E09132]"
+                    className="underline underline-offset-4 decoration-[#F2992E]/60 hover:text-[#F2992E]"
                   >
                     info@ekaeyewear.com
                   </a>

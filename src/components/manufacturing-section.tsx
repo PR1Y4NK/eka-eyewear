@@ -20,13 +20,13 @@ export function ManufacturingSection() {
       {/* 1. Optometrist-Led Clinical Fit & Ergonomics Guide */}
       <div>
         <div className="max-w-2xl">
-          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#B85D3B]">
+          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C83E2B]">
             01 · CLINICAL OPTOMETRY AUTHORITY
           </span>
-          <h2 className="mt-2 text-3xl font-semibold tracking-[-0.03em] text-[#14100E] sm:text-4xl">
+          <h2 className="mt-2 text-3xl font-semibold tracking-[-0.03em] text-[#0E111B] sm:text-4xl">
             Optometrist-Led Fit &amp; Ergonomics
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-[#5C524B]">
+          <p className="mt-3 text-sm leading-relaxed text-[#5A504B]">
             Unlike generic factories, EKA is led by practicing optometrists. Every
             silhouette is calibrated for optical comfort, lens weight balance, and
             all-day wearability across global face shapes.
@@ -44,15 +44,15 @@ export function ManufacturingSection() {
                 className={cn(
                   "flex flex-col justify-between rounded-2xl border p-6 text-left transition-all duration-200 cursor-pointer",
                   active
-                    ? "border-[#14100E] bg-[#14100E] text-[#F7F3EC] shadow-lg"
-                    : "border-[#14100E]/12 bg-white text-[#14100E] hover:border-[#B85D3B]/50"
+                    ? "border-[#0E111B] bg-[#0E111B] text-[#FBF6EE] shadow-lg"
+                    : "border-[#0E111B]/12 bg-white text-[#0E111B] hover:border-[#C83E2B]/50"
                 )}
               >
                 <div>
                   <span
                     className={cn(
                       "font-mono text-[10px] uppercase tracking-[0.18em]",
-                      active ? "text-[#C59B5F]" : "text-[#B85D3B]"
+                      active ? "text-[#F2992E]" : "text-[#C83E2B]"
                     )}
                   >
                     {item.code}
@@ -63,7 +63,7 @@ export function ManufacturingSection() {
                   <p
                     className={cn(
                       "mt-2.5 text-xs leading-relaxed",
-                      active ? "text-[#A89F96]" : "text-[#5C524B]"
+                      active ? "text-[#B2A99F]" : "text-[#5A504B]"
                     )}
                   >
                     {item.detail}
@@ -73,8 +73,8 @@ export function ManufacturingSection() {
                   className={cn(
                     "mt-5 border-t pt-3 font-mono text-xs",
                     active
-                      ? "border-[#F7F3EC]/15 text-[#C59B5F]"
-                      : "border-[#14100E]/10 text-[#14100E]"
+                      ? "border-[#FBF6EE]/15 text-[#F2992E]"
+                      : "border-[#0E111B]/10 text-[#0E111B]"
                   )}
                 >
                   {item.metric}
@@ -86,21 +86,21 @@ export function ManufacturingSection() {
       </div>
 
       {/* 2. Interactive 10-Step CNC Manufacturing Workflow */}
-      <div className="border-t border-[#14100E]/12 pt-20">
+      <div className="border-t border-[#0E111B]/12 pt-20">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
           <div className="lg:sticky lg:top-28 lg:col-span-5">
-            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#B85D3B]">
+            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C83E2B]">
               02 · GUJARAT CNC ATELIER
             </span>
-            <h2 className="mt-2 text-3xl font-semibold tracking-[-0.03em] text-[#14100E] sm:text-4xl">
+            <h2 className="mt-2 text-3xl font-semibold tracking-[-0.03em] text-[#0E111B] sm:text-4xl">
               10-Step Precision Workflow
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#5C524B]">
+            <p className="mt-3 text-sm leading-relaxed text-[#5A504B]">
               From Italian-trained CAD architecture to multi-axis CNC milling,
               5-barrel hinge seating, and 99.8% clinical quality inspection.
             </p>
 
-            <div className="relative mt-6 aspect-[16/10] overflow-hidden rounded-3xl border border-[#14100E]/15 bg-[#14100E]">
+            <div className="relative mt-6 aspect-[16/10] overflow-hidden rounded-3xl border border-[#0E111B]/15 bg-[#0E111B]">
               <Image
                 src="/images/atelier-craft.jpg"
                 alt="CNC milled cellulose acetate frame and 5-barrel optical hinges"
@@ -109,7 +109,7 @@ export function ManufacturingSection() {
                 sizes="(max-width: 1024px) 100vw, 40vw"
               />
               <div className="absolute inset-x-0 bottom-0 bg-[#0E111B]/90 p-5 text-[#FBF6EE]">
-                <span className="font-mono text-xs text-[#C59B5F]">
+                <span className="font-mono text-xs text-[#F2992E]">
                   STAGE {MANUFACTURING_STEPS[activeStep].step} / 10
                 </span>
                 <h3 className="mt-1 text-lg font-semibold">
@@ -134,15 +134,15 @@ export function ManufacturingSection() {
                   className={cn(
                     "relative rounded-2xl border p-4 text-left transition-all duration-200 cursor-pointer",
                     active
-                      ? "border-[#14100E] bg-[#14100E] text-[#F7F3EC]"
-                      : "border-[#14100E]/12 bg-white text-[#14100E] hover:border-[#B85D3B]/50"
+                      ? "border-[#0E111B] bg-[#0E111B] text-[#FBF6EE]"
+                      : "border-[#0E111B]/12 bg-white text-[#0E111B] hover:border-[#C83E2B]/50"
                   )}
                 >
                   <div className="flex items-center justify-between">
                     <span
                       className={cn(
                         "font-mono text-xs",
-                        active ? "text-[#C59B5F]" : "text-[#B85D3B]"
+                        active ? "text-[#F2992E]" : "text-[#C83E2B]"
                       )}
                     >
                       {item.step}
@@ -150,7 +150,7 @@ export function ManufacturingSection() {
                     {active && (
                       <motion.span
                         layoutId="stepDot"
-                        className="h-2 w-2 rounded-full bg-[#C59B5F]"
+                        className="h-2 w-2 rounded-full bg-[#F2992E]"
                       />
                     )}
                   </div>
@@ -158,7 +158,7 @@ export function ManufacturingSection() {
                   <p
                     className={cn(
                       "mt-1 text-xs leading-relaxed",
-                      active ? "text-[#A89F96]" : "text-[#5C524B]"
+                      active ? "text-[#B2A99F]" : "text-[#5A504B]"
                     )}
                   >
                     {item.detail}
@@ -171,17 +171,17 @@ export function ManufacturingSection() {
       </div>
 
       {/* 3. Inside Our Gujarat Atelier — Factory Gallery */}
-      <div className="border-t border-[#14100E]/12 pt-20">
+      <div className="border-t border-[#0E111B]/12 pt-20">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#B85D3B]">
+            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C83E2B]">
               03 · INSIDE THE GUJARAT ATELIER
             </span>
-            <h2 className="mt-2 text-3xl font-semibold tracking-[-0.03em] text-[#14100E] sm:text-4xl">
+            <h2 className="mt-2 text-3xl font-semibold tracking-[-0.03em] text-[#0E111B] sm:text-4xl">
               Precision Floor &amp; Finishing Stations
             </h2>
           </div>
-          <p className="max-w-[46ch] text-sm leading-relaxed text-[#5C524B]">
+          <p className="max-w-[46ch] text-sm leading-relaxed text-[#5A504B]">
             A look across our multi-axis CNC machining bays, wood-chip barrel
             tumbling drums, and optometrist-led inspection benches.
           </p>
@@ -213,9 +213,9 @@ export function ManufacturingSection() {
           ].map((photo) => (
             <figure
               key={photo.tag}
-              className="group overflow-hidden rounded-3xl border border-[#14100E]/12 bg-white"
+              className="group overflow-hidden rounded-3xl border border-[#0E111B]/12 bg-white"
             >
-              <div className="relative aspect-[4/3] overflow-hidden bg-[#14100E]">
+              <div className="relative aspect-[4/3] overflow-hidden bg-[#0E111B]">
                 <Image
                   src={photo.src}
                   alt={photo.title}
@@ -225,13 +225,13 @@ export function ManufacturingSection() {
                 />
               </div>
               <figcaption className="p-5">
-                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#B85D3B]">
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#C83E2B]">
                   {photo.tag}
                 </span>
-                <h3 className="mt-1 text-lg font-semibold text-[#14100E]">
+                <h3 className="mt-1 text-lg font-semibold text-[#0E111B]">
                   {photo.title}
                 </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#5C524B]">
+                <p className="mt-1.5 text-xs leading-relaxed text-[#5A504B]">
                   {photo.caption}
                 </p>
               </figcaption>
@@ -241,23 +241,23 @@ export function ManufacturingSection() {
       </div>
 
       {/* 4. Export Readiness & Material Roadmap */}
-      <div className="border-t border-[#14100E]/12 pt-20">
-        <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#B85D3B]">
+      <div className="border-t border-[#0E111B]/12 pt-20">
+        <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C83E2B]">
           04 · EXPORT READINESS &amp; MATERIAL ROADMAP
         </span>
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {EXPORT_STANDARDS.map((std) => (
             <div
               key={std.title}
-              className="rounded-2xl border border-[#14100E]/12 bg-white p-5"
+              className="rounded-2xl border border-[#0E111B]/12 bg-white p-5"
             >
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#B85D3B]">
+              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#C83E2B]">
                 {std.label}
               </span>
-              <h3 className="mt-2 text-base font-semibold text-[#14100E]">
+              <h3 className="mt-2 text-base font-semibold text-[#0E111B]">
                 {std.title}
               </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#5C524B]">
+              <p className="mt-1.5 text-xs leading-relaxed text-[#5A504B]">
                 {std.detail}
               </p>
             </div>
@@ -268,15 +268,15 @@ export function ManufacturingSection() {
           {MATERIAL_ROADMAP.map((road) => (
             <div
               key={road.title}
-              className="rounded-2xl border border-[#14100E]/10 bg-[#EFE9DE] p-5"
+              className="rounded-2xl border border-[#0E111B]/10 bg-[#F3EADC] p-5"
             >
               <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#C83E2B]">
                 / {road.phase}
               </span>
-              <h3 className="mt-3 text-base font-semibold text-[#14100E]">
+              <h3 className="mt-3 text-base font-semibold text-[#0E111B]">
                 {road.title}
               </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#5C524B]">
+              <p className="mt-1.5 text-xs leading-relaxed text-[#5A504B]">
                 {road.detail}
               </p>
             </div>

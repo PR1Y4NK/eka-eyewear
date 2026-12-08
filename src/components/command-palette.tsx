@@ -26,38 +26,38 @@ export function CommandPalette() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-[#14100E]/75 p-4 pt-[14vh] backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-[#0E111B]/75 p-4 pt-[14vh] backdrop-blur-sm"
       onClick={() => setIsCmdOpen(false)}
     >
       <div
-        className="w-full max-w-xl overflow-hidden rounded-2xl border border-[#F7F3EC]/15 bg-[#14100E] text-[#F7F3EC] shadow-2xl"
+        className="w-full max-w-xl overflow-hidden rounded-2xl border border-[#FBF6EE]/15 bg-[#0E111B] text-[#FBF6EE] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <Command label="EKA Atelier Command Palette" className="flex flex-col">
-          <div className="flex items-center gap-3 border-b border-[#F7F3EC]/10 px-4 py-3">
-            <Search className="h-4 w-4 text-[#C59B5F]" />
+          <div className="flex items-center gap-3 border-b border-[#FBF6EE]/10 px-4 py-3">
+            <Search className="h-4 w-4 text-[#F2992E]" />
             <Command.Input
               autoFocus
               placeholder="Search SKUs (FC001, MF002), OEM Studio, or pages..."
-              className="w-full bg-transparent text-sm text-[#F7F3EC] placeholder:text-[#A89F96] focus:outline-none"
+              className="w-full bg-transparent text-sm text-[#FBF6EE] placeholder:text-[#B2A99F] focus:outline-none"
             />
             <button
               type="button"
               onClick={() => setIsCmdOpen(false)}
-              className="rounded border border-[#F7F3EC]/15 px-1.5 py-0.5 font-mono text-[10px] text-[#A89F96] hover:text-[#F7F3EC] cursor-pointer"
+              className="rounded border border-[#FBF6EE]/15 px-1.5 py-0.5 font-mono text-[10px] text-[#B2A99F] hover:text-[#FBF6EE] cursor-pointer"
             >
               ESC
             </button>
           </div>
 
           <Command.List className="max-h-[360px] overflow-y-auto p-2">
-            <Command.Empty className="py-8 text-center text-sm text-[#A89F96]">
+            <Command.Empty className="py-8 text-center text-sm text-[#B2A99F]">
               No matching frames or pages found.
             </Command.Empty>
 
             <Command.Group
               heading="Quick Actions"
-              className="px-2 py-1.5 font-mono text-[10px] uppercase tracking-widest text-[#A89F96]"
+              className="px-2 py-1.5 font-mono text-[10px] uppercase tracking-widest text-[#B2A99F]"
             >
               <Command.Item
                 value="request private catalog lookbook"
@@ -65,19 +65,19 @@ export function CommandPalette() {
                   setIsCmdOpen(false);
                   setIsCatalogRequestOpen(true);
                 }}
-                className="mt-1 flex cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-sm text-[#F7F3EC] aria-selected:bg-[#F7F3EC]/10"
+                className="mt-1 flex cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-sm text-[#FBF6EE] aria-selected:bg-[#FBF6EE]/10"
               >
                 <span className="flex items-center gap-3">
-                  <Lock className="h-4 w-4 text-[#C59B5F]" />
+                  <Lock className="h-4 w-4 text-[#F2992E]" />
                   Request Private Catalog (Verified Buyers)
                 </span>
-                <ArrowRight className="h-3.5 w-3.5 text-[#A89F96]" />
+                <ArrowRight className="h-3.5 w-3.5 text-[#B2A99F]" />
               </Command.Item>
             </Command.Group>
 
             <Command.Group
               heading="Pages"
-              className="mt-2 px-2 py-1.5 font-mono text-[10px] uppercase tracking-widest text-[#A89F96]"
+              className="mt-2 px-2 py-1.5 font-mono text-[10px] uppercase tracking-widest text-[#B2A99F]"
             >
               {[
                 { label: "Home — Indo-Italian Atelier", href: "/" },
@@ -91,20 +91,20 @@ export function CommandPalette() {
                   key={page.href}
                   value={page.label}
                   onSelect={() => navigate(page.href)}
-                  className="mt-1 flex cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-sm text-[#F7F3EC] aria-selected:bg-[#F7F3EC]/10"
+                  className="mt-1 flex cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-sm text-[#FBF6EE] aria-selected:bg-[#FBF6EE]/10"
                 >
                   <span className="flex items-center gap-3">
-                    <Compass className="h-4 w-4 text-[#A89F96]" />
+                    <Compass className="h-4 w-4 text-[#B2A99F]" />
                     {page.label}
                   </span>
-                  <ArrowRight className="h-3.5 w-3.5 text-[#A89F96]" />
+                  <ArrowRight className="h-3.5 w-3.5 text-[#B2A99F]" />
                 </Command.Item>
               ))}
             </Command.Group>
 
             <Command.Group
               heading="Frames & Optical SKUs"
-              className="mt-2 px-2 py-1.5 font-mono text-[10px] uppercase tracking-widest text-[#A89F96]"
+              className="mt-2 px-2 py-1.5 font-mono text-[10px] uppercase tracking-widest text-[#B2A99F]"
             >
               {FRAMES.map((frame) => (
                 <Command.Item
@@ -114,18 +114,18 @@ export function CommandPalette() {
                     setIsCmdOpen(false);
                     setSelectedFrame(frame);
                   }}
-                  className="mt-1 flex cursor-pointer items-center justify-between rounded-xl px-3 py-2.5 text-sm text-[#F7F3EC] aria-selected:bg-[#F7F3EC]/10"
+                  className="mt-1 flex cursor-pointer items-center justify-between rounded-xl px-3 py-2.5 text-sm text-[#FBF6EE] aria-selected:bg-[#FBF6EE]/10"
                 >
                   <div className="flex items-center gap-3">
-                    <Glasses className="h-4 w-4 text-[#C59B5F]" />
+                    <Glasses className="h-4 w-4 text-[#F2992E]" />
                     <div>
                       <span className="font-medium">{frame.name}</span>
-                      <span className="ml-2 font-mono text-xs text-[#A89F96]">
+                      <span className="ml-2 font-mono text-xs text-[#B2A99F]">
                         {frame.sku}
                       </span>
                     </div>
                   </div>
-                  <span className="font-mono text-xs text-[#A89F96]">
+                  <span className="font-mono text-xs text-[#B2A99F]">
                     {frame.lensWidth}□{frame.bridge}-{frame.temple}
                   </span>
                 </Command.Item>
@@ -134,7 +134,7 @@ export function CommandPalette() {
 
             <Command.Group
               heading="Switch Currency"
-              className="mt-2 px-2 py-1.5 font-mono text-[10px] uppercase tracking-widest text-[#A89F96]"
+              className="mt-2 px-2 py-1.5 font-mono text-[10px] uppercase tracking-widest text-[#B2A99F]"
             >
               {(Object.keys(CURRENCIES) as CurrencyCode[]).map((code) => (
                 <Command.Item
@@ -144,10 +144,10 @@ export function CommandPalette() {
                     setCurrency(code);
                     setIsCmdOpen(false);
                   }}
-                  className="mt-1 flex cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-sm text-[#F7F3EC] aria-selected:bg-[#F7F3EC]/10"
+                  className="mt-1 flex cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-sm text-[#FBF6EE] aria-selected:bg-[#FBF6EE]/10"
                 >
                   <span className="flex items-center gap-3">
-                    <Coins className="h-4 w-4 text-[#C59B5F]" />
+                    <Coins className="h-4 w-4 text-[#F2992E]" />
                     {CURRENCIES[code].label}
                   </span>
                 </Command.Item>

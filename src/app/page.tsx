@@ -28,12 +28,12 @@ export default function HomePage() {
         className="bg-jaali-light bg-[#FBF6EE] px-5 py-28 text-[#161214] sm:px-8 sm:py-36"
       >
         <div className="mx-auto max-w-[740px] text-center">
-          <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#B83B2E]">
+          <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#C83E2B]">
             / THE ESSENCE OF EKA
           </span>
           <h2 className="mt-5 text-3xl font-semibold tracking-[-0.03em] sm:text-5xl sm:leading-[1.12]">
             Soul of India.{" "}
-            <span className="font-serif font-normal italic text-[#136F63]">
+            <span className="font-serif font-normal italic text-[#0F7B6C]">
               Finish of Italy.
             </span>
           </h2>
@@ -48,7 +48,7 @@ export default function HomePage() {
           <div className="mt-10 flex justify-center">
             <SplitLink
               href="/our-story"
-              className="text-lg font-medium text-[#161214] decoration-[#B83B2E] hover:text-[#B83B2E]"
+              className="text-lg font-medium text-[#161214] decoration-[#C83E2B] hover:text-[#C83E2B]"
             >
               Our Story &amp; Board →
             </SplitLink>
@@ -67,7 +67,7 @@ export default function HomePage() {
       >
         <div className="mx-auto max-w-6xl">
           <div className="mx-auto max-w-[700px] text-center">
-            <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#136F63]">
+            <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#0F7B6C]">
               / SIGNATURE SERIES
             </span>
             <h2 className="mt-4 text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
@@ -111,13 +111,13 @@ export default function HomePage() {
           <div className="mt-14 flex flex-wrap items-center justify-center gap-8">
             <SplitLink
               href="/collections"
-              className="text-lg font-medium text-[#161214] decoration-[#B83B2E] hover:text-[#B83B2E]"
+              className="text-lg font-medium text-[#161214] decoration-[#C83E2B] hover:text-[#C83E2B]"
             >
               Explore All Collections →
             </SplitLink>
             <SplitLink
               href="/oem-studio"
-              className="text-lg font-medium text-[#161214] decoration-[#136F63] hover:text-[#136F63]"
+              className="text-lg font-medium text-[#161214] decoration-[#0F7B6C] hover:text-[#0F7B6C]"
             >
               Launch OEM Studio →
             </SplitLink>
@@ -135,7 +135,7 @@ export default function HomePage() {
         <div className="mt-16 text-center">
           <SplitLink
             href="/atelier"
-            className="text-lg font-medium text-[#161214] decoration-[#B83B2E] hover:text-[#B83B2E]"
+            className="text-lg font-medium text-[#161214] decoration-[#C83E2B] hover:text-[#C83E2B]"
           >
             Explore Craft, Factory &amp; Fit →
           </SplitLink>

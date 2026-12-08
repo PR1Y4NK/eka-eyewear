@@ -14,7 +14,7 @@ export function AcetateExplorer() {
         {/* Interactive Light-Transmission Swatch Preview (Pure CSS, Zero Motion JS) */}
         <div className="md:col-span-5">
           <div
-            className="relative aspect-square overflow-hidden rounded-3xl border border-[#14100E]/15 p-6 transition-colors duration-300"
+            className="relative aspect-square overflow-hidden rounded-3xl border border-[#0E111B]/15 p-6 transition-colors duration-300"
             style={{ backgroundColor: current.hex }}
           >
             <div className="relative z-10 flex h-full flex-col justify-between text-[#FBF6EE]">
@@ -35,7 +35,7 @@ export function AcetateExplorer() {
 
         {/* Swatch Selector & Tactile Details */}
         <div className="md:col-span-7">
-          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#B83B2E]">
+          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C83E2B]">
             / MATERIALITY &amp; FINISH
           </span>
           <h3 className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-[#161214] sm:text-4xl">

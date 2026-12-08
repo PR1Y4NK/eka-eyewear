@@ -39,3 +39,7 @@
   2. Giant `blur-[120px]` ambient orbs + `mix-blend-luminosity` + `backdrop-blur-md` on fixed `<header>` → Removed all heavy GPU blur/blend layers; used crisp solid/high-opacity surfaces.
   3. Eagerly importing `vaul`, `cmdk`, `motion`, and `@number-flow/react` in `RootLayout` → Moved all overlays to `next/dynamic(..., { ssr: false })` inside `LazyOverlays` (only downloaded when opened) and converted `HeroSection` to a pure Server Component (`0ms` JS-blocking LCP).
   4. Missing AVIF/WebP config → Enabled `images: { formats: ['image/avif', 'image/webp'], minimumCacheTTL: 31536000 }` in `next.config.ts`.
+
+### 9. Site-Wide Design Consistency Rule
+- **Context:** Earlier palette/gradient/badge changes were applied to the hero/homepage while leaving old hexes (`#14100E`, `#F7F3EC`, `#C59B5F`, `#B85D3B`) and pastel pills in secondary components.
+- **Lesson:** Whenever applying any design rule (palette, typography, no generic gradients, no pastel pills), always run a full `src/` grep audit and update **every single component and subpage** uniformly before building and deploying.
