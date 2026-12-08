@@ -27,7 +27,7 @@ export function Footer() {
         {/* Act 5: Closing Editorial CTA */}
         <div className="mx-auto max-w-4xl px-5 py-24 text-center sm:px-8 sm:py-32">
           <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#F2992E]">
-            GLOBAL B2B &amp; PRIVATE LABEL
+            / GLOBAL B2B &amp; PRIVATE LABEL
           </span>
           <h2 className="mt-5 text-4xl font-semibold tracking-[-0.03em] sm:text-5xl lg:text-6xl">
             Begin a conversation with{" "}
@@ -73,7 +73,7 @@ export function Footer() {
           <div className="mx-auto grid max-w-6xl gap-12 px-5 py-14 sm:grid-cols-2 sm:px-8">
             <div>
               <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#F2992E]">
-                WEBSITE LINKS
+                / WEBSITE LINKS
               </div>
               <ul className="mt-5 grid grid-cols-2 gap-y-3 text-sm text-[#FBF6EE]">
                 <li>
@@ -111,7 +111,7 @@ export function Footer() {
 
             <div>
               <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#F2992E]">
-                CONTACT &amp; ATELIER
+                / CONTACT &amp; ATELIER
               </div>
               <ul className="mt-5 space-y-2.5 text-sm text-[#FBF6EE]">
                 <li>

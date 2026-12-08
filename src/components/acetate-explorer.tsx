@@ -36,7 +36,7 @@ export function AcetateExplorer() {
         {/* Swatch Selector & Tactile Details */}
         <div className="md:col-span-7">
           <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C83E2B]">
-            MATERIALITY &amp; FINISH
+            / MATERIALITY &amp; FINISH
           </span>
           <h3 className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-[#161214] sm:text-4xl">
             Seasoned Cellulose Acetate

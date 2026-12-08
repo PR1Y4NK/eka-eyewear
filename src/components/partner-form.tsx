@@ -41,7 +41,7 @@ export function PartnerForm() {
     <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-12">
       <div className="lg:col-span-5">
         <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C83E2B]">
-          GLOBAL B2B &amp; OEM DESK
+          / GLOBAL B2B &amp; OEM DESK
         </span>
         <h2 className="mt-2 text-3xl font-semibold tracking-[-0.03em] text-[#0E111B] sm:text-4xl">
           Direct Trade &amp; Private-Label Inquiries

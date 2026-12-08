@@ -31,7 +31,7 @@ export function CollectionsShowcase() {
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div>
           <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C83E2B]">
-            OPTICAL CATALOG
+            / OPTICAL CATALOG
           </span>
           <h2 className="mt-2 text-3xl font-semibold tracking-[-0.03em] text-[#0E111B] sm:text-4xl">
             Curated Acetate Silhouettes

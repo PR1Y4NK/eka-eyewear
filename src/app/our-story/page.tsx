@@ -17,7 +17,7 @@ export default function OurStoryPage() {
       >
         <div className="mx-auto max-w-3xl">
           <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#F2992E]">
-            OUR STORY &amp; LEADERSHIP
+            / OUR STORY &amp; LEADERSHIP
           </span>
           <h1 className="mt-4 text-4xl font-semibold tracking-[-0.03em] sm:text-6xl">
             Rooted in India.{" "}
