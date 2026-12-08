@@ -17,7 +17,7 @@ export default function AtelierPage() {
       >
         <div className="mx-auto max-w-3xl">
           <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#F2992E]">
-            / ATELIER &amp; CLINICAL FIT
+            ATELIER &amp; CLINICAL FIT
           </span>
           <h1 className="mt-4 text-4xl font-semibold tracking-[-0.03em] sm:text-6xl">
             Precision{" "}

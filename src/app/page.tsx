@@ -29,7 +29,7 @@ export default function HomePage() {
       >
         <div className="mx-auto max-w-[740px] text-center">
           <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#C83E2B]">
-            / THE ESSENCE OF EKA
+            THE ESSENCE OF EKA
           </span>
           <h2 className="mt-5 text-3xl font-semibold tracking-[-0.03em] sm:text-5xl sm:leading-[1.12]">
             Soul of India.{" "}
@@ -68,7 +68,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl">
           <div className="mx-auto max-w-[700px] text-center">
             <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#0F7B6C]">
-              / SIGNATURE SERIES
+              SIGNATURE SERIES
             </span>
             <h2 className="mt-4 text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
               Three Architectural Collections

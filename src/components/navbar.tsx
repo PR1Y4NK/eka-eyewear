@@ -238,7 +238,7 @@ export function Navbar() {
         >
           <div className="flex items-center justify-between">
             <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#F2992E]">
-              / NAVIGATION
+              NAVIGATION
             </span>
             <button
               type="button"

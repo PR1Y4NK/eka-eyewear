@@ -18,7 +18,7 @@ export function HeroSection() {
       {/* Upper Center: Crisp Editorial Typography & Visual Hierarchy */}
       <div className="mx-auto max-w-3xl">
         <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#F2992E]">
-          / OPTOMETRIST-FOUNDED EYEWEAR ATELIER
+          OPTOMETRIST-FOUNDED EYEWEAR ATELIER
         </p>
 
         <h1 className="mt-6 text-5xl font-semibold leading-[1.04] tracking-[-0.035em] text-[#FBF6EE] sm:text-6xl lg:text-[4.75rem]">

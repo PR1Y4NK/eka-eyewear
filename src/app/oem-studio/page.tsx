@@ -17,7 +17,7 @@ export default function OemStudioPage() {
       >
         <div className="mx-auto max-w-3xl">
           <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#F2992E]">
-            / OEM &amp; PRIVATE-LABEL STUDIO
+            OEM &amp; PRIVATE-LABEL STUDIO
           </span>
           <h1 className="mt-4 text-4xl font-semibold tracking-[-0.03em] sm:text-6xl">
             Your Brand.{" "}
