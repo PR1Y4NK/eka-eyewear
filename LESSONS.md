@@ -43,3 +43,7 @@
 ### 9. Site-Wide Design Consistency Rule
 - **Context:** Earlier palette/gradient/badge changes were applied to the hero/homepage while leaving old hexes (`#14100E`, `#F7F3EC`, `#C59B5F`, `#B85D3B`) and pastel pills in secondary components.
 - **Lesson:** Whenever applying any design rule (palette, typography, no generic gradients, no pastel pills), always run a full `src/` grep audit and update **every single component and subpage** uniformly before building and deploying.
+
+### 10. Strict Scope Discipline — Never Make Unrequested Edits
+- **Context:** Removed leading `/` prefixes from section labels when the user had only asked *why* the slash was there and had only requested image swaps + concept mockups.
+- **Lesson:** Only edit what the user explicitly requests. If the user asks a question ("why is X there?"), answer the question and wait for explicit approval before changing it.
