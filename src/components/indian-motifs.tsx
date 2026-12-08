@@ -13,7 +13,7 @@ export function HeritageTileBorder() {
       <div
         className="h-full w-full"
         style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='48' height='12' viewBox='0 0 48 12' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 6 L6 1 L12 6 L6 11 Z' fill='%23E09132'/%3E%3Cpath d='M12 6 L18 1 L24 6 L18 11 Z' fill='%23B83B2E'/%3E%3Cpath d='M24 6 L30 1 L36 6 L30 11 Z' fill='%23136F63'/%3E%3Cpath d='M36 6 L42 1 L48 6 L42 11 Z' fill='%23D4A24C'/%3E%3C/svg%3E")`,
+          backgroundImage: `url("data:image/svg+xml,%3Csvg width='48' height='12' viewBox='0 0 48 12' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 6 L6 1 L12 6 L6 11 Z' fill='%23F2992E'/%3E%3Cpath d='M12 6 L18 1 L24 6 L18 11 Z' fill='%23C83E2B'/%3E%3Cpath d='M24 6 L30 1 L36 6 L30 11 Z' fill='%230F7B6C'/%3E%3Cpath d='M36 6 L42 1 L48 6 L42 11 Z' fill='%23E5B84B'/%3E%3C/svg%3E")`,
           backgroundRepeat: "repeat-x",
           backgroundSize: "48px 12px",
         }}
