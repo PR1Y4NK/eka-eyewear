@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Search, ShoppingBag, X } from "lucide-react";
+import { ChevronDown, Search, ShoppingBag, X } from "lucide-react";
 import { useEka } from "@/components/eka-provider";
 import { CURRENCIES, type CurrencyCode } from "@/data/eka-data";
 import { SplitText } from "@/components/split-link";
@@ -126,22 +126,28 @@ export function Navbar() {
               <span>⌘K</span>
             </button>
 
-            <select
-              aria-label="Select currency"
-              value={currency}
-              onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
-              className="min-h-[44px] bg-transparent px-1 font-mono text-[11px] uppercase tracking-[0.1em] text-current outline-none cursor-pointer"
-            >
-              {(Object.keys(CURRENCIES) as CurrencyCode[]).map((code) => (
-                <option
-                  key={code}
-                  value={code}
-                  className="bg-[#0E111B] text-[#FBF6EE]"
-                >
-                  {code}
-                </option>
-              ))}
-            </select>
+            <div className="relative inline-flex h-11 items-center">
+              <select
+                aria-label="Select currency"
+                value={currency}
+                onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
+                className="h-full appearance-none bg-transparent pl-1 pr-4 font-mono text-[11px] leading-none uppercase tracking-[0.1em] text-current outline-none cursor-pointer"
+              >
+                {(Object.keys(CURRENCIES) as CurrencyCode[]).map((code) => (
+                  <option
+                    key={code}
+                    value={code}
+                    className="bg-[#0E111B] text-[#FBF6EE]"
+                  >
+                    {code}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown
+                aria-hidden="true"
+                className="pointer-events-none absolute right-0 h-3 w-3 opacity-75"
+              />
+            </div>
 
             <button
               type="button"
