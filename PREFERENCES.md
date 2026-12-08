@@ -66,3 +66,4 @@
   - Vibrant Accents: Saffron Marigold (`#E09132`), Sindoor Terracotta Crimson (`#B83B2E`), Peacock Emerald (`#136F63`), Royal Gold (`#D4A24C`)
 - **Italian Essence:** Clean, finished modern product presentation, refined typography (`Albert Sans` + `Instrument Serif` + `Fragment Mono`), and `olta-nachfolge.com` motion discipline.
 - **Logo Sub-line:** `GUJARAT, INDIA · EST. 2021` (authentic Indian origin; keep Italian design influence in editorial story copy, not as a co-origin in the logo).
+- **Confirmed Hero Layout (Option B — Centered Editorial Stack):** Centered typography (`Made in India. Styled in Italy.`, `/ GUJARAT, INDIA · EST. 2021`, `Explore Collections →`) above a single unobstructed wide cellulose acetate focal photograph; limited `#0E111B` / `#FBF6EE` / `#E09132` palette with subtle *jaali* hairline; zero generic gradients or unnecessary cards.

@@ -1,7 +1,7 @@
 # PROGRESS.md — EKA Eyewear Carry-Forward State
 
-> **Last Updated:** 2026-12-07
-> **Current Phase:** Phase 5 COMPLETE — Indo-Italian Atelier Redesign (Palette A+C Fusion × `olta-nachfolge.com` Motion) built, verified, and shipped.
+> **Last Updated:** 2026-12-08
+> **Current Phase:** Phase 6 COMPLETE — Option B Centered Editorial Hero + Max Performance Overhaul + Navbar Alignment Fix deployed to Vercel (`https://eka-eyewear.vercel.app`).
 
 ---
 
