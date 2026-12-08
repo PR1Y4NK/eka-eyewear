@@ -1,11 +1,9 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Search, ShoppingBag, X } from "lucide-react";
-import NumberFlow from "@number-flow/react";
-import { AnimatePresence, motion } from "motion/react";
 import { useEka } from "@/components/eka-provider";
 import { CURRENCIES, type CurrencyCode } from "@/data/eka-data";
 import { SplitText } from "@/components/split-link";
@@ -22,17 +20,25 @@ const NAV_LINKS = [
 
 export function Navbar() {
   const pathname = usePathname();
-  const { currency, setCurrency, sampleKit, setIsKitOpen, setIsCmdOpen, setIsCatalogRequestOpen } =
-    useEka();
+  const {
+    currency,
+    setCurrency,
+    sampleKit,
+    setIsKitOpen,
+    setIsCmdOpen,
+    setIsCatalogRequestOpen,
+  } = useEka();
   const [menuOpen, setMenuOpen] = useState(false);
   const [isLightSurface, setIsLightSurface] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const rafRef = useRef<number | null>(null);
 
   const kitCount = sampleKit.reduce((sum, item) => sum + item.quantity, 0);
 
-  // Adaptive color inversion based on underlying [data-surface="light"|"dark"]
+  // Zero-jank rAF-throttled surface detection (no per-pixel layout thrashing)
   useEffect(() => {
     const detectSurface = () => {
+      rafRef.current = null;
       setIsScrolled(window.scrollY > 16);
       const sections = document.querySelectorAll<HTMLElement>("[data-surface]");
       const probeY = 44;
@@ -46,14 +52,18 @@ export function Navbar() {
       setIsLightSurface(false);
     };
 
+    const onScroll = () => {
+      if (rafRef.current !== null) return;
+      rafRef.current = requestAnimationFrame(detectSurface);
+    };
+
     detectSurface();
-    window.addEventListener("scroll", detectSurface, { passive: true });
-    window.addEventListener("touchmove", detectSurface, { passive: true });
-    window.addEventListener("resize", detectSurface);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
     return () => {
-      window.removeEventListener("scroll", detectSurface);
-      window.removeEventListener("touchmove", detectSurface);
-      window.removeEventListener("resize", detectSurface);
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
     };
   }, [pathname]);
 
@@ -65,11 +75,11 @@ export function Navbar() {
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-40 transition-all duration-300",
+          "fixed inset-x-0 top-0 z-40 transition-colors duration-200",
           isLightSurface
-            ? "bg-[#FBF6EE]/92 text-[#161214] backdrop-blur-md border-b border-[#D4A24C]/25"
+            ? "bg-[#FBF6EE]/96 text-[#161214] border-b border-[#D4A24C]/25"
             : isScrolled
-              ? "bg-[#0E111B]/90 text-[#FBF6EE] backdrop-blur-md border-b border-[#D4A24C]/20"
+              ? "bg-[#0E111B]/95 text-[#FBF6EE] border-b border-[#D4A24C]/20"
               : "bg-transparent text-[#FBF6EE]"
         )}
       >
@@ -81,7 +91,7 @@ export function Navbar() {
           >
             <span
               className={cn(
-                "flex h-8 w-8 shrink-0 items-center justify-center rounded-full border font-mono text-[10px] tracking-widest transition-colors duration-300",
+                "flex h-8 w-8 shrink-0 items-center justify-center rounded-full border font-mono text-[10px] tracking-widest transition-colors duration-200",
                 isLightSurface
                   ? "border-[#161214]/30 text-[#161214]"
                   : "border-[#E09132]/55 text-[#E09132]"
@@ -95,7 +105,7 @@ export function Navbar() {
               </span>
               <span
                 className={cn(
-                  "mt-1 font-mono text-[9px] tracking-[0.14em] transition-colors duration-300",
+                  "mt-1 font-mono text-[9px] tracking-[0.14em] transition-colors duration-200",
                   isLightSurface ? "text-[#5A504B]" : "text-[#B2A99F]"
                 )}
               >
@@ -140,12 +150,9 @@ export function Navbar() {
               aria-label="Open Sample Kit"
             >
               <ShoppingBag className="h-4 w-4" />
-              <span className="tabular-nums">
-                <NumberFlow value={kitCount} />
-              </span>
+              <span className="tabular-nums">{kitCount}</span>
             </button>
 
-            {/* Olta-inspired Mechanical Split-Character MENU Trigger */}
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
@@ -158,89 +165,88 @@ export function Navbar() {
         </div>
       </header>
 
-      {/* Full-Height Slide-Over Navigation Drawer (Mobile-Safe 100vw) */}
-      <AnimatePresence>
-        {menuOpen && (
-          <div className="fixed inset-0 z-50 flex justify-end overflow-hidden">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
-              onClick={() => setMenuOpen(false)}
-              className="fixed inset-0 bg-[#0E111B]/70 backdrop-blur-md"
-            />
-
-            <motion.aside
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-              className="relative z-10 flex h-full w-full max-w-[100vw] flex-col justify-between overflow-y-auto border-l border-[#D4A24C]/20 bg-[#0E111B] p-6 text-[#FBF6EE] sm:max-w-md sm:p-10"
-            >
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C59B5F]">
-                  / NAVIGATION
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setMenuOpen(false)}
-                  className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-[#F7F3EC] cursor-pointer"
-                >
-                  <SplitText text="CLOSE" />
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-
-              <nav className="my-auto flex flex-col gap-4 py-8" aria-label="Primary drawer">
-                {NAV_LINKS.map((link) => {
-                  const active = pathname === link.href;
-                  return (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      onClick={() => setMenuOpen(false)}
-                      className={cn(
-                        "group flex items-baseline gap-4 text-3xl font-medium tracking-tight transition-colors sm:text-4xl",
-                        active
-                          ? "text-[#C59B5F]"
-                          : "text-[#F7F3EC] hover:text-[#C59B5F]"
-                      )}
-                    >
-                      <span className="font-mono text-xs text-[#A89F96]">
-                        {link.tag}
-                      </span>
-                      <SplitText text={link.label} />
-                    </Link>
-                  );
-                })}
-              </nav>
-
-              <div className="space-y-4 border-t border-[#F7F3EC]/12 pt-6">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMenuOpen(false);
-                    setIsCatalogRequestOpen(true);
-                  }}
-                  className="w-full rounded-full bg-[#F7F3EC] px-5 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#14100E] transition-transform active:scale-[0.98] cursor-pointer"
-                >
-                  Request Private Catalog
-                </button>
-                <div className="flex items-center justify-between font-mono text-[11px] text-[#A89F96]">
-                  <a
-                    href="mailto:info@ekaeyewear.com"
-                    className="hover:text-[#F7F3EC]"
-                  >
-                    info@ekaeyewear.com
-                  </a>
-                  <span>Gujarat, India</span>
-                </div>
-              </div>
-            </motion.aside>
-          </div>
+      {/* Pure CSS GPU-Composited Slide-Over Navigation Drawer (Zero Framer Motion bundle cost on initial load) */}
+      <div
+        aria-hidden={!menuOpen}
+        className={cn(
+          "fixed inset-0 z-50 flex justify-end overflow-hidden transition-opacity duration-300",
+          menuOpen
+            ? "pointer-events-auto opacity-100"
+            : "pointer-events-none opacity-0"
         )}
-      </AnimatePresence>
+      >
+        <div
+          onClick={() => setMenuOpen(false)}
+          className="fixed inset-0 bg-[#0E111B]/75"
+        />
+
+        <aside
+          className={cn(
+            "relative z-10 flex h-full w-full max-w-[100vw] flex-col justify-between overflow-y-auto border-l border-[#D4A24C]/20 bg-[#0E111B] p-6 text-[#FBF6EE] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] sm:max-w-md sm:p-10",
+            menuOpen ? "translate-x-0" : "translate-x-full"
+          )}
+        >
+          <div className="flex items-center justify-between">
+            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#E09132]">
+              / NAVIGATION
+            </span>
+            <button
+              type="button"
+              onClick={() => setMenuOpen(false)}
+              className="group inline-flex min-h-[44px] items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-[#FBF6EE] cursor-pointer"
+            >
+              <SplitText text="CLOSE" />
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+
+          <nav className="my-auto flex flex-col gap-4 py-8" aria-label="Primary drawer">
+            {NAV_LINKS.map((link) => {
+              const active = pathname === link.href;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  className={cn(
+                    "group flex items-baseline gap-4 text-3xl font-medium tracking-tight transition-colors sm:text-4xl",
+                    active
+                      ? "text-[#E09132]"
+                      : "text-[#FBF6EE] hover:text-[#E09132]"
+                  )}
+                >
+                  <span className="font-mono text-xs text-[#B2A99F]">
+                    {link.tag}
+                  </span>
+                  <SplitText text={link.label} />
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="space-y-4 border-t border-[#FBF6EE]/12 pt-6">
+            <button
+              type="button"
+              onClick={() => {
+                setMenuOpen(false);
+                setIsCatalogRequestOpen(true);
+              }}
+              className="w-full rounded-full bg-[#FBF6EE] px-5 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#0E111B] transition-transform active:scale-[0.98] cursor-pointer"
+            >
+              Request Private Catalog
+            </button>
+            <div className="flex items-center justify-between font-mono text-[11px] text-[#B2A99F]">
+              <a
+                href="mailto:info@ekaeyewear.com"
+                className="hover:text-[#FBF6EE]"
+              >
+                info@ekaeyewear.com
+              </a>
+              <span>Gujarat, India</span>
+            </div>
+          </div>
+        </aside>
+      </div>
     </>
   );
 }

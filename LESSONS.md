@@ -31,3 +31,11 @@
 ### 7. Windows `git push` Hanging in Background Tasks
 - **Context:** Earlier `git push` commands hung indefinitely in the background waiting for Git Credential Manager.
 - **Lesson:** Run `gh auth setup-git` once so Git uses the authenticated `gh` CLI keyring token directly—after that, `git push` completes cleanly in seconds without hanging.
+
+### 8. Mobile/Cross-Device Scroll Lag & Hanging Causes
+- **Context:** The live Vercel site felt slow and hung on other devices (phones & mid-range laptops).
+- **Root Causes & Fixes:**
+  1. `Lenis` continuous `requestAnimationFrame` scroll hijacking + per-pixel `scroll` `getBoundingClientRect()` loop → Removed `Lenis` (native hardware-accelerated scrolling is 60/120fps with zero main-thread overhead) and throttled navbar surface detection with `rAF`.
+  2. Giant `blur-[120px]` ambient orbs + `mix-blend-luminosity` + `backdrop-blur-md` on fixed `<header>` → Removed all heavy GPU blur/blend layers; used crisp solid/high-opacity surfaces.
+  3. Eagerly importing `vaul`, `cmdk`, `motion`, and `@number-flow/react` in `RootLayout` → Moved all overlays to `next/dynamic(..., { ssr: false })` inside `LazyOverlays` (only downloaded when opened) and converted `HeroSection` to a pure Server Component (`0ms` JS-blocking LCP).
+  4. Missing AVIF/WebP config → Enabled `images: { formats: ['image/avif', 'image/webp'], minimumCacheTTL: 31536000 }` in `next.config.ts`.

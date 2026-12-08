@@ -9,23 +9,21 @@ import "./globals.css";
 import { EkaProvider } from "@/components/eka-provider";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
-import { CommandPalette } from "@/components/command-palette";
-import { FrameDrawer } from "@/components/frame-drawer";
-import { SampleKitDrawer } from "@/components/sample-kit-drawer";
-import { PrivateCatalogDrawer } from "@/components/private-catalog-drawer";
+import { LazyOverlays } from "@/components/lazy-overlays";
 import { PwaRegister } from "@/components/pwa-register";
-import { SmoothScroll } from "@/components/smooth-scroll";
 
 const albertSans = Albert_Sans({
   variable: "--font-albert-sans",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 const fragmentMono = Fragment_Mono({
   variable: "--font-fragment-mono",
   weight: "400",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const instrumentSerif = Instrument_Serif({
@@ -33,6 +31,7 @@ const instrumentSerif = Instrument_Serif({
   weight: "400",
   style: ["normal", "italic"],
   subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -51,7 +50,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#14100E",
+  themeColor: "#0E111B",
 };
 
 export default function RootLayout({
@@ -64,25 +63,21 @@ export default function RootLayout({
       lang="en"
       className={`${albertSans.variable} ${fragmentMono.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-[#14100E] text-[#F7F3EC]">
+      <body className="flex min-h-full flex-col bg-[#0E111B] text-[#FBF6EE]">
         <EkaProvider>
-          <SmoothScroll />
           <PwaRegister />
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />
-          <CommandPalette />
-          <FrameDrawer />
-          <SampleKitDrawer />
-          <PrivateCatalogDrawer />
+          <LazyOverlays />
           <Toaster
             theme="dark"
             position="bottom-right"
             toastOptions={{
               style: {
-                background: "#14100E",
-                border: "1px solid rgba(247,243,236,0.16)",
-                color: "#F7F3EC",
+                background: "#0E111B",
+                border: "1px solid rgba(251,246,238,0.16)",
+                color: "#FBF6EE",
               },
             }}
           />
