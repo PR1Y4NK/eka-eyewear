@@ -26,8 +26,8 @@ export function FoundersSection() {
 
         <div className="mt-14 grid gap-6 sm:grid-cols-2">
           {FOUNDERS.map((person, idx) => (
-            <div key={person.name} className="chamfer-lg bg-[#0E111B]/20 p-[1px]">
-              <article className="chamfer-lg flex h-full flex-col justify-between bg-white p-7">
+            <div key={person.name} className="chamfer-oct-lg bg-[#161214] p-[1px]">
+              <article className="chamfer-oct-lg flex h-full flex-col justify-between bg-white p-7">
                 <div>
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#C83E2B]">

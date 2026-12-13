@@ -74,16 +74,16 @@ export function PartnerForm() {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="chamfer-sm inline-flex items-center justify-center gap-2 bg-[#0F7B6C] px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#FBF6EE] transition-colors hover:bg-[#139180] active:scale-[0.98]"
+            className="chamfer-oct-sm inline-flex items-center justify-center gap-2 bg-[#0F7B6C] px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#FBF6EE] transition-colors hover:bg-[#139180] active:scale-[0.98]"
           >
             <MessageCircle className="h-4 w-4 text-[#F2992E]" />
             <span>Message WhatsApp Trade Desk</span>
           </a>
-          <div className="chamfer-sm bg-[#0E111B]/25 p-[1px]">
+          <div className="chamfer-oct-sm bg-[#161214] p-[1px]">
             <button
               type="button"
               onClick={() => setIsCatalogRequestOpen(true)}
-              className="chamfer-sm inline-flex w-full items-center justify-center gap-2 bg-white px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#0E111B] transition-colors hover:text-[#C83E2B] cursor-pointer"
+              className="chamfer-oct-sm inline-flex w-full items-center justify-center gap-2 bg-white px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#0E111B] transition-colors hover:text-[#C83E2B] cursor-pointer"
             >
               <Lock className="h-3.5 w-3.5" />
               <span>Request Private Catalog</span>
@@ -92,10 +92,10 @@ export function PartnerForm() {
         </div>
       </div>
 
-      <div className="chamfer-lg bg-[#0E111B]/20 p-[1px] lg:col-span-7">
+      <div className="chamfer-oct-lg bg-[#161214] p-[1px] lg:col-span-7">
         <form
           onSubmit={handleSubmit}
-          className="chamfer-lg bg-white p-6 sm:p-8"
+          className="chamfer-oct-lg bg-white p-6 sm:p-8"
         >
           <div className="mb-6">
             <label className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#5A504B]">
@@ -106,15 +106,15 @@ export function PartnerForm() {
                 <div
                   key={type}
                   className={cn(
-                    "chamfer-sm p-[1px]",
-                    partnerType === type ? "bg-[#0E111B]" : "bg-[#0E111B]/20"
+                    "chamfer-oct-sm p-[1px]",
+                    partnerType === type ? "bg-[#0E111B]" : "bg-[#161214]"
                   )}
                 >
                   <button
                     type="button"
                     onClick={() => setPartnerType(type)}
                     className={cn(
-                      "chamfer-sm px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.1em] transition-colors cursor-pointer",
+                      "chamfer-oct-sm px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.1em] transition-colors cursor-pointer",
                       partnerType === type
                         ? "bg-[#0E111B] text-[#FBF6EE]"
                         : "bg-[#FBF6EE] text-[#5A504B] hover:text-[#0E111B]"
@@ -183,7 +183,7 @@ export function PartnerForm() {
           <div className="mt-6 flex justify-end">
             <button
               type="submit"
-              className="chamfer-sm inline-flex items-center gap-2 bg-[#C83E2B] px-7 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.15em] text-[#FBF6EE] transition-colors hover:bg-[#A93221] active:scale-[0.98] cursor-pointer"
+              className="chamfer-oct-sm inline-flex items-center gap-2 bg-[#C83E2B] px-7 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.15em] text-[#FBF6EE] transition-colors hover:bg-[#A93221] active:scale-[0.98] cursor-pointer"
             >
               <Send className="h-3.5 w-3.5" />
               <span>Send B2B Inquiry</span>

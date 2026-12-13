@@ -22,10 +22,11 @@ Revamp **https://ekaeyewear.com/** into a state-of-the-art, international luxury
   - `vaul` — Mobile-first bottom-sheet / slide-over drawers (Frame Quick-View, Sample Kit, Navigation)
   - `cmdk` — Global `⌘K` / `Ctrl+K` command palette (SKU search, navigation, currency switch)
   - `@number-flow/react` — Animated pricing, MOQ totals, and capacity metrics
-- **Motion & Scroll:**
-  - `motion` (Framer Motion) + `lenis` (inertial smooth scrolling, per `olta-nachfolge.com` preference)
-  - Adaptive sticky navbar inversion (light text over dark acts, dark text over light acts)
-  - Mechanical split-character hover on primary links
+- **Design System (Exact Concept 1):**
+  - All-light **Jaipur Sandstone (`#FBF6EE`)** canvas with subtle diamond *jaali* hairline lattice (`.bg-jaali-sandstone`)
+  - Crisp `1px` ink (`#161214`) all-4-corner 45° octagon-chamfered containers (`.chamfer-oct-lg`, `.chamfer-oct-md`, `.chamfer-oct-sm`) and top-left chamfered `<SignatureBadge />` with tri-color jewel bar (`#0F7B6C` Peacock Emerald · `#E5941A` Marigold Saffron · `#C0392B` Sindoor Vermilion)
+  - Typography: `Playfair Display` (bold editorial serif) + `Albert Sans` (body) + `Fragment Mono` (uppercase metadata & specs)
+  - Zero dark-to-light alternating sections, zero Olta references, zero Lenis scroll hijacking, zero generic gradients or rounded AI-template bubbles.
 - **PWA Layer:** `src/app/manifest.ts`, `public/sw.js`, `src/components/pwa-register.tsx`, `public/icons/`
 - **Agent Design Skills:** `.references/emilkowalski-skills/` (`pick-ui-library`, `ui-cheatsheet.md`, motion best practices)
 

@@ -49,15 +49,15 @@ export function CollectionsShowcase() {
               <div
                 key={filter.id}
                 className={cn(
-                  "chamfer-sm p-[1px] transition-colors",
-                  active ? "bg-[#0E111B]" : "bg-[#0E111B]/20 hover:bg-[#0E111B]/50"
+                  "chamfer-oct-sm p-[1px] transition-colors",
+                  active ? "bg-[#0E111B]" : "bg-[#161214] hover:bg-[#0E111B]/50"
                 )}
               >
                 <button
                   type="button"
                   onClick={() => setActiveFilter(filter.id)}
                   className={cn(
-                    "chamfer-sm px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors cursor-pointer",
+                    "chamfer-oct-sm px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors cursor-pointer",
                     active
                       ? "bg-[#0E111B] text-[#FBF6EE]"
                       : "bg-white text-[#5A504B] hover:text-[#0E111B]"
@@ -79,8 +79,8 @@ export function CollectionsShowcase() {
       </div>
 
       {/* Request-Only Private Catalog Banner */}
-      <div className="chamfer-lg mt-16 bg-[#0E111B]/22 p-[1px]">
-        <div className="chamfer-lg flex flex-col items-start justify-between gap-6 bg-[#F3EADC] p-8 sm:flex-row sm:items-center">
+      <div className="chamfer-oct-lg mt-16 bg-[#161214] p-[1px]">
+        <div className="chamfer-oct-lg flex flex-col items-start justify-between gap-6 bg-[#F3EADC] p-8 sm:flex-row sm:items-center">
           <div>
             <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#C83E2B]">
               <Lock className="h-3 w-3" /> VERIFIED BUYER ACCESS
@@ -96,7 +96,7 @@ export function CollectionsShowcase() {
           <button
             type="button"
             onClick={() => setIsCatalogRequestOpen(true)}
-            className="chamfer-sm shrink-0 bg-[#0E111B] px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#FBF6EE] transition-colors hover:bg-[#C83E2B] active:scale-[0.97] cursor-pointer"
+            className="chamfer-oct-sm shrink-0 bg-[#0E111B] px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#FBF6EE] transition-colors hover:bg-[#C83E2B] active:scale-[0.97] cursor-pointer"
           >
             Request Private Catalog
           </button>

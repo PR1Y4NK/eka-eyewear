@@ -148,7 +148,7 @@ export function SampleKitDrawer() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="chamfer-sm inline-flex items-center justify-center gap-2 bg-[#0F7B6C] px-4 py-3 font-mono text-[11px] uppercase tracking-[0.12em] text-[#FBF6EE] transition-colors hover:bg-[#139180]"
+                  className="chamfer-oct-sm inline-flex items-center justify-center gap-2 bg-[#0F7B6C] px-4 py-3 font-mono text-[11px] uppercase tracking-[0.12em] text-[#FBF6EE] transition-colors hover:bg-[#139180]"
                 >
                   <MessageCircle className="h-4 w-4 text-[#F2992E]" />
                   <span>Send via WhatsApp</span>
@@ -156,7 +156,7 @@ export function SampleKitDrawer() {
                 <button
                   type="button"
                   onClick={handleRequestQuote}
-                  className="chamfer-sm inline-flex items-center justify-center bg-[#F2992E] px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0E111B] transition-colors hover:bg-[#FFA83E] active:scale-[0.98] cursor-pointer"
+                  className="chamfer-oct-sm inline-flex items-center justify-center bg-[#F2992E] px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0E111B] transition-colors hover:bg-[#FFA83E] active:scale-[0.98] cursor-pointer"
                 >
                   Request Official Quote
                 </button>

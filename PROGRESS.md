@@ -1,7 +1,7 @@
 # PROGRESS.md — EKA Eyewear Carry-Forward State
 
 > **Last Updated:** 2026-12-13
-> **Current Phase:** Phase 7 COMPLETE — Concept 1 (45° Faceted Bevel UI Geometry + Vibrant Royal Indian Palette + Sculptural Thick-Bevel Acetate Visuals) implemented site-wide and deployed to Vercel (`https://eka-eyewear.vercel.app`).
+> **Current Phase:** Phase 8 COMPLETE — Exact Concept 1 Design (all-light Jaipur Sandstone `#FBF6EE` + diamond *jaali* hairline + `Playfair Display` + `1px` `#161214` all-4-corner octagon-chamfered cards & tri-color `<SignatureBadge />`, all Olta code deleted) deployed to Vercel (`https://eka-eyewear.vercel.app`).
 
 ---
 

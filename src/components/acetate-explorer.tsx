@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { ACETATE_SWATCHES } from "@/data/eka-data";
+import { SignatureBadge } from "@/components/indian-motifs";
 import { cn } from "@/lib/utils";
 
 export function AcetateExplorer() {
@@ -9,24 +11,24 @@ export function AcetateExplorer() {
   const current = ACETATE_SWATCHES[activeIndex];
 
   return (
-    <div className="mx-auto max-w-5xl">
-      <div className="grid items-center gap-10 md:grid-cols-12">
-        {/* 45° Chamfered Swatch Plate */}
-        <div className="md:col-span-5">
-          <div className="chamfer-lg bg-[#0E111B]/25 p-[1px]">
+    <div className="mx-auto max-w-7xl">
+      <div className="grid items-center gap-12 lg:grid-cols-12">
+        {/* Octagon-Chamfered Swatch Specimen */}
+        <div className="lg:col-span-5">
+          <div className="chamfer-oct-lg bg-[#161214] p-[1.25px]">
             <div
-              className="chamfer-lg relative aspect-square overflow-hidden p-7 transition-colors duration-300"
+              className="chamfer-oct-lg relative aspect-square overflow-hidden p-7 transition-colors duration-300"
               style={{ backgroundColor: current.hex }}
             >
-              <div className="relative z-10 flex h-full flex-col justify-between text-[#FBF6EE]">
-                <span className="font-mono text-[10px] uppercase tracking-[0.2em] opacity-85">
+              <div className="flex h-full flex-col justify-between text-[#FBF6EE]">
+                <span className="font-mono text-[11px] uppercase tracking-[0.18em]">
                   {current.lightPass}
                 </span>
                 <div>
-                  <div className="font-mono text-[10px] uppercase tracking-[0.18em] opacity-80">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.18em] opacity-85">
                     {current.finish}
                   </div>
-                  <div className="mt-1 text-2xl font-semibold tracking-tight">
+                  <div className="mt-1 font-serif text-3xl font-bold">
                     {current.name}
                   </div>
                 </div>
@@ -35,18 +37,16 @@ export function AcetateExplorer() {
           </div>
         </div>
 
-        {/* Swatch Selector & Tactile Details */}
-        <div className="md:col-span-7">
-          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C83E2B]">
-            MATERIALITY &amp; FINISH
-          </span>
-          <h3 className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-[#161214] sm:text-4xl">
+        {/* Swatch Controls */}
+        <div className="lg:col-span-7">
+          <SignatureBadge label="MATERIALITY & FINISH" />
+          <h3 className="mt-5 font-serif text-3xl font-bold tracking-[-0.02em] text-[#161214] sm:text-4xl">
             Seasoned Cellulose Acetate
           </h3>
-          <p className="mt-4 max-w-[54ch] text-base leading-relaxed text-[#5A504B]">
+          <p className="mt-4 max-w-[54ch] text-base leading-relaxed text-[#524944]">
             {current.note}
           </p>
-          <p className="mt-2 font-mono text-xs text-[#5A504B]">
+          <p className="mt-2 font-mono text-xs uppercase tracking-[0.12em] text-[#524944]">
             {current.origin}
           </p>
 
@@ -57,29 +57,42 @@ export function AcetateExplorer() {
                 <div
                   key={swatch.id}
                   className={cn(
-                    "chamfer-sm p-[1px] transition-colors duration-200",
-                    active ? "bg-[#0E111B]" : "bg-[#0E111B]/18 hover:bg-[#0E111B]/45"
+                    "chamfer-oct-sm p-[1.2px] transition-colors",
+                    active ? "bg-[#161214]" : "bg-[#161214]/25 hover:bg-[#161214]"
                   )}
                 >
                   <button
                     type="button"
                     onClick={() => setActiveIndex(idx)}
                     className={cn(
-                      "chamfer-sm flex h-full min-h-[44px] w-full flex-col items-start p-3 text-left transition-colors duration-200 cursor-pointer",
-                      active ? "bg-white" : "bg-white/75 hover:bg-white"
+                      "chamfer-oct-sm flex h-full min-h-[44px] w-full flex-col items-start p-3 text-left transition-colors cursor-pointer",
+                      active
+                        ? "bg-[#161214] text-[#FBF6EE]"
+                        : "bg-[#FBF6EE] text-[#161214]"
                     )}
                   >
                     <span
-                      className="chamfer-sm h-6 w-6 border border-[#161214]/20"
+                      className="h-5 w-5 border border-[#161214]/30"
                       style={{ backgroundColor: swatch.hex }}
                     />
-                    <span className="mt-2.5 text-xs font-semibold text-[#161214]">
+                    <span className="mt-2.5 text-xs font-semibold">
                       {swatch.name}
                     </span>
                   </button>
                 </div>
               );
             })}
+          </div>
+
+          <div className="mt-8">
+            <div className="chamfer-oct-sm inline-block bg-[#161214] p-[1.2px]">
+              <Link
+                href="/atelier"
+                className="chamfer-oct-sm inline-flex items-center bg-[#FBF6EE] px-5 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-[#161214] transition-colors hover:bg-[#161214] hover:text-[#FBF6EE]"
+              >
+                EXPLORE CRAFT, FACTORY &amp; FIT →
+              </Link>
+            </div>
           </div>
         </div>
       </div>

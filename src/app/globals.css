@@ -1,86 +1,95 @@
 @import "tailwindcss";
 
 :root {
-  --royal-obsidian: #0e111b;
-  --royal-indigo: #151b2e;
   --sandstone: #fbf6ee;
-  --sandstone-warm: #f3eadc;
-  --saffron: #f2992e;
-  --sindoor: #c83e2b;
-  --peacock: #0f7b6c;
-  --gold: #d4a24c;
+  --sandstone-soft: #f4ece0;
   --ink: #161214;
-  --ink-muted: #5a504b;
-  --light-muted: #b2a99f;
+  --ink-muted: #524944;
+  --emerald: #0f7b6c;
+  --saffron: #e5941a;
+  --vermilion: #c0392b;
 }
 
 @theme inline {
-  --color-background: var(--royal-obsidian);
-  --color-foreground: var(--sandstone);
+  --color-background: var(--sandstone);
+  --color-foreground: var(--ink);
   --font-sans: var(--font-albert-sans), system-ui, -apple-system, sans-serif;
-  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
   --font-mono: var(--font-fragment-mono), ui-monospace, monospace;
 }
 
 html {
-  background: var(--royal-obsidian);
-  color: var(--sandstone);
+  background: var(--sandstone);
+  color: var(--ink);
   scroll-behavior: smooth;
 }
 
 body {
-  background: var(--royal-obsidian);
-  color: var(--sandstone);
+  background: var(--sandstone);
+  color: var(--ink);
   font-family: var(--font-albert-sans), system-ui, sans-serif;
   overflow-x: hidden;
 }
 
 ::selection {
-  background: rgba(242, 153, 46, 0.32);
-  color: inherit;
+  background: rgba(229, 148, 26, 0.28);
+  color: var(--ink);
 }
 
-/* 45-Degree Chamfered Bevel Utilities (Product-to-UI Form Harmony — Concept 1) */
-.chamfer-lg {
+/* Exact Concept 1: All-4-Corners 45-Degree Architectural Octagon Chamfers */
+.chamfer-oct-lg {
   clip-path: polygon(
-    20px 0,
-    100% 0,
-    100% calc(100% - 20px),
-    calc(100% - 20px) 100%,
-    0 100%,
-    0 20px
+    18px 0,
+    calc(100% - 18px) 0,
+    100% 18px,
+    100% calc(100% - 18px),
+    calc(100% - 18px) 100%,
+    18px 100%,
+    0 calc(100% - 18px),
+    0 18px
   );
 }
 
-.chamfer-md {
+.chamfer-oct-md {
   clip-path: polygon(
-    14px 0,
-    100% 0,
-    100% calc(100% - 14px),
-    calc(100% - 14px) 100%,
-    0 100%,
-    0 14px
+    13px 0,
+    calc(100% - 13px) 0,
+    100% 13px,
+    100% calc(100% - 13px),
+    calc(100% - 13px) 100%,
+    13px 100%,
+    0 calc(100% - 13px),
+    0 13px
   );
 }
 
-.chamfer-sm {
+.chamfer-oct-sm {
   clip-path: polygon(
     8px 0,
-    100% 0,
+    calc(100% - 8px) 0,
+    100% 8px,
     100% calc(100% - 8px),
     calc(100% - 8px) 100%,
-    0 100%,
+    8px 100%,
+    0 calc(100% - 8px),
     0 8px
   );
 }
 
-/* Subtle Indian Heritage Palace Tile & Jaali Lattice Patterns */
-.bg-jaali-dark {
-  background-image: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23D4A24C' stroke-opacity='0.14' stroke-width='0.9'%3E%3Cpath d='M36 4 L68 36 L36 68 L4 36 Z'/%3E%3Cpath d='M36 14 L58 36 L36 58 L14 36 Z'/%3E%3Ccircle cx='36' cy='36' r='6'/%3E%3Cpath d='M0 0 L14 14 M72 0 L58 14 M0 72 L14 58 M72 72 L58 58'/%3E%3Ccircle cx='0' cy='0' r='10'/%3E%3Ccircle cx='72' cy='0' r='10'/%3E%3Ccircle cx='0' cy='72' r='10'/%3E%3Ccircle cx='72' cy='72' r='10'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 72px 72px;
+/* Concept 1 Top-Left Chamfered Signature Eyebrow Tag */
+.chamfer-tag {
+  clip-path: polygon(
+    12px 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 12px
+  );
 }
 
-.bg-jaali-light {
-  background-image: url("data:image/svg+xml,%3Csvg width='84' height='84' viewBox='0 0 84 84' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C83E2B' stroke-opacity='0.065' stroke-width='0.9'%3E%3Cpath d='M42 6 L78 42 L42 78 L6 42 Z'/%3E%3Ccircle cx='42' cy='42' r='10'/%3E%3Cpath d='M42 22 C48 30 54 36 62 42 C54 48 48 54 42 62 C36 54 30 48 22 42 C30 36 36 30 42 22 Z'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 84px 84px;
+/* Subtle Jaipur Sandstone Diamond Jaali Hairline Lattice (exact Concept 1 backdrop) */
+.bg-jaali-sandstone {
+  background-color: #fbf6ee;
+  background-image: url("data:image/svg+xml,%3Csvg width='76' height='76' viewBox='0 0 76 76' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23161214' stroke-opacity='0.055' stroke-width='0.85'%3E%3Cpath d='M38 0 L76 38 L38 76 L0 38 Z'/%3E%3Cpath d='M38 14 L62 38 L38 62 L14 38 Z'/%3E%3Ccircle cx='38' cy='38' r='5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 76px 76px;
 }

@@ -1,45 +1,30 @@
 import type { Metadata } from "next";
-import { HeritageTileBorder } from "@/components/indian-motifs";
+import { SignatureBadge } from "@/components/indian-motifs";
 import { FoundersSection } from "@/components/founders-section";
 
 export const metadata: Metadata = {
   title: "Our Story & Board of Directors",
   description:
-    "Meet the four optometrists and optical industry leaders behind EKA Eyewear, and explore our year-by-year factory journey in Gujarat, India.",
+    "Meet the four optometrists and optical industry leaders behind EKA Eyewear, and explore our year-by-year factory history in Gujarat, India.",
 };
 
 export default function OurStoryPage() {
   return (
-    <>
-      <section
-        data-surface="dark"
-        className="bg-jaali-dark bg-[#0E111B] px-5 pb-20 pt-36 text-center text-[#FBF6EE] sm:px-8"
-      >
-        <div className="mx-auto max-w-3xl">
-          <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#F2992E]">
-            / OUR STORY &amp; LEADERSHIP
-          </span>
-          <h1 className="mt-4 text-4xl font-semibold tracking-[-0.03em] sm:text-6xl">
-            Rooted in India.{" "}
-            <span className="font-serif font-normal italic text-[#F2992E]">
-              Shaped in Italy.
-            </span>
-          </h1>
-          <p className="mx-auto mt-5 max-w-[54ch] text-base leading-relaxed text-[#B2A99F]">
-            The people, clinical heritage, and year-by-year factory milestones
-            powering EKA Eyewear in Gujarat, India.
-          </p>
-        </div>
-      </section>
+    <section className="mx-auto max-w-7xl px-5 pb-24 pt-10 sm:px-8 sm:pt-14">
+      <SignatureBadge label="OUR STORY & LEADERSHIP" />
+      <div className="mt-5 flex flex-col justify-between gap-4 border-b border-[#161214]/18 pb-10 lg:flex-row lg:items-end">
+        <h1 className="font-serif text-4xl font-bold leading-[1.06] tracking-[-0.02em] text-[#161214] sm:text-5xl lg:text-[3.5rem]">
+          Rooted in India. Shaped in Italy.
+        </h1>
+        <p className="max-w-[42ch] text-sm leading-relaxed text-[#524944] sm:text-base lg:text-right">
+          The four-member Board of Directors, clinical heritage, and
+          year-by-year milestones of our Gujarat atelier.
+        </p>
+      </div>
 
-      <HeritageTileBorder />
-
-      <section
-        data-surface="light"
-        className="bg-jaali-light bg-[#FBF6EE] px-5 py-20 text-[#161214] sm:px-8 sm:py-24"
-      >
+      <div className="pt-12">
         <FoundersSection />
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

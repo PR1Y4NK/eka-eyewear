@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { HeritageTileBorder } from "@/components/indian-motifs";
+import { SignatureBadge } from "@/components/indian-motifs";
 import { PartnerForm } from "@/components/partner-form";
 
 export const metadata: Metadata = {
@@ -10,36 +10,21 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <>
-      <section
-        data-surface="dark"
-        className="bg-jaali-dark bg-[#0E111B] px-5 pb-20 pt-36 text-center text-[#FBF6EE] sm:px-8"
-      >
-        <div className="mx-auto max-w-3xl">
-          <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#F2992E]">
-            / PARTNER WITH US
-          </span>
-          <h1 className="mt-4 text-4xl font-semibold tracking-[-0.03em] sm:text-6xl">
-            Let&apos;s Craft{" "}
-            <span className="font-serif font-normal italic text-[#F2992E]">
-              Together.
-            </span>
-          </h1>
-          <p className="mx-auto mt-5 max-w-[54ch] text-base leading-relaxed text-[#B2A99F]">
-            Reach our Gujarat trade desk via direct inquiry, private catalog
-            verification, or WhatsApp Business.
-          </p>
-        </div>
-      </section>
+    <section className="mx-auto max-w-7xl px-5 pb-24 pt-10 sm:px-8 sm:pt-14">
+      <SignatureBadge label="PARTNER WITH US" />
+      <div className="mt-5 flex flex-col justify-between gap-4 border-b border-[#161214]/18 pb-10 lg:flex-row lg:items-end">
+        <h1 className="font-serif text-4xl font-bold leading-[1.06] tracking-[-0.02em] text-[#161214] sm:text-5xl lg:text-[3.5rem]">
+          Let&apos;s Craft Together
+        </h1>
+        <p className="max-w-[42ch] text-sm leading-relaxed text-[#524944] sm:text-base lg:text-right">
+          Reach our Gujarat trade desk via direct inquiry, private catalog
+          verification, or WhatsApp Business.
+        </p>
+      </div>
 
-      <HeritageTileBorder />
-
-      <section
-        data-surface="light"
-        className="bg-jaali-light bg-[#FBF6EE] px-5 py-20 text-[#161214] sm:px-8 sm:py-24"
-      >
+      <div className="pt-12">
         <PartnerForm />
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

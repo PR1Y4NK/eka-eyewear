@@ -182,7 +182,7 @@ export function FrameDrawer() {
                   <button
                     type="button"
                     onClick={copySpecs}
-                    className="chamfer-sm inline-flex h-10 items-center gap-1.5 border border-[#FBF6EE]/25 px-4 font-mono text-[11px] uppercase tracking-wider text-[#FBF6EE] transition-colors hover:border-[#F2992E] cursor-pointer"
+                    className="chamfer-oct-sm inline-flex h-10 items-center gap-1.5 border border-[#FBF6EE]/25 px-4 font-mono text-[11px] uppercase tracking-wider text-[#FBF6EE] transition-colors hover:border-[#F2992E] cursor-pointer"
                   >
                     {copied ? (
                       <Check className="h-3.5 w-3.5 text-emerald-400" />
@@ -202,7 +202,7 @@ export function FrameDrawer() {
                       );
                       setSelectedFrame(null);
                     }}
-                    className="chamfer-sm inline-flex h-10 items-center justify-center bg-[#F2992E] px-5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0E111B] transition-colors hover:bg-[#FFA83E] active:scale-[0.97] cursor-pointer"
+                    className="chamfer-oct-sm inline-flex h-10 items-center justify-center bg-[#F2992E] px-5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0E111B] transition-colors hover:bg-[#FFA83E] active:scale-[0.97] cursor-pointer"
                   >
                     Add to Sample Kit
                   </button>

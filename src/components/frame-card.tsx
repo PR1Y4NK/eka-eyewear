@@ -3,98 +3,98 @@
 import React from "react";
 import Image from "next/image";
 import NumberFlow from "@number-flow/react";
-import { ArrowUpRight, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 import { useEka } from "@/components/eka-provider";
 import { CURRENCIES, type FrameSKU } from "@/data/eka-data";
+
+const COLLECTION_SWATCH: Record<FrameSKU["collectionId"], { label: string; hex: string }> = {
+  fusion: { label: "PEACOCK EMERALD", hex: "#0F7B6C" },
+  matt: { label: "MARIGOLD SAFFRON", hex: "#E5941A" },
+  basics: { label: "SINDOOR VERMILION", hex: "#C0392B" },
+};
 
 export function FrameCard({ frame }: { frame: FrameSKU }) {
   const { currency, setSelectedFrame, addToKit } = useEka();
   const rate = CURRENCIES[currency].rate;
   const symbol = CURRENCIES[currency].symbol;
   const price = Math.round(frame.priceUsd * rate);
+  const swatch = COLLECTION_SWATCH[frame.collectionId];
 
   return (
-    <div className="chamfer-lg group bg-[#0E111B]/20 p-[1px] transition-all duration-300 ease-out hover:-translate-y-1 hover:bg-[#C83E2B]">
-      <article className="chamfer-lg relative flex h-full flex-col overflow-hidden bg-white">
-        <div
-          onClick={() => setSelectedFrame(frame)}
-          className="relative aspect-[4/3] w-full cursor-pointer overflow-hidden bg-[#F3EADC]"
-        >
-          <Image
-            src={frame.image}
-            alt={frame.name}
-            fill
-            className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          />
-          <div className="absolute left-3.5 top-3.5 flex items-center gap-1.5">
-            <span className="chamfer-sm bg-[#0E111B] px-2.5 py-1 font-mono text-[10px] tracking-widest text-[#FBF6EE]">
-              {frame.sku}
+    <div className="chamfer-oct-lg group bg-[#161214] p-[1.25px] transition-transform duration-300 hover:-translate-y-1">
+      <article className="chamfer-oct-lg flex h-full flex-col bg-[#FBF6EE]">
+        {/* Exact Concept 1 Top Bar with SKU + Jewel Color Block */}
+        <div className="flex h-11 items-stretch justify-between border-b border-[#161214]">
+          <span className="flex items-center px-4 font-mono text-xs font-medium text-[#161214]">
+            {frame.sku}
+          </span>
+          <div className="flex items-stretch">
+            <span className="flex items-center pr-3 font-mono text-[10px] uppercase tracking-[0.14em] text-[#524944]">
+              {swatch.label}
             </span>
-            <span className="chamfer-sm bg-[#FBF6EE] px-2.5 py-1 font-mono text-[10px] text-[#0E111B]">
-              {frame.finish}
-            </span>
+            <span
+              className="w-10 shrink-0 border-l border-[#161214]"
+              style={{ backgroundColor: swatch.hex }}
+              aria-hidden="true"
+            />
           </div>
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              setSelectedFrame(frame);
-            }}
-            className="chamfer-sm absolute right-3.5 top-3.5 flex h-9 w-9 items-center justify-center bg-[#0E111B] text-[#FBF6EE] opacity-0 transition-opacity duration-200 group-hover:opacity-100 hover:bg-[#C83E2B] cursor-pointer"
-            aria-label={`Inspect ${frame.name}`}
-          >
-            <ArrowUpRight className="h-4 w-4" />
-          </button>
         </div>
 
-        <div className="flex flex-1 flex-col justify-between p-5 text-[#0E111B]">
+        {/* Inset Octagon-Chamfered Image Well */}
+        <div
+          onClick={() => setSelectedFrame(frame)}
+          className="cursor-pointer p-4 pb-3"
+        >
+          <div className="chamfer-oct-md bg-[#161214] p-[1.2px]">
+            <div className="chamfer-oct-md relative aspect-[4/3] w-full overflow-hidden bg-[#F4ECE0]">
+              <Image
+                src={frame.image}
+                alt={frame.name}
+                fill
+                className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Body */}
+        <div className="flex flex-1 flex-col justify-between px-4 pb-5 pt-1 text-[#161214]">
           <div>
-            <div className="flex items-start justify-between gap-2">
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#C83E2B]">
-                  {frame.collectionName}
-                </p>
-                <h3
-                  onClick={() => setSelectedFrame(frame)}
-                  className="mt-1 cursor-pointer text-lg font-semibold tracking-tight text-[#0E111B] transition-colors group-hover:text-[#C83E2B]"
-                >
-                  {frame.name}
-                </h3>
-              </div>
-              <div className="text-right font-mono text-base font-semibold tabular-nums text-[#0E111B]">
+            <div className="flex items-baseline justify-between gap-2">
+              <h3
+                onClick={() => setSelectedFrame(frame)}
+                className="cursor-pointer font-serif text-2xl font-bold tracking-[-0.015em] text-[#161214] transition-colors group-hover:text-[#C0392B]"
+              >
+                {frame.name}
+              </h3>
+              <span className="font-mono text-sm font-semibold tabular-nums text-[#161214]">
                 {symbol}
                 <NumberFlow value={price} />
-              </div>
+              </span>
             </div>
-
-            <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#5A504B]">
-              {frame.description}
+            <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#524944]">
+              {frame.finish} · {frame.lensWidth}□{frame.bridge}-{frame.temple} · 8MM ACETATE
             </p>
           </div>
 
-          <div className="mt-5 flex items-center justify-between border-t border-[#0E111B]/10 pt-4">
-            <div className="flex items-center gap-1.5">
-              {frame.colorways.map((c) => (
-                <span
-                  key={c.name}
-                  title={c.name}
-                  className="h-3.5 w-3.5 border border-[#0E111B]/25"
-                  style={{ backgroundColor: c.hex }}
-                />
-              ))}
-              <span className="ml-2 font-mono text-[11px] tabular-nums text-[#5A504B]">
-                {frame.lensWidth}□{frame.bridge}-{frame.temple}
-              </span>
+          <div className="mt-5 flex items-center justify-between gap-2">
+            <div className="chamfer-oct-sm bg-[#161214] p-[1.2px]">
+              <button
+                type="button"
+                onClick={() => setSelectedFrame(frame)}
+                className="chamfer-oct-sm inline-flex items-center gap-1.5 bg-[#FBF6EE] px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#161214] transition-colors hover:bg-[#161214] hover:text-[#FBF6EE] cursor-pointer"
+              >
+                INSPECT →
+              </button>
             </div>
-
             <button
               type="button"
               onClick={() => addToKit(frame)}
-              className="chamfer-sm inline-flex items-center gap-1 bg-[#0E111B] px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#FBF6EE] transition-colors duration-200 hover:bg-[#C83E2B] active:scale-[0.97] cursor-pointer"
+              className="chamfer-oct-sm inline-flex items-center gap-1 bg-[#161214] px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#FBF6EE] transition-colors hover:bg-[#0F7B6C] cursor-pointer"
             >
               <Plus className="h-3 w-3" />
-              <span>Sample</span>
+              <span>SAMPLE</span>
             </button>
           </div>
         </div>

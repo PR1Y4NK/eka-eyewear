@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import {
   Albert_Sans,
   Fragment_Mono,
-  Instrument_Serif,
+  Playfair_Display,
 } from "next/font/google";
 import { Toaster } from "sonner";
 import "./globals.css";
@@ -15,7 +15,7 @@ import { PwaRegister } from "@/components/pwa-register";
 const albertSans = Albert_Sans({
   variable: "--font-albert-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
@@ -26,31 +26,30 @@ const fragmentMono = Fragment_Mono({
   display: "swap",
 });
 
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  weight: "400",
-  style: ["normal", "italic"],
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
   subsets: ["latin"],
+  weight: ["600", "700"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "EKA Eyewear — Made in India. Styled in Italy.",
+    default: "EKA Eyewear — Architectural Cellulose Acetate Atelier",
     template: "%s · EKA Eyewear",
   },
   description:
-    "India's optometrist-founded luxury eyewear atelier combining Italian eyewear design discipline with precision cellulose acetate craftsmanship in Gujarat.",
+    "Hand-sculpted 8mm cellulose acetate eyewear defined by architectural 45° bevels. Optometrist-founded in Gujarat, India with Italian design discipline.",
   applicationName: "EKA Eyewear",
   appleWebApp: {
     capable: true,
-    statusBarStyle: "black-translucent",
+    statusBarStyle: "default",
     title: "EKA Eyewear",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0E111B",
+  themeColor: "#FBF6EE",
 };
 
 export default function RootLayout({
@@ -61,9 +60,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${albertSans.variable} ${fragmentMono.variable} ${instrumentSerif.variable} h-full antialiased`}
+      className={`${albertSans.variable} ${fragmentMono.variable} ${playfair.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-[#0E111B] text-[#FBF6EE]">
+      <body className="bg-jaali-sandstone flex min-h-full flex-col text-[#161214]">
         <EkaProvider>
           <PwaRegister />
           <Navbar />
@@ -71,13 +70,14 @@ export default function RootLayout({
           <Footer />
           <LazyOverlays />
           <Toaster
-            theme="dark"
+            theme="light"
             position="bottom-right"
             toastOptions={{
               style: {
-                background: "#0E111B",
-                border: "1px solid rgba(251,246,238,0.16)",
-                color: "#FBF6EE",
+                background: "#FBF6EE",
+                border: "1px solid #161214",
+                color: "#161214",
+                borderRadius: "0px",
               },
             }}
           />

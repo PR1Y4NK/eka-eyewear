@@ -290,8 +290,8 @@ export function OemStudio() {
       <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
         {/* Left: Live Interactive Acetate Canvas */}
         <div className="lg:sticky lg:top-28 lg:col-span-6">
-          <div className="chamfer-lg bg-[#F2992E]/40 p-[1px]">
-            <div className="chamfer-lg overflow-hidden bg-[#0E111B] p-6 text-[#FBF6EE] sm:p-8">
+          <div className="chamfer-oct-lg bg-[#F2992E]/40 p-[1px]">
+            <div className="chamfer-oct-lg overflow-hidden bg-[#0E111B] p-6 text-[#FBF6EE] sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#F2992E]">
                   INTERACTIVE ACETATE STUDIO · {selectedFrame.sku}
@@ -301,7 +301,7 @@ export function OemStudio() {
                     type="button"
                     onClick={() => setViewMode("front")}
                     className={cn(
-                      "chamfer-sm min-h-[36px] px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer",
+                      "chamfer-oct-sm min-h-[36px] px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer",
                       viewMode === "front"
                         ? "bg-[#FBF6EE] text-[#0E111B]"
                         : "text-[#B2A99F] hover:text-[#FBF6EE]"
@@ -313,7 +313,7 @@ export function OemStudio() {
                     type="button"
                     onClick={() => setViewMode("temple")}
                     className={cn(
-                      "chamfer-sm min-h-[36px] px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer",
+                      "chamfer-oct-sm min-h-[36px] px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer",
                       viewMode === "temple"
                         ? "bg-[#FBF6EE] text-[#0E111B]"
                         : "text-[#B2A99F] hover:text-[#FBF6EE]"
@@ -325,12 +325,12 @@ export function OemStudio() {
               </div>
 
               {/* Live Reactive SVG Stage */}
-              <div className="chamfer-md relative mt-5 flex aspect-[16/10] items-center justify-center border border-[#FBF6EE]/10 bg-[#151B2E] p-4">
+              <div className="chamfer-oct-md relative mt-5 flex aspect-[16/10] items-center justify-center border border-[#FBF6EE]/10 bg-[#151B2E] p-4">
                 {viewMode === "front" ? renderFrontFrameSvg() : renderTempleSvg()}
               </div>
 
               {/* Live Spec Summary Bar */}
-              <div className="chamfer-sm mt-5 grid grid-cols-2 gap-3 border border-[#FBF6EE]/12 bg-[#151B2E] p-4 font-mono text-[11px] sm:grid-cols-4">
+              <div className="chamfer-oct-sm mt-5 grid grid-cols-2 gap-3 border border-[#FBF6EE]/12 bg-[#151B2E] p-4 font-mono text-[11px] sm:grid-cols-4">
               <div>
                 <div className="text-[9px] text-[#B2A99F]">COLORWAY</div>
                 <div className="mt-0.5 text-[#FBF6EE]">{selectedSwatch.name}</div>
@@ -368,8 +368,8 @@ export function OemStudio() {
         </div>
 
         {/* Right: Interactive Controls */}
-        <div className="chamfer-lg bg-[#0E111B]/20 p-[1px] lg:col-span-6">
-          <div className="chamfer-lg space-y-7 bg-white p-6 text-[#0E111B] sm:p-8">
+        <div className="chamfer-oct-lg bg-[#161214] p-[1px] lg:col-span-6">
+          <div className="chamfer-oct-lg space-y-7 bg-white p-6 text-[#0E111B] sm:p-8">
           {/* 1. Brand Engraving */}
           <div>
             <label
@@ -566,7 +566,7 @@ export function OemStudio() {
               onClick={() =>
                 addToKit(selectedFrame, selectedSwatch.name, 1, customBrief)
               }
-              className="chamfer-sm inline-flex flex-1 items-center justify-center gap-2 bg-[#0E111B] px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#FBF6EE] transition-colors hover:bg-[#192033] active:scale-[0.98] cursor-pointer"
+              className="chamfer-oct-sm inline-flex flex-1 items-center justify-center gap-2 bg-[#0E111B] px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#FBF6EE] transition-colors hover:bg-[#192033] active:scale-[0.98] cursor-pointer"
             >
               <Plus className="h-4 w-4 text-[#F2992E]" />
               <span>Add Custom Brief to Kit</span>
@@ -575,7 +575,7 @@ export function OemStudio() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="chamfer-sm inline-flex items-center justify-center gap-2 bg-[#C83E2B] px-5 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#FBF6EE] transition-colors hover:bg-[#A93221]"
+              className="chamfer-oct-sm inline-flex items-center justify-center gap-2 bg-[#C83E2B] px-5 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#FBF6EE] transition-colors hover:bg-[#A93221]"
             >
               <MessageCircle className="h-4 w-4" />
               <span>WhatsApp OEM Desk</span>

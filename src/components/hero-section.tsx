@@ -1,75 +1,127 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { SplitLink, SplitText } from "@/components/split-link";
-import { LotusDivider } from "@/components/indian-motifs";
+import { SignatureBadge } from "@/components/indian-motifs";
+
+const ARCHITECTURAL_CARDS = [
+  {
+    index: "01",
+    accentLabel: "PEACOCK EMERALD",
+    accentHex: "#0F7B6C",
+    title: "Stepwell Square",
+    specs: "EMERALD & CRYSTAL · 8MM ACETATE · 45° BEVEL",
+    image: "/images/collection-fusion.jpg",
+    href: "/collections",
+  },
+  {
+    index: "02",
+    accentLabel: "MARIGOLD SAFFRON",
+    accentHex: "#E5941A",
+    title: "Monolith Rectangular",
+    specs: "MATTE OBSIDIAN · 8MM ACETATE · 45° BEVEL",
+    image: "/images/collection-matt.jpg",
+    href: "/collections",
+  },
+  {
+    index: "03",
+    accentLabel: "SINDOOR VERMILION",
+    accentHex: "#C0392B",
+    title: "Jali Arch Round",
+    specs: "CRIMSON TORTOISE · 8MM ACETATE · 45° BEVEL",
+    image: "/images/collection-basics.jpg",
+    href: "/collections",
+  },
+];
 
 /**
- * Concept 1 — Option B Centered Editorial Stack + 45° Faceted Bevel Geometry
- * Pure Server Component (0ms JS blocking), Royal Peacock-Obsidian (#0E111B),
- * Jaipur Sandstone (#FBF6EE), Marigold Saffron (#F2992E), Sindoor (#C83E2B).
+ * Exact Concept 1 Flagship Hero & Three Architectural Collections Showcase
+ * Pure Server Component (0ms JS blocking, instant LCP, exact pixel-faithful Concept 1 layout)
  */
 export function HeroSection() {
   return (
-    <section
-      data-surface="dark"
-      className="bg-jaali-dark relative flex w-full flex-col items-center bg-[#0E111B] px-5 pb-20 pt-32 text-center text-[#FBF6EE] sm:px-8 sm:pb-24 sm:pt-36"
-    >
-      {/* Upper Center: Crisp Editorial Typography & Visual Hierarchy */}
-      <div className="mx-auto max-w-3xl">
-        <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#F2992E]">
-          OPTOMETRIST-FOUNDED EYEWEAR ATELIER
-        </p>
+    <section className="mx-auto max-w-7xl px-5 pb-20 pt-10 sm:px-8 sm:pb-28 sm:pt-14">
+      {/* Top-Left Signature Series Chamfered Badge with Tri-Color Jewel Block */}
+      <SignatureBadge label="SIGNATURE SERIES" />
 
-        <h1 className="mt-6 text-5xl font-semibold leading-[1.04] tracking-[-0.035em] text-[#FBF6EE] sm:text-6xl lg:text-[4.75rem]">
-          Made in India.{" "}
-          <span className="font-serif font-normal italic text-[#F2992E]">
-            Styled in Italy.
-          </span>
+      {/* Editorial Heading Row — Bold Serif Left + Crisp Descriptor Right */}
+      <div className="mt-5 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+        <h1 className="font-serif text-4xl font-bold leading-[1.06] tracking-[-0.02em] text-[#161214] sm:text-5xl lg:text-[3.75rem]">
+          Three Architectural Collections
         </h1>
-
-        <p className="mx-auto mt-6 max-w-[48ch] text-base leading-[1.75] text-[#D2C9BE] sm:text-lg">
-          An optometrist-founded cellulose acetate eyewear atelier where vibrant
-          Indian craftsmanship meets Italian design discipline—crafted for
-          optical houses worldwide.
+        <p className="max-w-[36ch] text-sm leading-relaxed text-[#524944] sm:text-base lg:text-right">
+          Hand-sculpted 8mm cellulose acetate frames defined by architectural
+          45° bevels.
         </p>
-
-        <div className="mt-8">
-          <LotusDivider dark />
-        </div>
-
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-6">
-          <Link
-            href="/collections"
-            className="chamfer-sm group inline-flex items-center justify-center bg-[#F2992E] px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#0E111B] transition-colors hover:bg-[#FFA83E] active:scale-[0.98]"
-          >
-            <SplitText text="EXPLORE COLLECTIONS →" />
-          </Link>
-          <SplitLink
-            href="/oem-studio"
-            className="font-mono text-xs uppercase tracking-[0.18em] text-[#FBF6EE] decoration-[#C83E2B] hover:text-[#F2992E]"
-          >
-            OEM STUDIO →
-          </SplitLink>
-        </div>
       </div>
 
-      {/* Lower Center: Single Commanding 45° Chamfered Focal Frame */}
-      <div className="mx-auto mt-14 w-full max-w-5xl sm:mt-16">
-        <div className="chamfer-lg bg-[#F2992E]/45 p-[1px]">
-          <div className="chamfer-lg relative aspect-[4/3] w-full overflow-hidden bg-[#151B2E] sm:aspect-[16/9] lg:aspect-[21/10]">
-            <Image
-              src="/images/hero-acetate.jpg"
-              alt="Handcrafted cellulose acetate optical frame by EKA Eyewear"
-              fill
-              priority
-              fetchPriority="high"
-              quality={82}
-              className="object-cover"
-              sizes="(max-width: 1024px) 100vw, 1024px"
-            />
+      {/* Exact Concept 1 Three-Column Octagon-Chamfered Card Grid */}
+      <div className="mt-10 grid gap-6 md:grid-cols-3">
+        {ARCHITECTURAL_CARDS.map((card) => (
+          <div
+            key={card.index}
+            className="chamfer-oct-lg group bg-[#161214] p-[1.25px] transition-transform duration-300 hover:-translate-y-1"
+          >
+            <article className="chamfer-oct-lg flex h-full flex-col bg-[#FBF6EE]">
+              {/* Card Top Metadata Bar with Flush Top-Right Jewel Color Block */}
+              <div className="flex h-12 items-stretch justify-between border-b border-[#161214]">
+                <span className="flex items-center px-5 font-mono text-sm text-[#161214]">
+                  {card.index}
+                </span>
+                <div className="flex items-stretch">
+                  <span className="flex items-center pr-3.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#161214]">
+                    {card.accentLabel}
+                  </span>
+                  <span
+                    className="w-11 shrink-0 border-l border-[#161214]"
+                    style={{ backgroundColor: card.accentHex }}
+                    aria-hidden="true"
+                  />
+                </div>
+              </div>
+
+              {/* Inset Octagon-Chamfered Studio Image Well */}
+              <div className="p-5 pb-4">
+                <div className="chamfer-oct-md bg-[#161214] p-[1.25px]">
+                  <div className="chamfer-oct-md relative aspect-[4/3] w-full overflow-hidden bg-[#F4ECE0]">
+                    <Image
+                      src={card.image}
+                      alt={card.title}
+                      fill
+                      priority
+                      fetchPriority="high"
+                      quality={84}
+                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Card Body: Bold Serif Title, Monospace Spec Line, Outlined Chamfered INSPECT Button */}
+              <div className="flex flex-1 flex-col justify-between px-5 pb-6 pt-1">
+                <div>
+                  <h2 className="font-serif text-2xl font-bold tracking-[-0.015em] text-[#161214] sm:text-[1.7rem]">
+                    {card.title}
+                  </h2>
+                  <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#524944]">
+                    {card.specs}
+                  </p>
+                </div>
+
+                <div className="mt-5">
+                  <div className="chamfer-oct-sm inline-block bg-[#161214] p-[1.2px]">
+                    <Link
+                      href={card.href}
+                      className="chamfer-oct-sm inline-flex items-center gap-2 bg-[#FBF6EE] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#161214] transition-colors group-hover:bg-[#161214] group-hover:text-[#FBF6EE]"
+                    >
+                      INSPECT →
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </article>
           </div>
-        </div>
+        ))}
       </div>
     </section>
   );
