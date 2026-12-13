@@ -116,7 +116,7 @@ export function PrivateCatalogDrawer() {
 
             <button
               type="submit"
-              className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#FBF6EE] px-6 py-3 text-sm font-medium text-[#0E111B] transition-transform hover:bg-white active:scale-[0.98] cursor-pointer"
+              className="chamfer-sm mt-2 inline-flex w-full items-center justify-center gap-2 bg-[#F2992E] px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.15em] text-[#0E111B] transition-colors hover:bg-[#FFA83E] active:scale-[0.98] cursor-pointer"
             >
               <Send className="h-4 w-4" />
               <span>Submit Verification Request</span>

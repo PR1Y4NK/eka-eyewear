@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion } from "motion/react";
 import { Lock } from "lucide-react";
 import { FRAMES } from "@/data/eka-data";
 import { FrameCard } from "@/components/frame-card";
@@ -31,7 +30,7 @@ export function CollectionsShowcase() {
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div>
           <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C83E2B]">
-            / OPTICAL CATALOG
+            OPTICAL CATALOG
           </span>
           <h2 className="mt-2 text-3xl font-semibold tracking-[-0.03em] text-[#0E111B] sm:text-4xl">
             Curated Acetate Silhouettes
@@ -42,29 +41,31 @@ export function CollectionsShowcase() {
           </p>
         </div>
 
-        {/* Animated Filter Tabs */}
-        <div className="flex flex-wrap gap-1.5 rounded-2xl border border-[#0E111B]/12 bg-white p-1.5">
+        {/* Sharp Chamfered Filter Tabs */}
+        <div className="flex flex-wrap gap-2">
           {FILTERS.map((filter) => {
             const active = activeFilter === filter.id;
             return (
-              <button
+              <div
                 key={filter.id}
-                type="button"
-                onClick={() => setActiveFilter(filter.id)}
                 className={cn(
-                  "relative rounded-xl px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer",
-                  active ? "text-[#FBF6EE]" : "text-[#5A504B] hover:text-[#0E111B]"
+                  "chamfer-sm p-[1px] transition-colors",
+                  active ? "bg-[#0E111B]" : "bg-[#0E111B]/20 hover:bg-[#0E111B]/50"
                 )}
               >
-                {active && (
-                  <motion.span
-                    layoutId="collectionFilterPill"
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    className="absolute inset-0 rounded-xl bg-[#0E111B]"
-                  />
-                )}
-                <span className="relative z-10">{filter.label}</span>
-              </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveFilter(filter.id)}
+                  className={cn(
+                    "chamfer-sm px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors cursor-pointer",
+                    active
+                      ? "bg-[#0E111B] text-[#FBF6EE]"
+                      : "bg-white text-[#5A504B] hover:text-[#0E111B]"
+                  )}
+                >
+                  {filter.label}
+                </button>
+              </div>
             );
           })}
         </div>
@@ -77,27 +78,29 @@ export function CollectionsShowcase() {
         ))}
       </div>
 
-      {/* Request-Only Private Catalog Banner (IP-safe alternative to public PDF) */}
-      <div className="mt-16 flex flex-col items-start justify-between gap-6 rounded-3xl border border-[#0E111B]/15 bg-[#F3EADC] p-8 sm:flex-row sm:items-center">
-        <div>
-          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#C83E2B]">
-            <Lock className="h-3 w-3" /> VERIFIED BUYER ACCESS
-          </span>
-          <h3 className="mt-1.5 text-xl font-semibold text-[#0E111B]">
-            Looking for our full seasonal lookbook &amp; private-label archive?
-          </h3>
-          <p className="mt-1 max-w-[56ch] text-sm text-[#5A504B]">
-            To protect our original eyewear designs, complete catalogs are
-            shared exclusively with verified optical retailers and distributors.
-          </p>
+      {/* Request-Only Private Catalog Banner */}
+      <div className="chamfer-lg mt-16 bg-[#0E111B]/22 p-[1px]">
+        <div className="chamfer-lg flex flex-col items-start justify-between gap-6 bg-[#F3EADC] p-8 sm:flex-row sm:items-center">
+          <div>
+            <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#C83E2B]">
+              <Lock className="h-3 w-3" /> VERIFIED BUYER ACCESS
+            </span>
+            <h3 className="mt-1.5 text-xl font-semibold text-[#0E111B]">
+              Looking for our full seasonal lookbook &amp; private-label archive?
+            </h3>
+            <p className="mt-1 max-w-[56ch] text-sm text-[#5A504B]">
+              To protect our original eyewear designs, complete catalogs are
+              shared exclusively with verified optical retailers and distributors.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setIsCatalogRequestOpen(true)}
+            className="chamfer-sm shrink-0 bg-[#0E111B] px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#FBF6EE] transition-colors hover:bg-[#C83E2B] active:scale-[0.97] cursor-pointer"
+          >
+            Request Private Catalog
+          </button>
         </div>
-        <button
-          type="button"
-          onClick={() => setIsCatalogRequestOpen(true)}
-          className="shrink-0 rounded-full bg-[#0E111B] px-6 py-3 text-xs font-medium uppercase tracking-[0.14em] text-[#FBF6EE] transition-transform hover:bg-[#192033] active:scale-[0.97] cursor-pointer"
-        >
-          Request Private Catalog
-        </button>
       </div>
     </div>
   );

@@ -1,13 +1,13 @@
 import React from "react";
 import Image from "next/image";
-import { SplitLink } from "@/components/split-link";
+import Link from "next/link";
+import { SplitLink, SplitText } from "@/components/split-link";
 import { LotusDivider } from "@/components/indian-motifs";
 
 /**
- * Option B — Centered Editorial Stack Hero (Pure Server Component)
- * Zero JS hydration blocking, instant LCP, vibrant yet disciplined Indian royal palette
- * (#0E111B Peacock-Obsidian, #FBF6EE Jaipur Sandstone, #F2992E Marigold Saffron, #C83E2B Sindoor),
- * subtle Indian jaali hairline, zero generic gradients or unnecessary cards.
+ * Concept 1 — Option B Centered Editorial Stack + 45° Faceted Bevel Geometry
+ * Pure Server Component (0ms JS blocking), Royal Peacock-Obsidian (#0E111B),
+ * Jaipur Sandstone (#FBF6EE), Marigold Saffron (#F2992E), Sindoor (#C83E2B).
  */
 export function HeroSection() {
   return (
@@ -17,8 +17,8 @@ export function HeroSection() {
     >
       {/* Upper Center: Crisp Editorial Typography & Visual Hierarchy */}
       <div className="mx-auto max-w-3xl">
-        <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#F2992E]">
-          / OPTOMETRIST-FOUNDED EYEWEAR ATELIER
+        <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#F2992E]">
+          OPTOMETRIST-FOUNDED EYEWEAR ATELIER
         </p>
 
         <h1 className="mt-6 text-5xl font-semibold leading-[1.04] tracking-[-0.035em] text-[#FBF6EE] sm:text-6xl lg:text-[4.75rem]">
@@ -38,35 +38,37 @@ export function HeroSection() {
           <LotusDivider dark />
         </div>
 
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-8">
-          <SplitLink
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-6">
+          <Link
             href="/collections"
-            className="text-base font-medium text-[#FBF6EE] decoration-[#F2992E] hover:text-[#F2992E] sm:text-lg"
+            className="chamfer-sm group inline-flex items-center justify-center bg-[#F2992E] px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#0E111B] transition-colors hover:bg-[#FFA83E] active:scale-[0.98]"
           >
-            Explore Collections →
-          </SplitLink>
+            <SplitText text="EXPLORE COLLECTIONS →" />
+          </Link>
           <SplitLink
             href="/oem-studio"
-            className="text-base font-medium text-[#F2992E] decoration-[#C83E2B] hover:text-[#FBF6EE] sm:text-lg"
+            className="font-mono text-xs uppercase tracking-[0.18em] text-[#FBF6EE] decoration-[#C83E2B] hover:text-[#F2992E]"
           >
-            OEM Studio →
+            OEM STUDIO →
           </SplitLink>
         </div>
       </div>
 
-      {/* Lower Center: Single Commanding Visual Focal Point (Zero Cards, Zero Overlays) */}
+      {/* Lower Center: Single Commanding 45° Chamfered Focal Frame */}
       <div className="mx-auto mt-14 w-full max-w-5xl sm:mt-16">
-        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[#F2992E]/40 bg-[#151B2E] sm:aspect-[16/9] lg:aspect-[21/10]">
-          <Image
-            src="/images/hero-acetate.jpg"
-            alt="Handcrafted cellulose acetate optical frame by EKA Eyewear"
-            fill
-            priority
-            fetchPriority="high"
-            quality={82}
-            className="object-cover"
-            sizes="(max-width: 1024px) 100vw, 1024px"
-          />
+        <div className="chamfer-lg bg-[#F2992E]/45 p-[1px]">
+          <div className="chamfer-lg relative aspect-[4/3] w-full overflow-hidden bg-[#151B2E] sm:aspect-[16/9] lg:aspect-[21/10]">
+            <Image
+              src="/images/hero-acetate.jpg"
+              alt="Handcrafted cellulose acetate optical frame by EKA Eyewear"
+              fill
+              priority
+              fetchPriority="high"
+              quality={82}
+              className="object-cover"
+              sizes="(max-width: 1024px) 100vw, 1024px"
+            />
+          </div>
         </div>
       </div>
     </section>

@@ -45,22 +45,24 @@ export function Footer() {
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/contact"
-              className="group inline-flex items-center justify-center rounded-full bg-[#F2992E] px-8 py-3.5 text-sm font-semibold text-[#0E111B] transition-transform duration-200 hover:bg-[#EEA345] active:scale-[0.97]"
+              className="chamfer-sm group inline-flex items-center justify-center bg-[#F2992E] px-8 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#0E111B] transition-colors hover:bg-[#FFA83E] active:scale-[0.97]"
             >
-              <SplitText text="Partner With Us" />
+              <SplitText text="PARTNER WITH US" />
             </Link>
-            <button
-              type="button"
-              onClick={() => setIsCatalogRequestOpen(true)}
-              className="inline-flex items-center justify-center rounded-full border border-[#FBF6EE]/25 bg-[#0E111B]/70 px-7 py-3.5 text-sm font-medium text-[#FBF6EE] transition-colors hover:border-[#F2992E] hover:text-[#F2992E] active:scale-[0.97] cursor-pointer"
-            >
-              Request Private Catalog
-            </button>
+            <div className="chamfer-sm bg-[#FBF6EE]/30 p-[1px]">
+              <button
+                type="button"
+                onClick={() => setIsCatalogRequestOpen(true)}
+                className="chamfer-sm inline-flex items-center justify-center bg-[#0E111B] px-7 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.16em] text-[#FBF6EE] transition-colors hover:text-[#F2992E] active:scale-[0.97] cursor-pointer"
+              >
+                Request Private Catalog
+              </button>
+            </div>
             <a
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-[#0F7B6C] bg-[#0F7B6C] px-6 py-3.5 text-sm font-medium text-[#FBF6EE] transition-colors hover:bg-[#139180] active:scale-[0.97]"
+              className="chamfer-sm inline-flex items-center gap-2 bg-[#0F7B6C] px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#FBF6EE] transition-colors hover:bg-[#139180] active:scale-[0.97]"
             >
               <MessageCircle className="h-4 w-4 text-[#F2992E]" />
               <span>WhatsApp Trade Desk</span>

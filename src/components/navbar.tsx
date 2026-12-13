@@ -109,10 +109,10 @@ export function Navbar() {
           >
             <span
               className={cn(
-                "flex h-8 w-8 shrink-0 items-center justify-center rounded-full border font-mono text-[10px] tracking-widest transition-colors duration-200",
+                "chamfer-sm flex h-8 w-8 shrink-0 items-center justify-center border font-mono text-[10px] tracking-widest transition-colors duration-200",
                 isLightSurface
-                  ? "border-[#161214]/30 text-[#161214]"
-                  : "border-[#F2992E]/60 text-[#F2992E]"
+                  ? "border-[#161214]/35 text-[#161214]"
+                  : "border-[#F2992E]/65 text-[#F2992E]"
               )}
             >
               EKA
@@ -166,29 +166,31 @@ export function Navbar() {
               {currencyOpen && (
                 <div
                   role="listbox"
-                  className="absolute right-0 top-11 z-50 w-28 overflow-hidden rounded-xl border border-[#D4A24C]/30 bg-[#0E111B] p-1 text-[#FBF6EE] shadow-xl"
+                  className="chamfer-sm absolute right-0 top-11 z-50 w-28 bg-[#D4A24C]/40 p-[1px] shadow-xl"
                 >
-                  {(Object.keys(CURRENCIES) as CurrencyCode[]).map((code) => (
-                    <button
-                      key={code}
-                      type="button"
-                      role="option"
-                      aria-selected={currency === code}
-                      onClick={() => {
-                        setCurrency(code);
-                        setCurrencyOpen(false);
-                      }}
-                      className={cn(
-                        "flex w-full items-center justify-between rounded-lg px-2.5 py-2 font-mono text-[11px] transition-colors cursor-pointer",
-                        currency === code
-                          ? "bg-[#F2992E] text-[#0E111B] font-semibold"
-                          : "text-[#FBF6EE] hover:bg-[#FBF6EE]/10"
-                      )}
-                    >
-                      <span>{code}</span>
-                      <span>{CURRENCIES[code].symbol}</span>
-                    </button>
-                  ))}
+                  <div className="chamfer-sm bg-[#0E111B] p-1 text-[#FBF6EE]">
+                    {(Object.keys(CURRENCIES) as CurrencyCode[]).map((code) => (
+                      <button
+                        key={code}
+                        type="button"
+                        role="option"
+                        aria-selected={currency === code}
+                        onClick={() => {
+                          setCurrency(code);
+                          setCurrencyOpen(false);
+                        }}
+                        className={cn(
+                          "chamfer-sm flex w-full items-center justify-between px-2.5 py-2 font-mono text-[11px] transition-colors cursor-pointer",
+                          currency === code
+                            ? "bg-[#F2992E] text-[#0E111B] font-semibold"
+                            : "text-[#FBF6EE] hover:bg-[#FBF6EE]/10"
+                        )}
+                      >
+                        <span>{code}</span>
+                        <span>{CURRENCIES[code].symbol}</span>
+                      </button>
+                    ))}
+                  </div>
                 </div>
               )}
             </div>
@@ -281,7 +283,7 @@ export function Navbar() {
                 setMenuOpen(false);
                 setIsCatalogRequestOpen(true);
               }}
-              className="w-full rounded-full bg-[#FBF6EE] px-5 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#0E111B] transition-transform active:scale-[0.98] cursor-pointer"
+              className="chamfer-sm w-full bg-[#FBF6EE] px-5 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.16em] text-[#0E111B] transition-transform active:scale-[0.98] cursor-pointer"
             >
               Request Private Catalog
             </button>

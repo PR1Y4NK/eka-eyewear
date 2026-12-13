@@ -26,31 +26,30 @@ export function FoundersSection() {
 
         <div className="mt-14 grid gap-6 sm:grid-cols-2">
           {FOUNDERS.map((person, idx) => (
-            <article
-              key={person.name}
-              className="flex flex-col justify-between rounded-3xl border border-[#0E111B]/12 bg-white p-7 shadow-[0_8px_30px_rgba(20,16,14,0.04)]"
-            >
-              <div>
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#C83E2B]">
-                    {person.credential}
-                  </span>
-                  <span className="font-mono text-xs text-[#B2A99F]">
-                    0{idx + 1}
-                  </span>
+            <div key={person.name} className="chamfer-lg bg-[#0E111B]/20 p-[1px]">
+              <article className="chamfer-lg flex h-full flex-col justify-between bg-white p-7">
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#C83E2B]">
+                      {person.credential}
+                    </span>
+                    <span className="font-mono text-xs text-[#B2A99F]">
+                      0{idx + 1}
+                    </span>
+                  </div>
+                  <h3 className="mt-3 text-2xl font-semibold tracking-tight text-[#0E111B]">
+                    {person.name}
+                  </h3>
+                  <p className="mt-1 text-xs font-medium uppercase tracking-wider text-[#5A504B]">
+                    {person.role}
+                  </p>
+                  <p className="mt-4 text-sm leading-relaxed text-[#5A504B]">
+                    {person.bio}
+                  </p>
                 </div>
-                <h3 className="mt-3 text-2xl font-semibold tracking-tight text-[#0E111B]">
-                  {person.name}
-                </h3>
-                <p className="mt-1 text-xs font-medium uppercase tracking-wider text-[#5A504B]">
-                  {person.role}
-                </p>
-                <p className="mt-4 text-sm leading-relaxed text-[#5A504B]">
-                  {person.bio}
-                </p>
-              </div>
-              <div className="mt-6 h-px w-12 bg-[#C83E2B]/50" />
-            </article>
+                <div className="mt-6 h-px w-12 bg-[#C83E2B]/60" />
+              </article>
+            </div>
           ))}
         </div>
       </div>

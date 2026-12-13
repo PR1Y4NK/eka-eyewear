@@ -67,3 +67,7 @@
 - **Italian Essence:** Clean, finished modern product presentation, refined typography (`Albert Sans` + `Instrument Serif` + `Fragment Mono`), and `olta-nachfolge.com` motion discipline.
 - **Logo Sub-line:** `GUJARAT, INDIA · EST. 2021` (authentic Indian origin; keep Italian design influence in editorial story copy, not as a co-origin in the logo).
 - **Confirmed Hero Layout (Option B — Centered Editorial Stack):** Centered typography (`Made in India. Styled in Italy.`, `/ GUJARAT, INDIA · EST. 2021`, `Explore Collections →`) above a single unobstructed wide cellulose acetate focal photograph; limited `#0E111B` / `#FBF6EE` / `#E09132` palette with subtle *jaali* hairline; zero generic gradients or unnecessary cards.
+
+## Confirmed Faceted Bevel UI System (Concept 1)
+- **Geometry:** Embed the 45° chiseled bevels of EKA's thick-rim sculpted cellulose acetate frames across 100% of the UI using pure-CSS `clip-path` chamfered corners (`.chamfer-lg`, `.chamfer-md`, `.chamfer-sm`) with crisp 1px architectural hairline borders—zero soft rounded AI-template bubbles.
+- **Palette (Concept 1):** Royal Peacock-Obsidian (`#0E111B`), Jaipur Sandstone (`#FBF6EE`), Marigold Saffron (`#F2992E`), Sindoor Vermilion (`#C83E2B`), Peacock Emerald (`#0F7B6C`).

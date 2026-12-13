@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion } from "motion/react";
 import { MessageCircle, Plus, RotateCw, Sparkles } from "lucide-react";
 import { useEka } from "@/components/eka-provider";
 import { ACETATE_SWATCHES, FRAMES, WHATSAPP_BASE_URL } from "@/data/eka-data";
@@ -291,52 +290,47 @@ export function OemStudio() {
       <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
         {/* Left: Live Interactive Acetate Canvas */}
         <div className="lg:sticky lg:top-28 lg:col-span-6">
-          <div className="overflow-hidden rounded-3xl border border-[#0E111B]/15 bg-[#0E111B] p-6 text-[#FBF6EE] shadow-xl sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#F2992E]">
-                INTERACTIVE ACETATE STUDIO · {selectedFrame.sku}
-              </span>
-              <div className="flex rounded-full border border-[#FBF6EE]/15 bg-[#FBF6EE]/[0.05] p-1">
-                <button
-                  type="button"
-                  onClick={() => setViewMode("front")}
-                  className={cn(
-                    "min-h-[36px] rounded-full px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer",
-                    viewMode === "front"
-                      ? "bg-[#FBF6EE] text-[#0E111B]"
-                      : "text-[#B2A99F] hover:text-[#FBF6EE]"
-                  )}
-                >
-                  Front View
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setViewMode("temple")}
-                  className={cn(
-                    "min-h-[36px] rounded-full px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer",
-                    viewMode === "temple"
-                      ? "bg-[#FBF6EE] text-[#0E111B]"
-                      : "text-[#B2A99F] hover:text-[#FBF6EE]"
-                  )}
-                >
-                  Temple Engraving
-                </button>
+          <div className="chamfer-lg bg-[#F2992E]/40 p-[1px]">
+            <div className="chamfer-lg overflow-hidden bg-[#0E111B] p-6 text-[#FBF6EE] sm:p-8">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#F2992E]">
+                  INTERACTIVE ACETATE STUDIO · {selectedFrame.sku}
+                </span>
+                <div className="flex gap-1 border border-[#FBF6EE]/20 bg-[#151B2E] p-1">
+                  <button
+                    type="button"
+                    onClick={() => setViewMode("front")}
+                    className={cn(
+                      "chamfer-sm min-h-[36px] px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer",
+                      viewMode === "front"
+                        ? "bg-[#FBF6EE] text-[#0E111B]"
+                        : "text-[#B2A99F] hover:text-[#FBF6EE]"
+                    )}
+                  >
+                    Front View
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setViewMode("temple")}
+                    className={cn(
+                      "chamfer-sm min-h-[36px] px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer",
+                      viewMode === "temple"
+                        ? "bg-[#FBF6EE] text-[#0E111B]"
+                        : "text-[#B2A99F] hover:text-[#FBF6EE]"
+                    )}
+                  >
+                    Temple Engraving
+                  </button>
+                </div>
               </div>
-            </div>
 
-            {/* Live Reactive SVG Stage */}
-            <motion.div
-              key={`${activeSilhouette.shape}-${selectedSwatch.id}-${finish.id}-${viewMode}`}
-              initial={{ opacity: 0.75, scale: 0.985 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="relative mt-5 flex aspect-[16/10] items-center justify-center rounded-2xl border border-[#FBF6EE]/10 bg-[#151B2E] p-4"
-            >
-              {viewMode === "front" ? renderFrontFrameSvg() : renderTempleSvg()}
-            </motion.div>
+              {/* Live Reactive SVG Stage */}
+              <div className="chamfer-md relative mt-5 flex aspect-[16/10] items-center justify-center border border-[#FBF6EE]/10 bg-[#151B2E] p-4">
+                {viewMode === "front" ? renderFrontFrameSvg() : renderTempleSvg()}
+              </div>
 
-            {/* Live Spec Summary Bar */}
-            <div className="mt-5 grid grid-cols-2 gap-3 rounded-2xl border border-[#FBF6EE]/12 bg-[#151B2E] p-4 font-mono text-[11px] sm:grid-cols-4">
+              {/* Live Spec Summary Bar */}
+              <div className="chamfer-sm mt-5 grid grid-cols-2 gap-3 border border-[#FBF6EE]/12 bg-[#151B2E] p-4 font-mono text-[11px] sm:grid-cols-4">
               <div>
                 <div className="text-[9px] text-[#B2A99F]">COLORWAY</div>
                 <div className="mt-0.5 text-[#FBF6EE]">{selectedSwatch.name}</div>
@@ -369,11 +363,13 @@ export function OemStudio() {
                 Switch to {viewMode === "front" ? "Temple Engraving View" : "Front Silhouette View"}
               </span>
             </button>
+            </div>
           </div>
         </div>
 
         {/* Right: Interactive Controls */}
-        <div className="space-y-7 rounded-3xl border border-[#0E111B]/12 bg-white p-6 text-[#0E111B] sm:p-8 lg:col-span-6">
+        <div className="chamfer-lg bg-[#0E111B]/20 p-[1px] lg:col-span-6">
+          <div className="chamfer-lg space-y-7 bg-white p-6 text-[#0E111B] sm:p-8">
           {/* 1. Brand Engraving */}
           <div>
             <label
@@ -570,7 +566,7 @@ export function OemStudio() {
               onClick={() =>
                 addToKit(selectedFrame, selectedSwatch.name, 1, customBrief)
               }
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#0E111B] px-6 py-3.5 text-xs font-medium uppercase tracking-[0.14em] text-[#FBF6EE] transition-transform hover:bg-[#192033] active:scale-[0.98] cursor-pointer"
+              className="chamfer-sm inline-flex flex-1 items-center justify-center gap-2 bg-[#0E111B] px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#FBF6EE] transition-colors hover:bg-[#192033] active:scale-[0.98] cursor-pointer"
             >
               <Plus className="h-4 w-4 text-[#F2992E]" />
               <span>Add Custom Brief to Kit</span>
@@ -579,7 +575,7 @@ export function OemStudio() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-[#C83E2B] bg-[#C83E2B] px-5 py-3.5 text-xs font-medium uppercase tracking-[0.14em] text-[#FBF6EE] transition-colors hover:bg-[#A93221]"
+              className="chamfer-sm inline-flex items-center justify-center gap-2 bg-[#C83E2B] px-5 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#FBF6EE] transition-colors hover:bg-[#A93221]"
             >
               <MessageCircle className="h-4 w-4" />
               <span>WhatsApp OEM Desk</span>
@@ -589,6 +585,7 @@ export function OemStudio() {
             <Sparkles className="h-3.5 w-3.5 text-[#C83E2B]" />
             All private-label CAD specifications are developed confidentially under NDA.
           </p>
+          </div>
         </div>
       </div>
     </div>
