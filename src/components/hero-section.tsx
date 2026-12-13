@@ -39,15 +39,15 @@ const ARCHITECTURAL_CARDS = [
  */
 export function HeroSection() {
   return (
-    <section className="mx-auto max-w-7xl px-5 pb-20 pt-10 sm:px-8 sm:pb-28 sm:pt-14">
+    <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
       {/* Top-Left Signature Series Chamfered Badge with Tri-Color Jewel Block */}
       <SignatureBadge label="SIGNATURE SERIES" />
 
       {/* Editorial Heading Row — Bold Serif Left + Crisp Descriptor Right */}
       <div className="mt-5 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-        <h1 className="font-serif text-4xl font-bold leading-[1.06] tracking-[-0.02em] text-[#161214] sm:text-5xl lg:text-[3.75rem]">
+        <h2 className="font-serif text-4xl font-bold leading-[1.06] tracking-[-0.02em] text-[#161214] sm:text-5xl lg:text-[3.5rem]">
           Three Architectural Collections
-        </h1>
+        </h2>
         <p className="max-w-[36ch] text-sm leading-relaxed text-[#524944] sm:text-base lg:text-right">
           Hand-sculpted 8mm cellulose acetate frames defined by architectural
           45° bevels.

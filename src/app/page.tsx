@@ -7,18 +7,15 @@ import { SignatureBadge } from "@/components/indian-motifs";
 export default function HomePage() {
   return (
     <>
-      {/* Exact Concept 1 Flagship Showcase */}
-      <HeroSection />
-
-      {/* Editorial Craft Statement + Wide Chamfered Studio Focal Image */}
-      <section className="border-t border-[#161214]/18 px-5 py-20 sm:px-8 sm:py-28">
+      {/* 1. Flagship Hero — "Soul of India. Finish of Italy." */}
+      <section className="px-5 pb-20 pt-10 sm:px-8 sm:pb-28 sm:pt-16">
         <div className="mx-auto max-w-7xl">
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <SignatureBadge label="MADE IN INDIA · STYLED IN ITALY" />
-              <h2 className="mt-5 font-serif text-3xl font-bold leading-[1.1] tracking-[-0.02em] text-[#161214] sm:text-5xl">
+              <h1 className="mt-5 font-serif text-4xl font-bold leading-[1.08] tracking-[-0.02em] text-[#161214] sm:text-5xl lg:text-[3.5rem]">
                 Soul of India. Finish of Italy.
-              </h2>
+              </h1>
               <p className="mt-5 text-base leading-[1.75] text-[#524944]">
                 Founded by clinical optometrists in Gujarat with formal eyewear
                 design training in Italy, EKA Eyewear carves heavy 8–10mm
@@ -51,7 +48,9 @@ export default function HomePage() {
                     src="/images/hero-acetate.jpg"
                     alt="Sculpted 10mm cellulose acetate geometric eyewear frame"
                     fill
-                    quality={84}
+                    priority
+                    fetchPriority="high"
+                    quality={85}
                     className="object-cover"
                     sizes="(max-width: 1024px) 100vw, 58vw"
                   />
@@ -62,7 +61,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Tactile Cellulose Acetate Explorer */}
+      {/* 2. Signature Series — Three Architectural Collections */}
+      <div className="border-t border-[#161214]/18">
+        <HeroSection />
+      </div>
+
+      {/* 3. Tactile Cellulose Acetate Explorer */}
       <section className="border-t border-[#161214]/18 px-5 py-20 sm:px-8 sm:py-28">
         <AcetateExplorer />
       </section>
